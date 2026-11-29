@@ -164,6 +164,11 @@ private fun Waiting(server: HomeWidgetData.Server, request: HomeWidgetData.Reque
     var primary = -1
     val footer = mutableListOf<Pair<String, Action>>()
     var codeLines = 0
+    // Wrapped here, so the system's own break points (after "/", before ".") never apply.
+    val code = mutableListOf<String>()
+    for (line in shown.code) {
+        for (wrapped in PushShown.wrapped(line, codeColumns(size.width.value, scale))) code += wrapped.replace(' ', '\u00A0')
+    }
     val permission = message.permission
     val form = message.form
     val field = form?.fields?.firstOrNull()
@@ -181,12 +186,9 @@ private fun Waiting(server: HomeWidgetData.Server, request: HomeWidgetData.Reque
             if (decision == "once") primary = buttons.size
             buttons += localized(label) to actionSendBroadcast(PushNotifications.permissionIntent(context, target, permission, decision))
         }
-        val columns = codeColumns(size.width.value, scale)
-        var needed = 0
-        for (line in shown.code) needed += PushShown.wrappedLines(line, columns)
         codeLines = ((body - summary - buttonsHeight(buttons, primary, width, scale)) / (CODE_LINE * scale)).toInt()
         // Nothing is allowed without the whole command in view.
-        if (needed > codeLines) buttons.clear()
+        if (code.size > codeLines) buttons.clear()
     } else if (shown.kind == PushShown.Kind.Question && form != null && field != null && canAnswer) {
         for ((index, row) in shown.rows.withIndex()) {
             buttons += row.label to actionSendBroadcast(PushNotifications.answerIntent(context, target, form, field, row.value, "row$index"))
@@ -221,9 +223,9 @@ private fun Waiting(server: HomeWidgetData.Server, request: HomeWidgetData.Reque
         Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight().clickable(open)) {
             if (shown.kind == PushShown.Kind.Permission) {
                 Text(shown.expandedText, style = HomeWidgetText.body(colors.secondaryText), maxLines = 1)
-                if (shown.code.isNotEmpty() && codeLines > 0) {
+                if (code.isNotEmpty() && codeLines > 0) {
                     Spacer(GlanceModifier.height(6.dp))
-                    HomeWidgetCode(shown.code.joinToString("\n"), maxLines = codeLines)
+                    HomeWidgetCode(code.joinToString("\n"), maxLines = codeLines)
                 }
             } else {
                 val room = (body - buttonsHeight(buttons, primary, width, scale)) / (BODY_LINE * scale)
@@ -346,5 +348,6 @@ private const val BODY_LINE = 18f
 private const val BODY_CHARACTER = 7f
 private const val LABEL_CHARACTER = 7.2f
 private const val CODE_LINE = 16f
-private const val CODE_CHARACTER = 6.8f
+// A monospaced 12sp advance is 7.2dp; the margin keeps a wrapped line from wrapping again.
+private const val CODE_CHARACTER = 7.6f
 private const val CODE_INSET = 16f
