@@ -40,7 +40,7 @@ internal object HomeWidgetFixtures {
 
     private fun session(
         id: String, title: String, project: String?, light: Long?, dark: Long?, status: HomeWidgetData.Status, updatedAt: Long,
-    ) = HomeWidgetData.Session(id, title, project, light?.toInt(), dark?.toInt(), status, updatedAt)
+    ) = HomeWidgetData.Session(id, title, project, light?.toInt(), dark?.toInt(), status, updatedAt, projectID = project)
 
     private fun permission(now: Long) = HomeWidgetData.Request(
         key = "$REF:per_push",
