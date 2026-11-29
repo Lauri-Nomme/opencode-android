@@ -156,7 +156,7 @@ data class PushShown(
         }
 
         /** How many lines [text] takes when wrapped at spaces to [columns] monospaced characters. */
-        private fun wrappedLines(text: String, columns: Int): Int {
+        internal fun wrappedLines(text: String, columns: Int): Int {
             var lines = 0
             for (line in text.split('\n')) {
                 lines += 1

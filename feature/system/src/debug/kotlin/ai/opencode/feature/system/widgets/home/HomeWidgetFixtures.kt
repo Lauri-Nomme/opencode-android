@@ -16,6 +16,10 @@ internal object HomeWidgetFixtures {
             "busy" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now), question(now)), syncedAt = now))
             "question" -> data(HomeWidgetData.Server(sessions(now), listOf(question(now)), syncedAt = now))
             "stale" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now)), syncedAt = now - 20 * MINUTE))
+            "long-command" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now, LONG_COMMAND)), syncedAt = now))
+            "no-always" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now, decisions = listOf("once", "reject"))), syncedAt = now))
+            "truncated" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now, truncated = true)), syncedAt = now))
+            "answering" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now).copy(answering = true), question(now)), syncedAt = now))
             "caught-up" -> data(
                 HomeWidgetData.Server(
                     sessions(now).filter { it.status != HomeWidgetData.Status.NeedsInput },
@@ -42,7 +46,14 @@ internal object HomeWidgetFixtures {
         id: String, title: String, project: String?, light: Long?, dark: Long?, status: HomeWidgetData.Status, updatedAt: Long,
     ) = HomeWidgetData.Session(id, title, project, light?.toInt(), dark?.toInt(), status, updatedAt)
 
-    private fun permission(now: Long) = HomeWidgetData.Request(
+    private const val LONG_COMMAND = "./gradlew :feature:system:testDebugUnitTest --tests ai.opencode.feature.system.widgets.home.HomeWidgetDataTests --info"
+
+    private fun permission(
+        now: Long,
+        command: String = "git push origin catch-up-physics",
+        decisions: List<String> = listOf("once", "always", "reject"),
+        truncated: Boolean = false,
+    ) = HomeWidgetData.Request(
         key = "$REF:per_push",
         ref = REF,
         message = PushMessage(
@@ -50,7 +61,7 @@ internal object HomeWidgetFixtures {
             directory = "/work/storefront", title = "Fix checkout rounding", body = "Needs permission: shell",
             permission = PushMessage.Permission(
                 requestID = "per_push", replySessionID = "ses_checkout", action = "shell",
-                resources = listOf("git push origin catch-up-physics"), decisions = listOf("once", "always", "reject"),
+                resources = listOf(command), decisions = decisions, truncated = truncated,
             ),
         ),
     )
