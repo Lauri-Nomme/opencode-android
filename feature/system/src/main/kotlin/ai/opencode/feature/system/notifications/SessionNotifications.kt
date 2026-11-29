@@ -7,6 +7,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.InstantSerializer
 import ai.opencode.core.sharing.SharedKey
+import ai.opencode.core.selfrelay.SelfRelayConfig
 import ai.opencode.core.sharing.shared
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
@@ -439,7 +440,7 @@ class SessionNotifications internal constructor(private val tokens: PushTokenPro
 
     companion object {
         /** The relay's origin (`NotifyRelayURL`). */
-        const val RELAY_URL = "https://opencode-notify-relay.anomalyco.workers.dev"
+        const val RELAY_URL = SelfRelayConfig.NOTIFY_URL
 
         /** The push environment an Android registration asks the relay to seal. */
         const val FCM_ENVIRONMENT = "fcm"
