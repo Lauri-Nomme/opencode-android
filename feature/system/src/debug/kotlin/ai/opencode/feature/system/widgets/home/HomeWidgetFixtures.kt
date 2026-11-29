@@ -22,6 +22,8 @@ internal object HomeWidgetFixtures {
                     syncedAt = now,
                 ),
             )
+            "offline" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now)), syncedAt = now - 20 * MINUTE, refreshFailedAt = now))
+            "single" -> data(HomeWidgetData.Server(sessions(now).filter { it.id == "ses_physics" }, syncedAt = now))
             else -> null
         }
     }
