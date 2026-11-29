@@ -9,7 +9,7 @@ package ai.opencode.core.selfrelay
  */
 object SelfRelayConfig {
     /** Origin the app mints notification callbacks from (`POST /v2/register`). */
-    const val NOTIFY_URL = "https://opencode-notify-relay.anomalyco.workers.dev"
+    const val NOTIFY_URL = "https://ocnotify.intrusion.software"
 
     /** Host of the `https://<host>/pair#<payload>` page accepted as a pairing link. */
     const val PAIR_HOST = "opencode.ai"
