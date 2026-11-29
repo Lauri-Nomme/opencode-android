@@ -1,5 +1,6 @@
 package ai.opencode.server
 
+import ai.opencode.core.selfrelay.SelfRelayConfig
 import ai.opencode.core.strings.localized
 import ai.opencode.server.internal.UrlParts
 import ai.opencode.server.internal.WireJson
@@ -152,7 +153,7 @@ data class OpenCodePairingLink(
         /** Whether [text] is `https://opencode.ai/pair`, even with a malformed fragment. */
         fun isPairPage(text: String): Boolean {
             val parts = UrlParts.parse(text.trimmedWhitespace()) ?: return false
-            if (parts.scheme?.lowercase() != "https" || parts.host?.lowercase() != "opencode.ai") return false
+            if (parts.scheme?.lowercase() != "https" || parts.host?.lowercase() != SelfRelayConfig.PAIR_HOST) return false
             return parts.path == "/pair" || parts.path == "/pair/"
         }
 

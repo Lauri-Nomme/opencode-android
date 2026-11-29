@@ -1,0 +1,13 @@
+<resources>
+    <!--
+      Firebase configuration for a self-hosted build. The app reads these four strings at
+      start-up (Firebase's init provider; no google-services Gradle plugin). All empty means
+      "no Firebase app", so notifications stay off — the safe default for a fork.
+
+      Fill with scripts/android-retarget.sh (see the selfrelay repo), then rebuild.
+    -->
+    <string name="google_app_id" translatable="false"></string>
+    <string name="gcm_defaultSenderId" translatable="false"></string>
+    <string name="google_api_key" translatable="false"></string>
+    <string name="project_id" translatable="false"></string>
+</resources>
