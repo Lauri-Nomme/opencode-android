@@ -9,6 +9,7 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import android.content.Context
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -68,8 +69,12 @@ internal object SessionsRefresh {
 /** Reads the current server's sessions into the widgets' data, unless the app is open and publishing its own. */
 class SessionsRefreshWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
-        if (ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return Result.success()
         val context = applicationContext
+        if (GlanceAppWidgetManager(context).getGlanceIds(SessionsWidget::class.java).isEmpty()) {
+            SessionsRefresh.cancel(context)
+            return Result.success()
+        }
+        if (ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return Result.success()
         val key = HomeWidgetStore.load(context).currentServerKey ?: return Result.success()
         val servers = shared(ServerSharedKeys.savedServers).value + listOfNotNull(shared(ServerSharedKeys.savedServer).value)
         val server = servers.firstOrNull { SessionDirectory.serverKey(it.persistenceID) == key } ?: return Result.success()
