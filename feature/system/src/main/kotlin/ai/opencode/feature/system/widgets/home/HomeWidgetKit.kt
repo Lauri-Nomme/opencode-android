@@ -1,0 +1,277 @@
+package ai.opencode.feature.system.widgets.home
+
+import ai.opencode.core.sharing.shared
+import ai.opencode.core.strings.localized
+import ai.opencode.core.ui.AppTheme
+import ai.opencode.core.ui.AppearanceColorScheme
+import ai.opencode.core.ui.OpenCodeColors
+import ai.opencode.core.ui.ThemeSharedKeys
+import ai.opencode.feature.system.R
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.glance.ColorFilter
+import androidx.glance.GlanceId
+import androidx.glance.GlanceModifier
+import androidx.glance.GlanceTheme
+import androidx.glance.Image
+import androidx.glance.ImageProvider
+import androidx.glance.LocalContext
+import androidx.glance.action.Action
+import androidx.glance.action.clickable
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.action.actionStartActivity
+import androidx.glance.appwidget.appWidgetBackground
+import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.provideContent
+import androidx.glance.background
+import androidx.glance.color.ColorProvider
+import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
+import androidx.glance.layout.Column
+import androidx.glance.layout.Row
+import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
+import androidx.glance.layout.height
+import androidx.glance.layout.padding
+import androidx.glance.layout.size
+import androidx.glance.layout.width
+import androidx.glance.text.FontFamily
+import androidx.glance.text.FontWeight
+import androidx.glance.text.Text
+import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** A home-screen widget that draws [HomeWidgetData] in the app's theme and redraws when the data changes. */
+abstract class HomeWidget : GlanceAppWidget() {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        withContext(Dispatchers.IO) { HomeWidgetStore.load(context) }
+        provideContent {
+            val data = HomeWidgetStore.data.collectAsState().value ?: HomeWidgetData()
+            HomeWidgetTheme { Content(data) }
+        }
+    }
+
+    @Composable
+    protected abstract fun Content(data: HomeWidgetData)
+}
+
+/** The app theme's colours for a widget, each in light and dark. */
+class HomeWidgetColors(
+    val canvas: ColorProvider,
+    /** A raised control on the canvas, such as a button or field. */
+    val card: ColorProvider,
+    val code: ColorProvider,
+    val border: ColorProvider,
+    val text: ColorProvider,
+    val secondaryText: ColorProvider,
+    val tertiaryText: ColorProvider,
+    /** The one filled button. */
+    val primary: ColorProvider,
+    val onPrimary: ColorProvider,
+    val accent: ColorProvider,
+    val warning: ColorProvider,
+    val danger: ColorProvider,
+)
+
+private val LocalHomeWidgetColors = staticCompositionLocalOf<HomeWidgetColors> { error("HomeWidgetTheme is missing") }
+
+val homeWidgetColors: HomeWidgetColors
+    @Composable get() = LocalHomeWidgetColors.current
+
+@Composable
+fun HomeWidgetTheme(content: @Composable () -> Unit) {
+    val theme = shared(ThemeSharedKeys.appTheme).value
+    val scheme = shared(ThemeSharedKeys.appearanceColorScheme).value
+    val light = OpenCodeColors.resolve(theme, isDark = scheme == AppearanceColorScheme.Dark)
+    val dark = OpenCodeColors.resolve(theme, isDark = scheme != AppearanceColorScheme.Light)
+    fun pair(pick: (OpenCodeColors) -> Color): ColorProvider = ColorProvider(day = pick(light), night = pick(dark))
+    val material = GlanceTheme.colors
+    val colors = if (theme == AppTheme.System) {
+        HomeWidgetColors(
+            canvas = material.widgetBackground,
+            card = material.surfaceVariant,
+            code = material.surfaceVariant,
+            border = material.outline,
+            text = material.onSurface,
+            secondaryText = material.onSurfaceVariant,
+            tertiaryText = material.outline,
+            primary = material.primary,
+            onPrimary = material.onPrimary,
+            accent = material.primary,
+            warning = pair { it.warning },
+            danger = pair { it.danger },
+        )
+    } else {
+        HomeWidgetColors(
+            canvas = pair { it.canvas },
+            card = pair { it.groupedCard },
+            code = pair { it.codeBand },
+            border = pair { it.border },
+            text = pair { it.text },
+            secondaryText = pair { it.secondaryText },
+            tertiaryText = pair { it.tertiaryText },
+            primary = pair { it.sendButtonBackground },
+            onPrimary = pair { it.sendButtonForeground },
+            accent = pair { it.accent },
+            warning = pair { it.warning },
+            danger = pair { it.danger },
+        )
+    }
+    CompositionLocalProvider(LocalHomeWidgetColors provides colors, content = content)
+}
+
+/** The desktop type scale in the system font, since Glance can't draw Inter or OpenMono. */
+object HomeWidgetText {
+    @Composable
+    fun title(color: ColorProvider = homeWidgetColors.text): TextStyle = TextStyle(color = color, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+
+    @Composable
+    fun body(color: ColorProvider = homeWidgetColors.text): TextStyle = TextStyle(color = color, fontSize = 13.sp)
+
+    @Composable
+    fun caption(color: ColorProvider = homeWidgetColors.secondaryText): TextStyle = TextStyle(color = color, fontSize = 12.sp)
+
+    @Composable
+    fun code(color: ColorProvider = homeWidgetColors.text): TextStyle =
+        TextStyle(color = color, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+}
+
+/** The widget's own surface: the canvas with a hairline, on the launcher's corner radius. */
+@Composable
+fun HomeWidgetCard(modifier: GlanceModifier = GlanceModifier, content: @Composable () -> Unit) {
+    val colors = homeWidgetColors
+    Box(
+        modifier = modifier.fillMaxSize()
+            .appWidgetBackground()
+            .background(colors.border)
+            .cornerRadius(android.R.dimen.system_app_widget_background_radius)
+            .padding(1.dp),
+    ) {
+        Box(
+            modifier = GlanceModifier.fillMaxSize()
+                .background(colors.canvas)
+                .cornerRadius(android.R.dimen.system_app_widget_background_radius),
+            content = content,
+        )
+    }
+}
+
+/** A flat fill with a hairline, for a button, field or chip. */
+@Composable
+fun HomeWidgetSurface(
+    modifier: GlanceModifier = GlanceModifier,
+    fill: ColorProvider = homeWidgetColors.card,
+    border: ColorProvider = homeWidgetColors.border,
+    radius: Dp = 8.dp,
+    contentAlignment: Alignment = Alignment.Center,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier = modifier.background(border).cornerRadius(radius).padding(1.dp)) {
+        Box(
+            modifier = GlanceModifier.fillMaxSize().background(fill).cornerRadius(radius - 1.dp),
+            contentAlignment = contentAlignment,
+            content = content,
+        )
+    }
+}
+
+/** The mark, a title and a short status line, with room for one trailing control. */
+@Composable
+fun HomeWidgetHeader(
+    title: String,
+    modifier: GlanceModifier = GlanceModifier,
+    detail: String? = null,
+    detailColor: ColorProvider = homeWidgetColors.secondaryText,
+    trailing: @Composable () -> Unit = {},
+) {
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Image(
+            provider = ImageProvider(R.drawable.ic_opencode_mark),
+            contentDescription = null,
+            modifier = GlanceModifier.size(18.dp),
+            colorFilter = ColorFilter.tint(homeWidgetColors.text),
+        )
+        Spacer(GlanceModifier.width(8.dp))
+        Text(title, style = HomeWidgetText.title(), maxLines = 1)
+        Spacer(GlanceModifier.width(8.dp))
+        Text(detail.orEmpty(), modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(detailColor), maxLines = 1)
+        trailing()
+    }
+}
+
+/** A project's letter on its colour. */
+@Composable
+fun HomeWidgetProjectBadge(initial: String?, light: Int?, dark: Int?, size: Dp = 20.dp) {
+    val fill = ColorProvider(day = Color(light ?: DEFAULT_BADGE), night = Color(dark ?: DEFAULT_BADGE))
+    Box(modifier = GlanceModifier.size(size).background(fill).cornerRadius(5.dp), contentAlignment = Alignment.Center) {
+        Text(initial.orEmpty(), style = TextStyle(color = ColorProvider(Color.White), fontSize = 11.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+    }
+}
+
+@Composable
+fun HomeWidgetProjectBadge(session: HomeWidgetData.Session, size: Dp = 20.dp) {
+    HomeWidgetProjectBadge(session.projectInitial, session.badgeLight, session.badgeDark, size)
+}
+
+@Composable
+fun HomeWidgetDot(color: ColorProvider, size: Dp = 8.dp) {
+    Box(modifier = GlanceModifier.size(size).background(color).cornerRadius(size / 2)) {}
+}
+
+/** A text button; [primary] is the one filled button a widget has. */
+@Composable
+fun HomeWidgetButton(text: String, onClick: Action, modifier: GlanceModifier = GlanceModifier, primary: Boolean = false) {
+    val colors = homeWidgetColors
+    HomeWidgetSurface(
+        modifier = modifier.height(40.dp).clickable(onClick),
+        fill = if (primary) colors.primary else colors.card,
+        border = if (primary) colors.primary else colors.border,
+    ) {
+        Text(
+            text,
+            modifier = GlanceModifier.padding(horizontal = 12.dp),
+            style = HomeWidgetText.body(if (primary) colors.onPrimary else colors.text).copy(fontWeight = FontWeight.Medium),
+            maxLines = 1,
+        )
+    }
+}
+
+/** A command or path, in the monospaced font on the code fill. */
+@Composable
+fun HomeWidgetCode(text: String, modifier: GlanceModifier = GlanceModifier, maxLines: Int = 2) {
+    Box(modifier = modifier.fillMaxWidth().background(homeWidgetColors.code).cornerRadius(6.dp).padding(horizontal = 8.dp, vertical = 6.dp)) {
+        Text(text, style = HomeWidgetText.code(), maxLines = maxLines)
+    }
+}
+
+/** What a widget shows before the app has ever listed a server's sessions. */
+@Composable
+fun HomeWidgetNotPaired() {
+    val context = LocalContext.current
+    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+    HomeWidgetCard {
+        Column(
+            modifier = GlanceModifier.fillMaxSize().padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(localized(R.string.system_home_widget_not_paired), style = HomeWidgetText.title(), maxLines = 2)
+            if (launch != null) {
+                Spacer(GlanceModifier.height(12.dp))
+                HomeWidgetButton(localized(R.string.system_home_widget_pair), actionStartActivity(launch), primary = true)
+            }
+        }
+    }
+}
+
+private const val DEFAULT_BADGE = 0xFF5C5C5C.toInt()
