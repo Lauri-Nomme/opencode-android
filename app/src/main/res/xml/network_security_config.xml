@@ -10,4 +10,15 @@
             <certificates src="user" />
         </trust-anchors>
     </base-config>
+    <!-- The tunnel hostnames below relay.example.com are signed by the
+         relay's own CA (ISSUER=local); the apex uses a public certificate. Both
+         anchors are trusted so either path works. Rewritten by
+         scripts/android-retarget.sh for a different deployment. -->
+    <domain-config>
+        <domain includeSubdomains="true">relay.example.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/relay_ca" />
+        </trust-anchors>
+    </domain-config>
 </network-security-config>
