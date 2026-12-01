@@ -65,6 +65,7 @@
     <string name="transcript_subagent_open_click_label">Alt temsilcinin oturumunu aç</string>
     <string name="transcript_tool_group_failed_count">%1$d başarısız</string>
     <string name="transcript_expanded">Genişletildi</string>
+    <string name="transcript_thinking">Düşünüyor</string>
     <string name="transcript_collapsed">Daraltıldı</string>
     <string name="transcript_tool_image">Araç görseli</string>
     <string name="transcript_tool_hide_click_label">Araç girdisini ve çıktısını gizle</string>

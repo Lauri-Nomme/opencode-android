@@ -65,6 +65,7 @@
     <string name="transcript_subagent_open_click_label">Subagent sessiyasini ochish</string>
     <string name="transcript_tool_group_failed_count">%1$d ta muvaffaqiyatsiz</string>
     <string name="transcript_expanded">Kengaytirilgan</string>
+    <string name="transcript_thinking">Fikrlash</string>
     <string name="transcript_collapsed">Yig\'ilgan</string>
     <string name="transcript_tool_image">Vosita rasmi</string>
     <string name="transcript_tool_hide_click_label">Vosita kirishi va natijasini yashirish</string>

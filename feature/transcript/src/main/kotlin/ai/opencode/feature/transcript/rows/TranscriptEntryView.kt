@@ -115,6 +115,8 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             }
         }
 
+        is OpenCodeTranscriptItem.AssistantReasoning -> ReasoningView(entry, item)
+
         is OpenCodeTranscriptItem.Tool -> ToolView(entry, item.id, item.call, props.subagents)
 
         is OpenCodeTranscriptItem.Compaction ->
@@ -219,6 +221,50 @@ private fun CompactionView(entry: TranscriptEntry, id: String, info: OpenCodeCom
         }
         DisclosedContent(isExpanded) {
             val blocks = rememberMarkdownBlocks("$id-summary", info.summary)
+            CompositionLocalProvider(LocalContentColor provides colors.secondaryText, LocalMarkdownSecondary provides true) {
+                MarkdownBlocksView(blocks, Modifier.fillMaxWidth().padding(start = 16.dp, top = TranscriptMetrics.standard))
+            }
+        }
+    }
+}
+
+/**
+ * An assistant reasoning part: a dim, closed-by-default block above the reply it produced.
+ * Opened, its Markdown shows in secondary text.
+ */
+@Composable
+private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.AssistantReasoning) {
+    val context = LocalTranscriptRowContext.current
+    val colors = OpenCodeTheme.colors
+    val disclosure = context.disclosure
+    val isExpanded = disclosure.isOpen(TranscriptDisclosureState.Kind.Reasonings, item.id)
+    val toggle = { disclosure.toggle(TranscriptDisclosureState.Kind.Reasonings, item.id, entry.id) }
+    val title = stringResource(R.string.transcript_thinking)
+    val expandedLabel = stringResource(R.string.transcript_expanded)
+    val collapsedLabel = stringResource(R.string.transcript_collapsed)
+    Column {
+        Row(
+            Modifier.rowHitTarget(
+                top = TranscriptMetrics.standard,
+                bottom = TranscriptMetrics.standard,
+                target = Modifier
+                    .rowClickable(onClick = toggle)
+                    .clearAndSetSemantics {
+                        contentDescription = title
+                        stateDescription = if (isExpanded) expandedLabel else collapsedLabel
+                        role = Role.Button
+                        onClick { toggle(); true }
+                    },
+            ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            OpenCodeIcon("auto_awesome", contentDescription = null, size = 12.dp, tint = colors.tertiaryText)
+            Text(title, style = OpenCodeTextStyles.footnote, color = colors.tertiaryText)
+            OpenCodeIcon(if (isExpanded) "chevron.up" else "chevron.down", contentDescription = null, size = 12.dp, tint = colors.tertiaryText)
+        }
+        DisclosedContent(isExpanded) {
+            val blocks = rememberMarkdownBlocks("${item.id}-reasoning", item.text)
             CompositionLocalProvider(LocalContentColor provides colors.secondaryText, LocalMarkdownSecondary provides true) {
                 MarkdownBlocksView(blocks, Modifier.fillMaxWidth().padding(start = 16.dp, top = TranscriptMetrics.standard))
             }

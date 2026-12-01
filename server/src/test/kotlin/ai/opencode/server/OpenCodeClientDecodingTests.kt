@@ -716,6 +716,23 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
+    fun assistantReasoningPartsBecomeReasoningRows() {
+        val items = decode(
+            """{"data":[{"id":"msg_think","type":"assistant","content":[
+              {"type":"reasoning","text":"  Check the parser first.\n"},
+              {"type":"text","text":"Done."}
+            ]}]}""",
+        )
+        assertEquals(
+            listOf(
+                OpenCodeTranscriptItem.AssistantReasoning("msg_think-reasoning-0", "Check the parser first."),
+                OpenCodeTranscriptItem.AssistantMarkdown("msg_think-text-0", "Done."),
+            ),
+            items,
+        )
+    }
+
+    @Test
     fun inboxRetainsDeliveryModeForPresentation() = runTest {
         val fixture = pendingRequestsFixture(
             mapOf(
@@ -927,7 +944,8 @@ class OpenCodeClientDecodingTests {
             """.trimIndent(),
         )
 
-        assertEquals(4, items.size)
+        assertEquals(5, items.size)
+        assertTrue(items.contains(OpenCodeTranscriptItem.AssistantReasoning("msg_assistant-reasoning-0", "Thinking")))
         val calls = toolCalls(items)
         val shell = calls.firstOrNull { it.callID == "sh_1" }
         val failedShell = calls.firstOrNull { it.callID == "sh_2" }

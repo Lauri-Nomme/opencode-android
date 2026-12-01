@@ -125,6 +125,7 @@ sealed interface TranscriptEntry {
                     item.text.contains("```") -> "code"
                     else -> "markdown"
                 }
+                is OpenCodeTranscriptItem.AssistantReasoning -> "reasoning"
                 is OpenCodeTranscriptItem.Compaction -> "compaction"
                 is OpenCodeTranscriptItem.ModelSwitch -> "model-switch"
                 else -> "other"
@@ -267,6 +268,10 @@ sealed interface TranscriptEntry {
                         if (item.text.isNotBlank()) reply += item.text
                         replyID = item.id
                     }
+                    is OpenCodeTranscriptItem.AssistantReasoning -> {
+                        flush()
+                        entries += Single(item)
+                    }
                     is OpenCodeTranscriptItem.Compaction, is OpenCodeTranscriptItem.Info, is OpenCodeTranscriptItem.Undone -> {
                         flush()
                         entries += Single(item)
@@ -323,7 +328,7 @@ sealed interface TranscriptEntry {
             for (item in items.subList(index + 1, items.size)) {
                 when (item) {
                     is OpenCodeTranscriptItem.UserText, is OpenCodeTranscriptItem.UserImages, is OpenCodeTranscriptItem.UserFiles -> return true
-                    is OpenCodeTranscriptItem.AssistantMarkdown -> return false
+                    is OpenCodeTranscriptItem.AssistantMarkdown, is OpenCodeTranscriptItem.AssistantReasoning -> return false
                     else -> continue
                 }
             }

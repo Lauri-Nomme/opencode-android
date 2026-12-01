@@ -64,6 +64,7 @@
     <string name="transcript_subagent_open_click_label">하위 에이전트의 세션 열기</string>
     <string name="transcript_tool_group_failed_count">%1$d개 실패</string>
     <string name="transcript_expanded">펼쳐짐</string>
+    <string name="transcript_thinking">생각 중</string>
     <string name="transcript_collapsed">접힘</string>
     <string name="transcript_tool_image">도구 이미지</string>
     <string name="transcript_tool_hide_click_label">도구 입력 및 출력 숨기기</string>

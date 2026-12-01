@@ -66,6 +66,7 @@
     <string name="transcript_subagent_open_click_label">Atvērt apakšaģenta sesiju</string>
     <string name="transcript_tool_group_failed_count">Neizdevās: %1$d</string>
     <string name="transcript_expanded">Izvērsts</string>
+    <string name="transcript_thinking">Domā</string>
     <string name="transcript_collapsed">Sakļauts</string>
     <string name="transcript_tool_image">Instrumenta attēls</string>
     <string name="transcript_tool_hide_click_label">Slēpt instrumenta ievadi un izvadi</string>

@@ -64,6 +64,7 @@
     <string name="transcript_subagent_open_click_label">サブエージェントのセッションを開く</string>
     <string name="transcript_tool_group_failed_count">%1$d件失敗</string>
     <string name="transcript_expanded">展開済み</string>
+    <string name="transcript_thinking">思考中</string>
     <string name="transcript_collapsed">折りたたみ済み</string>
     <string name="transcript_tool_image">ツールの画像</string>
     <string name="transcript_tool_hide_click_label">ツールの入出力を非表示</string>

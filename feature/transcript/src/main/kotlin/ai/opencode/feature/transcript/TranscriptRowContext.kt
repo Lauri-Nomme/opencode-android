@@ -32,6 +32,8 @@ class TranscriptDisclosureState {
     val toolGroups = mutableStateSetOf<String>()
     val tools = mutableStateSetOf<String>()
     val compactions = mutableStateSetOf<String>()
+    /** Open reasoning blocks, by item ID. */
+    val reasonings = mutableStateSetOf<String>()
     /** Long user messages opened past their fold (`UserBubbleFold`), by message ID. */
     val userMessages = mutableStateSetOf<String>()
     /** Reply-end link lists opened past their first few, by the reply-end row's identity. */
@@ -43,12 +45,13 @@ class TranscriptDisclosureState {
      */
     var animateToggle: ((entryID: String, opening: Boolean, crossFades: Boolean, toggle: () -> Unit) -> Unit)? = null
 
-    enum class Kind { ToolGroups, Tools, Compactions, UserMessages, LinkLists }
+    enum class Kind { ToolGroups, Tools, Compactions, UserMessages, LinkLists, Reasonings }
 
     fun set(kind: Kind): MutableSet<String> = when (kind) {
         Kind.ToolGroups -> toolGroups
         Kind.Tools -> tools
         Kind.Compactions -> compactions
+        Kind.Reasonings -> reasonings
         Kind.UserMessages -> userMessages
         Kind.LinkLists -> linkLists
     }

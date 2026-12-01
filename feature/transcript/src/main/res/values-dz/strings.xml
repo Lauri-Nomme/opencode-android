@@ -64,6 +64,7 @@
     <string name="transcript_subagent_open_click_label">ཡན་ལག་ལས་ཚབ་ཀྱི་ལཱ་ཡུན་ཁ་ཕྱེ།</string>
     <string name="transcript_tool_group_failed_count">%1$d མཐར་མ་འཁྱོལ་བ།</string>
     <string name="transcript_expanded">རྒྱ་བསྐྱེད་ཡོདཔ།</string>
+    <string name="transcript_thinking">བསམ་ཤེས།</string>
     <string name="transcript_collapsed">བརྡིབས་ཡོདཔ།</string>
     <string name="transcript_tool_image">ལག་ཆའི་པར།</string>
     <string name="transcript_tool_hide_click_label">ལག་ཆའི་ཨིན་པུཊི་དང་ཐོན་འབྲས་སྦ་བཞག</string>

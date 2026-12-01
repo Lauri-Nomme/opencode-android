@@ -39,7 +39,7 @@ val State.actionableRunErrorID: String?
                 // The idle message repeats its step's error: the step's is the row.
                 is OpenCodeTranscriptItem.RunError -> if (found == null && !item.error.isStop) found = item.id
                 // The turn went on after the error.
-                is OpenCodeTranscriptItem.AssistantMarkdown, is OpenCodeTranscriptItem.Tool,
+                is OpenCodeTranscriptItem.AssistantMarkdown, is OpenCodeTranscriptItem.AssistantReasoning, is OpenCodeTranscriptItem.Tool,
                 is OpenCodeTranscriptItem.Compaction, is OpenCodeTranscriptItem.ModelSwitch,
                 -> if (found != null) return null
                 else -> Unit

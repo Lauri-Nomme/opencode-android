@@ -549,6 +549,7 @@ internal data class ContentPartPayload(
             val type = c.req("type") { it.str() }
             return when (type) {
                 "text" -> ContentPartPayload(type, text = c.opt("text") { it.str() })
+                "reasoning" -> ContentPartPayload(type, text = c.opt("text") { it.str() })
                 "tool" -> ContentPartPayload(
                     type,
                     id = c.opt("id") { it.str() },
@@ -556,7 +557,7 @@ internal data class ContentPartPayload(
                     state = c.opt("state", ToolStatePayload::decode),
                     time = c.opt("time") { WireJson.decodeFromJsonElement(PartTime.serializer(), it) },
                 )
-                // Skip `"reasoning"` text and encrypted state payloads.
+                // Skip encrypted state and unknown part types.
                 else -> ContentPartPayload(type)
             }
         }

@@ -411,7 +411,7 @@ data class WorkingRun(
                         // A transcript cached before run errors had their own row.
                         return if (item.text == STOPPED_RUN_TEXT || item.text.startsWith("Run failed: aborted")) Outcome.interrupted else Outcome.failed
                     }
-                    is OpenCodeTranscriptItem.AssistantMarkdown, is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Compaction ->
+                    is OpenCodeTranscriptItem.AssistantMarkdown, is OpenCodeTranscriptItem.AssistantReasoning, is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Compaction ->
                         answered = true
                     else -> continue
                 }
@@ -425,7 +425,7 @@ data class WorkingRun(
 
         fun lastServerItem(items: List<OpenCodeTranscriptItem>): String? = items.lastOrNull { item ->
             when (item) {
-                is OpenCodeTranscriptItem.AssistantMarkdown, is OpenCodeTranscriptItem.Tool,
+                is OpenCodeTranscriptItem.AssistantMarkdown, is OpenCodeTranscriptItem.AssistantReasoning, is OpenCodeTranscriptItem.Tool,
                 is OpenCodeTranscriptItem.Compaction, is OpenCodeTranscriptItem.RunError -> true
                 is OpenCodeTranscriptItem.Info -> item.id.endsWith("-error")
                 else -> false
