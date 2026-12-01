@@ -11,6 +11,7 @@ import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.InlineRowMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
+import ai.opencode.feature.transcript.LocalTranscriptRowPreviews
 import ai.opencode.feature.transcript.R
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptDisclosureState
@@ -158,7 +159,7 @@ internal fun SubagentToolView(call: OpenCodeToolCall, subagents: Map<String, Tra
 
 /** The collapsed Used N header: “Used 12 tools”, or a red “· 1 failed” (iOS `InlineToolGroupHeaderLabel`). */
 @Composable
-private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: Boolean, modifier: Modifier = Modifier) {
+private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: Boolean, preview: String?, modifier: Modifier = Modifier) {
     val colors = OpenCodeTheme.colors
     val style = TranscriptFonts.metaFont().copy(fontFeatureSettings = "tnum")
     val failedCount = stringResource(R.string.transcript_tool_group_failed_count, header.failed)
@@ -167,6 +168,7 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
             withStyle(SpanStyle(color = colors.secondaryText)) { append(header.title) }
             if (header.failed > 0) withStyle(SpanStyle(color = colors.danger)) { append(" · $failedCount") }
             header.cue?.let { withStyle(SpanStyle(color = colors.secondaryText)) { append(" · $it") } }
+            if (!preview.isNullOrBlank()) withStyle(SpanStyle(color = colors.secondaryText)) { append(" · $preview") }
         }
         Text(text, modifier, style = style)
     } else {
@@ -184,6 +186,16 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
             }
             header.cue?.let {
                 Text(" · $it", style = style, color = colors.secondaryText, maxLines = 1, softWrap = false)
+            }
+            if (!preview.isNullOrBlank()) {
+                Text(
+                    "· $preview",
+                    Modifier.weight(1f),
+                    style = style,
+                    color = colors.secondaryText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             // The desktop's disclosure chevron.
             val reducedMotion = rememberReduceMotion()
@@ -216,6 +228,11 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
     val images = entry.toolImageAttachments
     val header = InlineToolGroupHeader(tools)
     val rows = InlineToolRow.rows(tools)
+    val preview = if (!isExpanded && LocalTranscriptRowPreviews.current) {
+        rows.firstOrNull()?.let { row -> listOfNotNull(row.name, row.detail?.takeIf { it.isNotBlank() }).joinToString(" ") }
+    } else {
+        null
+    }
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     val toolImageLabel = stringResource(R.string.transcript_tool_image)
@@ -223,6 +240,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
         InlineToolGroupHeaderLabel(
             header,
             isExpanded,
+            preview,
             Modifier
                 .fillMaxWidth()
                 .rowHitTarget(
@@ -358,7 +376,7 @@ private fun RowScope.InlineRowText(row: InlineToolRow, style: TextStyle, onDetai
             style = style.copy(fontWeight = FontWeight.Medium),
             color = if (row.isFailed) colors.danger else colors.text,
         )
-        val detail = row.detail
+        val detail = row.detail.takeIf { LocalTranscriptRowPreviews.current }
         if (detail != null) {
             val unlimited = isAccessibilityTextSize()
             Text(

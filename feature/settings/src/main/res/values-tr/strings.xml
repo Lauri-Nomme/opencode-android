@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Oturumlar</string>
     <string name="settings_sessions_composer_header">Mesaj yazma alanı</string>
+    <string name="settings_sessions_transcript_header">Konuşma dökümü</string>
+    <string name="settings_sessions_row_previews">Tek satırlık önizlemeler</string>
     <string name="settings_sessions_return_key_sends">Enter tuşuyla gönder</string>
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>

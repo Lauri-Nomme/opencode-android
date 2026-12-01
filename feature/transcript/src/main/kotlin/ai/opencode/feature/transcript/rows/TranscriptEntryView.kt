@@ -6,6 +6,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
+import ai.opencode.feature.transcript.LocalTranscriptRowPreviews
 import ai.opencode.feature.transcript.R
 import ai.opencode.feature.transcript.RowProps
 import ai.opencode.feature.transcript.TranscriptAction
@@ -48,6 +49,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.unit.dp
@@ -241,6 +243,12 @@ private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.A
     val isExpanded = item.inProgress || isOpen
     val toggle = { disclosure.toggle(TranscriptDisclosureState.Kind.Reasonings, item.id, entry.id) }
     val title = if (item.inProgress) stringResource(R.string.transcript_thinking_in_progress) else stringResource(R.string.transcript_thinking)
+    val previews = LocalTranscriptRowPreviews.current
+    val preview = if (!isExpanded && !item.inProgress && previews) {
+        remember(item.text) { item.text.lineSequence().firstOrNull { it.isNotBlank() }?.trim() }
+    } else {
+        null
+    }
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     Column {
@@ -262,6 +270,16 @@ private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.A
         ) {
             OpenCodeIcon("auto_awesome", contentDescription = null, size = 12.dp, tint = colors.tertiaryText)
             Text(title, style = OpenCodeTextStyles.footnote, color = colors.tertiaryText)
+            if (!preview.isNullOrBlank()) {
+                Text(
+                    "· $preview",
+                    Modifier.weight(1f),
+                    style = OpenCodeTextStyles.footnote,
+                    color = colors.tertiaryText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             OpenCodeIcon(if (isExpanded) "chevron.up" else "chevron.down", contentDescription = null, size = 12.dp, tint = colors.tertiaryText)
         }
         DisclosedContent(isExpanded) {

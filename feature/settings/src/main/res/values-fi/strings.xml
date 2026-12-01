@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Istunnot</string>
     <string name="settings_sessions_composer_header">Viestikenttä</string>
+    <string name="settings_sessions_transcript_header">Keskusteluloki</string>
+    <string name="settings_sessions_row_previews">Yhden rivin esikatselut</string>
     <string name="settings_sessions_return_key_sends">Lähetä Enterillä</string>
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>

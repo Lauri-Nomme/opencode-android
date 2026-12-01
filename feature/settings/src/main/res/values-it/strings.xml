@@ -70,6 +70,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Sessioni</string>
     <string name="settings_sessions_composer_header">Composizione</string>
+    <string name="settings_sessions_transcript_header">Trascrizione</string>
+    <string name="settings_sessions_row_previews">Anteprime su una riga</string>
     <string name="settings_sessions_return_key_sends">Invia con il tasto Invio</string>
     <string name="settings_sessions_new_sessions_header">Nuove sessioni</string>
     <string name="settings_sessions_server_default">Predefinito del server</string>

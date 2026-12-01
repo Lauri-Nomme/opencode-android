@@ -68,6 +68,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">សម័យ</string>
     <string name="settings_sessions_composer_header">ប្រអប់សរសេរ</string>
+    <string name="settings_sessions_transcript_header">កំណត់ត្រាសន្ទនា</string>
+    <string name="settings_sessions_row_previews">ការមើលជាមុនតែមួយបន្ទាត់</string>
     <string name="settings_sessions_return_key_sends">ចុចបញ្ចូលដើម្បីផ្ញើ</string>
     <string name="settings_sessions_new_sessions_header">សម័យថ្មី។</string>
     <string name="settings_sessions_server_default">លំនាំដើមរបស់ម៉ាស៊ីនមេ</string>

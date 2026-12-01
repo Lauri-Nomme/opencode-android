@@ -8,6 +8,10 @@ import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.compositionLocalOf
+
+/** Whether a collapsed row shows its one-line preview (Thinking text, tool detail). On unless the reader turned it off. */
+val LocalTranscriptRowPreviews = compositionLocalOf { true }
 
 /** Per-row values the list hands each row beside its entry. Equal props skip recomposition. */
 @Immutable

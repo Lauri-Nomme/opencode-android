@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Sessioner</string>
     <string name="settings_sessions_composer_header">Skrivefelt</string>
+    <string name="settings_sessions_transcript_header">Transskription</string>
+    <string name="settings_sessions_row_previews">Forhåndsvisninger på én linje</string>
     <string name="settings_sessions_return_key_sends">Send med Enter</string>
     <string name="settings_sessions_new_sessions_header">Nye sessioner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>

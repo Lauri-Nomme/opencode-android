@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Fundir</string>
     <string name="settings_sessions_composer_header">Innsláttur</string>
+    <string name="settings_sessions_transcript_header">Samtalsskrá</string>
+    <string name="settings_sessions_row_previews">Forskoðun í einni línu</string>
     <string name="settings_sessions_return_key_sends">Enter-takki sendir</string>
     <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>

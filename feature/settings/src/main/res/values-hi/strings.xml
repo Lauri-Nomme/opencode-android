@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">सेशन</string>
     <string name="settings_sessions_composer_header">संदेश लेखन</string>
+    <string name="settings_sessions_transcript_header">बातचीत का टेक्स्ट</string>
+    <string name="settings_sessions_row_previews">एक पंक्ति के पूर्वावलोकन</string>
     <string name="settings_sessions_return_key_sends">रिटर्न कुंजी से भेजें</string>
     <string name="settings_sessions_new_sessions_header">नए सेशन</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>

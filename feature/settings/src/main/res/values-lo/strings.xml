@@ -68,6 +68,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">ເຊດຊັນ</string>
     <string name="settings_sessions_composer_header">ຊ່ອງຂຽນຂໍ້ຄວາມ</string>
+    <string name="settings_sessions_transcript_header">ບົດຖອດສຽງ</string>
+    <string name="settings_sessions_row_previews">ຕົວຢ່າງໜຶ່ງແຖວ</string>
     <string name="settings_sessions_return_key_sends">ກົດປຸ່ມຂຶ້ນແຖວໃໝ່ເພື່ອສົ່ງ</string>
     <string name="settings_sessions_new_sessions_header">ເຊດຊັນໃໝ່</string>
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>

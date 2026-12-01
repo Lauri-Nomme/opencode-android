@@ -70,6 +70,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Sesije</string>
     <string name="settings_sessions_composer_header">Polje za poruku</string>
+    <string name="settings_sessions_transcript_header">Transkript</string>
+    <string name="settings_sessions_row_previews">Pregledi u jednom redu</string>
     <string name="settings_sessions_return_key_sends">Enter šalje poruku</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Podrazumijevano na serveru</string>

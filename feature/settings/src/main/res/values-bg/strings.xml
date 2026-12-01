@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Сесии</string>
     <string name="settings_sessions_composer_header">Редактор на съобщения</string>
+    <string name="settings_sessions_transcript_header">Препис</string>
+    <string name="settings_sessions_row_previews">Едноредови прегледи</string>
     <string name="settings_sessions_return_key_sends">Изпращане с Enter</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>

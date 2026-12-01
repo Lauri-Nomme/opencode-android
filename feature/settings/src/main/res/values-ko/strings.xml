@@ -68,6 +68,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">세션</string>
     <string name="settings_sessions_composer_header">입력창</string>
+    <string name="settings_sessions_transcript_header">대화 기록</string>
+    <string name="settings_sessions_row_previews">한 줄 미리보기</string>
     <string name="settings_sessions_return_key_sends">엔터 키로 보내기</string>
     <string name="settings_sessions_new_sessions_header">새 세션</string>
     <string name="settings_sessions_server_default">서버 기본값</string>

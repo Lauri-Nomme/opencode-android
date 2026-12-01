@@ -23,6 +23,8 @@ fun SessionsSettingsView(store: SettingsStore) {
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
     val send = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     val composerHeader = stringResource(R.string.settings_sessions_composer_header)
+    val transcriptHeader = stringResource(R.string.settings_sessions_transcript_header)
+    val rowPreviews by remember { shared(SharedKeys.transcriptRowPreviews).flow }.collectAsState()
     val newSessionsHeader = stringResource(R.string.settings_sessions_new_sessions_header)
     val serverDefault = stringResource(R.string.settings_sessions_server_default)
 
@@ -37,6 +39,13 @@ fun SessionsSettingsView(store: SettingsStore) {
                 stringResource(CoreR.string.core_experiment_agent_selection_title),
                 checked = agentSelection,
                 onCheckedChange = { send(HomeSettingsFeature.Action.AgentSelectionChanged(it)) },
+            )
+        }
+        settingsSection(key = "transcript", header = transcriptHeader) {
+            SettingsToggleRow(
+                stringResource(R.string.settings_sessions_row_previews),
+                checked = rowPreviews,
+                onCheckedChange = { send(HomeSettingsFeature.Action.RowPreviewsChanged(it)) },
             )
         }
         if (agentSelection) {

@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Sesionet</string>
     <string name="settings_sessions_composer_header">Shkrimi i mesazheve</string>
+    <string name="settings_sessions_transcript_header">Transkripti</string>
+    <string name="settings_sessions_row_previews">Pamje paraprake me një rresht</string>
     <string name="settings_sessions_return_key_sends">Tasti Enter dërgon</string>
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>

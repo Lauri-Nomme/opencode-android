@@ -68,6 +68,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">เซสชัน</string>
     <string name="settings_sessions_composer_header">ช่องเขียนข้อความ</string>
+    <string name="settings_sessions_transcript_header">บันทึกการสนทนา</string>
+    <string name="settings_sessions_row_previews">ตัวอย่างแบบหนึ่งบรรทัด</string>
     <string name="settings_sessions_return_key_sends">กด Enter เพื่อส่ง</string>
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>

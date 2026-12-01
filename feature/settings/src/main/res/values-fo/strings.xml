@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Setur</string>
     <string name="settings_sessions_composer_header">Skriviteigur</string>
+    <string name="settings_sessions_transcript_header">Samrøðutekstur</string>
+    <string name="settings_sessions_row_previews">Einlinjuforskoðanir</string>
     <string name="settings_sessions_return_key_sends">Enter sendir</string>
     <string name="settings_sessions_new_sessions_header">Nýggjar setur</string>
     <string name="settings_sessions_server_default">Forsett hjá ambætara</string>

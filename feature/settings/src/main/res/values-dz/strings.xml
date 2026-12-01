@@ -68,6 +68,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">ལཱ་ཡུན་ཚུ།</string>
     <string name="settings_sessions_composer_header">འཕྲིན་དོན་འབྲི་ས།</string>
+    <string name="settings_sessions_transcript_header">ཁ་སླབ་ཡིག་འབེབས།</string>
+    <string name="settings_sessions_row_previews">གྲལ་ཐིག་གཅིག་གི་སྔོན་ལྟ།</string>
     <string name="settings_sessions_return_key_sends">ལོག་ལྡེ་ཨེབ་ད་གཏང་།</string>
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>

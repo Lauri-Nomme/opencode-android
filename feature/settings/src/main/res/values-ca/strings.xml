@@ -70,6 +70,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Sessions</string>
     <string name="settings_sessions_composer_header">Redactor</string>
+    <string name="settings_sessions_transcript_header">Transcripció</string>
+    <string name="settings_sessions_row_previews">Vistes prèvies d\'una línia</string>
     <string name="settings_sessions_return_key_sends">Envia amb la tecla de retorn</string>
     <string name="settings_sessions_new_sessions_header">Noves sessions</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>

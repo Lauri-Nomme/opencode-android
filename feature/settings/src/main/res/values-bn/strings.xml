@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">সেশন</string>
     <string name="settings_sessions_composer_header">কম্পোজার</string>
+    <string name="settings_sessions_transcript_header">ট্রান্সক্রিপ্ট</string>
+    <string name="settings_sessions_row_previews">এক লাইনের পূর্বরূপ</string>
     <string name="settings_sessions_return_key_sends">রিটার্ন কী দিয়ে পাঠান</string>
     <string name="settings_sessions_new_sessions_header">নতুন সেশন</string>
     <string name="settings_sessions_server_default">সার্ভারের ডিফল্ট</string>

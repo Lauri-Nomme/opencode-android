@@ -68,6 +68,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">ဆက်ရှင်များ</string>
     <string name="settings_sessions_composer_header">စာရေးကွက်</string>
+    <string name="settings_sessions_transcript_header">စကားပြောမှတ်တမ်း</string>
+    <string name="settings_sessions_row_previews">တစ်ကြောင်းတည်း အစမ်းကြည့်ရှုမှုများ</string>
     <string name="settings_sessions_return_key_sends">Return နှိပ်လျှင် ပို့မည်</string>
     <string name="settings_sessions_new_sessions_header">စက်ရှင်အသစ်များ</string>
     <string name="settings_sessions_server_default">ဆာဗာ မူရင်း</string>

@@ -50,6 +50,9 @@ object SharedKeys {
     /** Settings › Sessions › Agent Selection: the composer shows the agent and sends with the one picked. On by default. */
     val agentSelection = SharedKey.appStorage("agent-selection", true)
 
+    /** Settings › Sessions: collapsed Thinking and tool rows carry a one-line preview. On by default. */
+    val transcriptRowPreviews = SharedKey.appStorage("transcript-row-previews", true)
+
     /** Agent Selection: the agent new sessions start with (an agent ID); empty is the server's default. */
     val defaultAgentID = SharedKey.appStorage("default-agent", "")
 

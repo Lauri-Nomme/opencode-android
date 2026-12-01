@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">සැසි</string>
     <string name="settings_sessions_composer_header">පණිවිඩ සකසනය</string>
+    <string name="settings_sessions_transcript_header">සංවාද පිටපත</string>
+    <string name="settings_sessions_row_previews">එක් පේළියේ පෙරදසුන්</string>
     <string name="settings_sessions_return_key_sends">Return යතුරෙන් යවන්න</string>
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>

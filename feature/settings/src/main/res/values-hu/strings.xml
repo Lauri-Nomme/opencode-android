@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Munkamenetek</string>
     <string name="settings_sessions_composer_header">Üzenetszerkesztő</string>
+    <string name="settings_sessions_transcript_header">Átirat</string>
+    <string name="settings_sessions_row_previews">Egysoros előnézetek</string>
     <string name="settings_sessions_return_key_sends">Küldés az Enter billentyűvel</string>
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>

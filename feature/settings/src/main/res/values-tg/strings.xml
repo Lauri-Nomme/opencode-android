@@ -69,6 +69,8 @@
     <!-- Sessions -->
     <string name="settings_sessions_title">Сеансхо</string>
     <string name="settings_sessions_composer_header">Майдони паём</string>
+    <string name="settings_sessions_transcript_header">Матни суҳбат</string>
+    <string name="settings_sessions_row_previews">Пешнамоишҳои яксатра</string>
     <string name="settings_sessions_return_key_sends">Фиристодан бо тугмаи Return</string>
     <string name="settings_sessions_new_sessions_header">Сессияҳои нав</string>
     <string name="settings_sessions_server_default">Пешфарзи сервер</string>

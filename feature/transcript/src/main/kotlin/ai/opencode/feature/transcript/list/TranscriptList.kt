@@ -5,6 +5,8 @@ import ai.opencode.core.diagnostics.PerfTimeline
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionSpring
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.drawerPanSelectionHandles
@@ -18,6 +20,7 @@ import ai.opencode.feature.media.LocalLinkPreviewStore
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptLayoutTuning
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
+import ai.opencode.feature.transcript.LocalTranscriptRowPreviews
 import ai.opencode.feature.transcript.R
 import ai.opencode.feature.transcript.RowProps
 import ai.opencode.feature.transcript.NewMessagesPlacement
@@ -598,9 +601,11 @@ private fun TranscriptListContent(
     }
 
     val gutter = layoutTuning.contentGutter.dp
+    val rowPreviews by remember { shared(SharedKeys.transcriptRowPreviews).flow }.collectAsState()
     CompositionLocalProvider(
         LocalAgentImageViewport provides imageViewport,
         LocalTranscriptRowContext provides rowContext,
+        LocalTranscriptRowPreviews provides rowPreviews,
         LocalTranscriptLayoutTuning provides layoutTuning,
         LocalTranscriptTextReveal provides textReveal,
         LocalLinkPreviewStore provides linkPreviews,
