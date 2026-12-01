@@ -68,6 +68,7 @@
     <string name="transcript_tool_group_failed_count">Błędy: %1$d</string>
     <string name="transcript_expanded">Rozwinięte</string>
     <string name="transcript_thinking">Myślenie</string>
+    <string name="transcript_thinking_in_progress">Myślenie…</string>
     <string name="transcript_collapsed">Zwinięte</string>
     <string name="transcript_tool_image">Obraz z narzędzia</string>
     <string name="transcript_tool_hide_click_label">Ukryj dane wejściowe i wynik narzędzia</string>

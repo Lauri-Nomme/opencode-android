@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$dটি ব্যর্থ হয়েছে</string>
     <string name="transcript_expanded">প্রসারিত</string>
     <string name="transcript_thinking">ভাবছেন</string>
+    <string name="transcript_thinking_in_progress">ভাবছেন…</string>
     <string name="transcript_collapsed">সঙ্কুচিত</string>
     <string name="transcript_tool_image">টুলের ছবি</string>
     <string name="transcript_tool_hide_click_label">টুলের ইনপুট ও আউটপুট লুকান</string>

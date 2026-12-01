@@ -104,8 +104,14 @@ sealed interface OpenCodeLiveContentEvent {
     ) : OpenCodeLiveContentEvent
     data class TextEnded(override val messageID: String, val ordinal: Int, val text: String) : OpenCodeLiveContentEvent
     data class ReasoningStarted(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
-    data class ReasoningDelta(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
-    data class ReasoningEnded(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
+    data class ReasoningDelta(
+        override val messageID: String,
+        val ordinal: Int,
+        val delta: String,
+        /** Includes this delta when the socket observed the part from its start. */
+        val accumulatedText: String? = null,
+    ) : OpenCodeLiveContentEvent
+    data class ReasoningEnded(override val messageID: String, val ordinal: Int, val text: String) : OpenCodeLiveContentEvent
     data class ToolInputStarted(override val messageID: String, val toolID: String, val name: String) : OpenCodeLiveContentEvent
     data class ToolInputDelta(override val messageID: String, val toolID: String, val delta: String) : OpenCodeLiveContentEvent
     data class ToolInputEnded(override val messageID: String, val toolID: String, val text: String) : OpenCodeLiveContentEvent
@@ -143,6 +149,9 @@ sealed interface OpenCodeLiveContentEvent {
             is TextStarted -> "$messageID-text-$ordinal"
             is TextDelta -> "$messageID-text-$ordinal"
             is TextEnded -> "$messageID-text-$ordinal"
+            is ReasoningStarted -> "$messageID-reasoning-$ordinal"
+            is ReasoningDelta -> "$messageID-reasoning-$ordinal"
+            is ReasoningEnded -> "$messageID-reasoning-$ordinal"
             is ToolInputStarted -> "$messageID-tool-$toolID"
             is ToolInputDelta -> "$messageID-tool-$toolID"
             is ToolInputEnded -> "$messageID-tool-$toolID"
@@ -150,7 +159,7 @@ sealed interface OpenCodeLiveContentEvent {
             is ToolProgress -> "$messageID-tool-$toolID"
             is ToolSucceeded -> "$messageID-tool-$toolID"
             is ToolFailed -> "$messageID-tool-$toolID"
-            is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted, is ReasoningDelta, is ReasoningEnded -> null
+            is StepStarted, is StepStreamed, is StepEnded -> null
         }
 
     val projectsRows: Boolean get() = transcriptItemID != null
@@ -160,7 +169,9 @@ sealed interface OpenCodeLiveContentEvent {
         this is TextDelta && next is TextDelta && accumulatedText == null && next.accumulatedText == null &&
             messageID == next.messageID && ordinal == next.ordinal ->
             TextDelta(messageID, ordinal, delta + next.delta)
-        this is ReasoningDelta && next is ReasoningDelta && messageID == next.messageID && ordinal == next.ordinal -> this
+        this is ReasoningDelta && next is ReasoningDelta && accumulatedText == null && next.accumulatedText == null &&
+            messageID == next.messageID && ordinal == next.ordinal ->
+            ReasoningDelta(messageID, ordinal, delta + next.delta)
         this is ToolInputDelta && next is ToolInputDelta && messageID == next.messageID && toolID == next.toolID ->
             ToolInputDelta(messageID, toolID, delta + next.delta)
         else -> null

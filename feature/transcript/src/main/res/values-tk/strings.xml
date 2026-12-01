@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$d şowsuz boldy</string>
     <string name="transcript_expanded">Giňeldilen</string>
     <string name="transcript_thinking">Pikir ýöretme</string>
+    <string name="transcript_thinking_in_progress">Pikir ýöredýär…</string>
     <string name="transcript_collapsed">Ýygnalan</string>
     <string name="transcript_tool_image">Guralyň suraty</string>
     <string name="transcript_tool_hide_click_label">Guralyň girişini we netijesini gizle</string>

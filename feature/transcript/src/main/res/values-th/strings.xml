@@ -65,6 +65,7 @@
     <string name="transcript_tool_group_failed_count">ล้มเหลว %1$d รายการ</string>
     <string name="transcript_expanded">ขยายแล้ว</string>
     <string name="transcript_thinking">กำลังคิด</string>
+    <string name="transcript_thinking_in_progress">กำลังคิด…</string>
     <string name="transcript_collapsed">ย่อแล้ว</string>
     <string name="transcript_tool_image">รูปภาพจากเครื่องมือ</string>
     <string name="transcript_tool_hide_click_label">ซ่อนข้อมูลนำเข้าและผลลัพธ์ของเครื่องมือ</string>

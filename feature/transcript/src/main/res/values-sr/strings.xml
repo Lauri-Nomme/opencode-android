@@ -67,6 +67,7 @@
     <string name="transcript_tool_group_failed_count">Неуспешно: %1$d</string>
     <string name="transcript_expanded">Проширено</string>
     <string name="transcript_thinking">Размишљање</string>
+    <string name="transcript_thinking_in_progress">Размишљање…</string>
     <string name="transcript_collapsed">Скупљено</string>
     <string name="transcript_tool_image">Слика алата</string>
     <string name="transcript_tool_hide_click_label">Сакриј улаз и излаз алата</string>

@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$d ebaõnnestus</string>
     <string name="transcript_expanded">Laiendatud</string>
     <string name="transcript_thinking">Mõtlemine</string>
+    <string name="transcript_thinking_in_progress">Mõtlemine…</string>
     <string name="transcript_collapsed">Ahendatud</string>
     <string name="transcript_tool_image">Tööriista pilt</string>
     <string name="transcript_tool_hide_click_label">Peida tööriista sisend ja väljund</string>

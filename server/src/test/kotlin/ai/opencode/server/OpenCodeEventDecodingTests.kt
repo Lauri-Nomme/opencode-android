@@ -214,16 +214,18 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
-    fun reasoningFramesDecodeWithoutTheirText() {
+    fun reasoningFramesCarryTheirText() {
         val thinking = "hmm ".repeat(10_000)
-        val cases = listOf(
-            Triple("session.reasoning.delta", "delta", ReasoningDelta("m", 2)),
-            Triple("session.reasoning.ended", "text", ReasoningEnded("m", 2)),
+        val deltaFrame = "{\"type\":\"session.reasoning.delta\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"delta\":\"$thinking\"}}"
+        assertEquals(
+            OpenCodeServerEvent.ContentBatch("s", listOf(ReasoningDelta("m", 2, thinking))),
+            decodeStreamFrame(deltaFrame),
         )
-        for ((type, key, event) in cases) {
-            val frame = "{\"type\":\"$type\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
-            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
-        }
+        val endedFrame = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"$thinking\"}}"
+        assertEquals(
+            OpenCodeServerEvent.ContentBatch("s", listOf(ReasoningEnded("m", 2, thinking))),
+            decodeStreamFrame(endedFrame),
+        )
     }
 
     @Test
@@ -234,8 +236,8 @@ class OpenCodeEventDecodingTests {
                 TextDelta("m", 0, "Hel"),
                 TextDelta("m", 0, "lo"),
                 TextDelta("m", 1, "Other part"),
-                ReasoningDelta("m", 0),
-                ReasoningDelta("m", 0),
+                ReasoningDelta("m", 0, "a"),
+                ReasoningDelta("m", 0, "b"),
                 ToolInputDelta("m", "t", "{\"a\""),
             ),
         )
@@ -253,7 +255,7 @@ class OpenCodeEventDecodingTests {
             listOf(
                 TextDelta("m", 0, "Hello"),
                 TextDelta("m", 1, "Other part"),
-                ReasoningDelta("m", 0),
+                ReasoningDelta("m", 0, "ab"),
                 ToolInputDelta("m", "t", "{\"a\":1}"),
                 ToolInputDelta("m", "u", "{}"),
                 TextDelta("m", 0, "!"),
@@ -313,7 +315,7 @@ class OpenCodeEventDecodingTests {
             )
         }
         assertNull(decodeStreamFrame("""{"type":"session.compaction.delta","data":{"sessionID":"ses_compact","text":"Summary"}}"""))
-        assertFalse(OpenCodeLiveContentEvent.ReasoningEnded("m", 0).isDurableBoundary)
+        assertFalse(OpenCodeLiveContentEvent.ReasoningEnded("m", 0, "").isDurableBoundary)
         assertTrue(TextEnded("m", 0, "hello").isDurableBoundary)
     }
 

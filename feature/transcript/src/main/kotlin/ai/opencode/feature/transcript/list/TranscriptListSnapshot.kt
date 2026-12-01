@@ -90,7 +90,8 @@ data class TranscriptListSnapshot(
             val props = HashMap<String, RowProps>()
             val growingStableID: String? = if (configuration.isRunning) {
                 entryRows.lastOrNull { (_, row) ->
-                    (row.entry as? TranscriptEntry.Single)?.item is OpenCodeTranscriptItem.AssistantMarkdown
+                    val item = (row.entry as? TranscriptEntry.Single)?.item
+                    item is OpenCodeTranscriptItem.AssistantMarkdown || item is OpenCodeTranscriptItem.AssistantReasoning
                 }?.first
             } else {
                 null

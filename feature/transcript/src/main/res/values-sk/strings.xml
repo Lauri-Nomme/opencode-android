@@ -68,6 +68,7 @@
     <string name="transcript_tool_group_failed_count">%1$d zlyhalo</string>
     <string name="transcript_expanded">Rozbalené</string>
     <string name="transcript_thinking">Premýšľanie</string>
+    <string name="transcript_thinking_in_progress">Premýšľam…</string>
     <string name="transcript_collapsed">Zbalené</string>
     <string name="transcript_tool_image">Obrázok z nástroja</string>
     <string name="transcript_tool_hide_click_label">Skryť vstup a výstup nástroja</string>

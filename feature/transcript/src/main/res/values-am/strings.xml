@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$d አልተሳኩም</string>
     <string name="transcript_expanded">ተዘርግቷል</string>
     <string name="transcript_thinking">ማሰብ</string>
+    <string name="transcript_thinking_in_progress">በማሰብ ላይ…</string>
     <string name="transcript_collapsed">ተሰብስቧል</string>
     <string name="transcript_tool_image">የመሳሪያ ምስል</string>
     <string name="transcript_tool_hide_click_label">የመሳሪያውን ግቤትና ውጤት ደብቅ</string>

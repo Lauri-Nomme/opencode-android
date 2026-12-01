@@ -65,6 +65,7 @@
     <string name="transcript_tool_group_failed_count">%1$d បានបរាជ័យ</string>
     <string name="transcript_expanded">បានពង្រីក</string>
     <string name="transcript_thinking">ការគិត</string>
+    <string name="transcript_thinking_in_progress">កំពុងគិត…</string>
     <string name="transcript_collapsed">បានបង្រួម</string>
     <string name="transcript_tool_image">រូបភាពពីឧបករណ៍</string>
     <string name="transcript_tool_hide_click_label">លាក់ធាតុបញ្ចូល និងលទ្ធផលរបស់ឧបករណ៍</string>

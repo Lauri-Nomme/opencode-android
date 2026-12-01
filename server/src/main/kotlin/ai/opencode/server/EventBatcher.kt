@@ -126,7 +126,36 @@ class EventBatcher(
                     if (focused) hooks.prepareMarkdown(id, event.text, false)
                     event
                 }
-                is OpenCodeLiveContentEvent.ReasoningDelta, is OpenCodeLiveContentEvent.ToolInputDelta -> if (shed) continue else event
+                is OpenCodeLiveContentEvent.ReasoningStarted -> {
+                    val id = "${event.messageID}-reasoning-${event.ordinal}"
+                    if (id !in discarded) liveText.getOrPut(id) { PartText(sessionID, fromStart = true) }
+                    event
+                }
+                is OpenCodeLiveContentEvent.ReasoningDelta -> {
+                    val id = "${event.messageID}-reasoning-${event.ordinal}"
+                    if (id in discarded) continue
+                    val part = liveText.getOrPut(id) { PartText(sessionID, fromStart = false) }
+                    part.bytes += utf8Length(event.delta)
+                    if ((shed && !part.fromStart) || (!focused && part.bytes > OFFSCREEN_PART_BYTE_LIMIT)) {
+                        discard(id)
+                        continue
+                    }
+                    part.text.append(event.delta)
+                    if (shed) continue
+                    if (!part.fromStart && !focused) event else {
+                        val text = part.text.toString()
+                        if (focused) hooks.prepareMarkdown(id, text, true)
+                        if (part.fromStart) event.copy(accumulatedText = text) else event
+                    }
+                }
+                is OpenCodeLiveContentEvent.ReasoningEnded -> {
+                    val id = "${event.messageID}-reasoning-${event.ordinal}"
+                    liveText.remove(id)
+                    discarded.remove(id)
+                    if (focused) hooks.prepareMarkdown(id, event.text, false)
+                    event
+                }
+                is OpenCodeLiveContentEvent.ToolInputDelta -> if (shed) continue else event
                 else -> event
             }
             kept += prepared

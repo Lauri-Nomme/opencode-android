@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$d uğursuz oldu</string>
     <string name="transcript_expanded">Genişləndirilib</string>
     <string name="transcript_thinking">Düşünür</string>
+    <string name="transcript_thinking_in_progress">Düşünür…</string>
     <string name="transcript_collapsed">Yığılıb</string>
     <string name="transcript_tool_image">Alət şəkli</string>
     <string name="transcript_tool_hide_click_label">Alətin giriş və çıxışını gizlət</string>

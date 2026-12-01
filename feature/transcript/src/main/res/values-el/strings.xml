@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$d απέτυχαν</string>
     <string name="transcript_expanded">Αναπτυγμένο</string>
     <string name="transcript_thinking">Σκέψη</string>
+    <string name="transcript_thinking_in_progress">Σκέψη…</string>
     <string name="transcript_collapsed">Συμπτυγμένο</string>
     <string name="transcript_tool_image">Εικόνα εργαλείου</string>
     <string name="transcript_tool_hide_click_label">Απόκρυψη εισόδου και εξόδου εργαλείου</string>

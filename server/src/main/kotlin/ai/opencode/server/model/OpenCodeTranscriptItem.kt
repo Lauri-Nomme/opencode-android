@@ -156,7 +156,12 @@ sealed interface OpenCodePromptSource {
 @Serializable
 sealed interface OpenCodeTranscriptItem {
     val id: String
-    val isInProgressText: Boolean get() = this is AssistantMarkdown && inProgress
+    val isInProgressText: Boolean
+        get() = when (this) {
+            is AssistantMarkdown -> inProgress
+            is AssistantReasoning -> inProgress
+            else -> false
+        }
 
     /** [source] is set when an agent sent it. */
     @Serializable @SerialName("userText")

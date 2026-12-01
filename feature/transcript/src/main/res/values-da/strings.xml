@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$d mislykkedes</string>
     <string name="transcript_expanded">Udvidet</string>
     <string name="transcript_thinking">Tænker</string>
+    <string name="transcript_thinking_in_progress">Tænker…</string>
     <string name="transcript_collapsed">Foldet sammen</string>
     <string name="transcript_tool_image">Billede fra værktøj</string>
     <string name="transcript_tool_hide_click_label">Skjul værktøjets input og output</string>

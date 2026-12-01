@@ -66,6 +66,7 @@
     <string name="transcript_tool_group_failed_count">%1$d fehlgeschlagen</string>
     <string name="transcript_expanded">Ausgeklappt</string>
     <string name="transcript_thinking">Denkt nach</string>
+    <string name="transcript_thinking_in_progress">Denkt nach…</string>
     <string name="transcript_collapsed">Eingeklappt</string>
     <string name="transcript_tool_image">Tool-Bild</string>
     <string name="transcript_tool_hide_click_label">Tool-Eingabe und -Ausgabe verstecken</string>

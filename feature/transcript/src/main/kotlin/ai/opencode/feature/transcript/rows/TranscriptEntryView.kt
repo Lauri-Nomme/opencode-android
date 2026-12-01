@@ -115,7 +115,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             }
         }
 
-        is OpenCodeTranscriptItem.AssistantReasoning -> ReasoningView(entry, item)
+        is OpenCodeTranscriptItem.AssistantReasoning -> ReasoningView(entry, item, props.isGrowing)
 
         is OpenCodeTranscriptItem.Tool -> ToolView(entry, item.id, item.call, props.subagents)
 
@@ -233,13 +233,14 @@ private fun CompactionView(entry: TranscriptEntry, id: String, info: OpenCodeCom
  * Opened, its Markdown shows in secondary text.
  */
 @Composable
-private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.AssistantReasoning) {
+private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.AssistantReasoning, isGrowing: Boolean) {
     val context = LocalTranscriptRowContext.current
     val colors = OpenCodeTheme.colors
     val disclosure = context.disclosure
-    val isExpanded = disclosure.isOpen(TranscriptDisclosureState.Kind.Reasonings, item.id)
+    val isOpen = disclosure.isOpen(TranscriptDisclosureState.Kind.Reasonings, item.id)
+    val isExpanded = item.inProgress || isOpen
     val toggle = { disclosure.toggle(TranscriptDisclosureState.Kind.Reasonings, item.id, entry.id) }
-    val title = stringResource(R.string.transcript_thinking)
+    val title = if (item.inProgress) stringResource(R.string.transcript_thinking_in_progress) else stringResource(R.string.transcript_thinking)
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     Column {
@@ -266,7 +267,7 @@ private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.A
         DisclosedContent(isExpanded) {
             val blocks = rememberMarkdownBlocks("${item.id}-reasoning", item.text)
             CompositionLocalProvider(LocalContentColor provides colors.secondaryText, LocalMarkdownSecondary provides true) {
-                MarkdownBlocksView(blocks, Modifier.fillMaxWidth().padding(start = 16.dp, top = TranscriptMetrics.standard))
+                MarkdownBlocksView(blocks, Modifier.fillMaxWidth().padding(start = 16.dp, top = TranscriptMetrics.standard), isGrowing = isGrowing, selectionItemID = item.id)
             }
         }
     }

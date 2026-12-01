@@ -67,6 +67,7 @@
     <string name="transcript_tool_group_failed_count">%1$d neuspješnih</string>
     <string name="transcript_expanded">Prošireno</string>
     <string name="transcript_thinking">Razmišljanje</string>
+    <string name="transcript_thinking_in_progress">Razmišljam…</string>
     <string name="transcript_collapsed">Sažeto</string>
     <string name="transcript_tool_image">Slika alata</string>
     <string name="transcript_tool_hide_click_label">Sakrij unos i izlaz alata</string>

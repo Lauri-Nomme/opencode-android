@@ -68,6 +68,7 @@
     <string name="transcript_tool_group_failed_count">С ошибкой: %1$d</string>
     <string name="transcript_expanded">Развёрнуто</string>
     <string name="transcript_thinking">Размышление</string>
+    <string name="transcript_thinking_in_progress">Размышление…</string>
     <string name="transcript_collapsed">Свёрнуто</string>
     <string name="transcript_tool_image">Изображение инструмента</string>
     <string name="transcript_tool_hide_click_label">Скрыть ввод и вывод инструмента</string>
