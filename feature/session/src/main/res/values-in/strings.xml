@@ -317,6 +317,7 @@
     <string name="session_git_no_changes">Tidak ada perubahan yang belum di-commit</string>
     <string name="session_git_no_commits">Tidak ada commit</string>
     <string name="session_git_no_matches">Tidak ada commit yang cocok</string>
+    <string name="session_git_retry">Coba lagi</string>
     <string name="session_git_search_placeholder">Cari pesan atau hash</string>
     <string name="session_git_load_more">Muat lebih banyak</string>
     <string name="session_git_binary">Tidak ada diff teks untuk ditampilkan</string>

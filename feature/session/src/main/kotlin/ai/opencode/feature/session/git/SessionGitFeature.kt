@@ -80,6 +80,8 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         val retries: Int = 0,
         /** Git repositories to choose from: the session's folder and its immediate child repos, newest first. */
         val roots: List<String> = emptyList(),
+        /** Bumped per repository load; a slower earlier answer is dropped. */
+        val vcsGeneration: Int = 0,
         /** The repository the page reads. */
         val root: String = directory,
     )
@@ -88,8 +90,8 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         data object Loaded : Action
         data object Refresh : Action
         data class TabChanged(val tab: Tab) : Action
-        data class LoadedState(val branch: String?, val changes: List<OpenCodeVcsFileStatus>) : Action
-        data object Failed : Action
+        data class LoadedState(val branch: String?, val changes: List<OpenCodeVcsFileStatus>, val generation: Int) : Action
+        data class Failed(val generation: Int) : Action
         data object HistoryLoaded : Action
         data class HistoryPage(val commits: List<Commit>, val hasMore: Boolean) : Action
         data class HistoryFailed(val message: String) : Action
@@ -114,18 +116,27 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Loaded -> Reduced(state, Effect.run { send -> load(state, send) })
         Action.Refresh -> Reduced(state.copy(loading = true, error = null, detail = null), Effect.run { send -> send(Action.Loaded) })
-        is Action.TabChanged -> Reduced(
-            state.copy(tab = action.tab),
-            if (action.tab == Tab.History && state.commits.isEmpty() && !state.historyLoading) Effect.run { send -> loadHistory(state, append = false, send = send) } else Effect.none(),
-        )
-        is Action.LoadedState -> Reduced(state.copy(loading = false, error = null, branch = action.branch, changes = action.changes))
-        Action.Failed -> if (state.retries < 1) {
+        is Action.TabChanged -> {
+            val needsHistory = action.tab == Tab.History && state.commits.isEmpty() && !state.historyLoading
+            Reduced(
+                state.copy(tab = action.tab, historyLoading = state.historyLoading || needsHistory),
+                if (needsHistory) Effect.run { send -> loadHistory(state, append = false, send) } else Effect.none(),
+            )
+        }
+        is Action.LoadedState -> if (action.generation != state.vcsGeneration) {
+            Reduced(state)
+        } else {
+            Reduced(state.copy(loading = false, error = null, branch = action.branch, changes = action.changes))
+        }
+        is Action.Failed -> if (action.generation != state.vcsGeneration) {
+            Reduced(state)
+        } else if (state.retries < 1) {
             Reduced(state.copy(loading = true, error = null, retries = state.retries + 1), Effect.run { send ->
                 delay(1_200)
                 send(Action.Loaded)
             })
         } else {
-            Reduced(state.copy(loading = false, error = localized(R.string.session_git_read_failed)))
+            Reduced(state.copy(loading = false, error = localized(R.string.session_git_read_failed), historyLoading = false))
         }
         Action.HistoryLoaded -> Reduced(state.copy(historyLoading = false, historyError = null))
         is Action.HistoryPage -> Reduced(
@@ -171,15 +182,32 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         Action.ScratchNamed -> Reduced(state.copy(scratchNamed = true))
         is Action.RootsLoaded -> {
             val default = action.roots.firstOrNull().takeIf { state.roots.isEmpty() } ?: state.root
+            val generation = state.vcsGeneration + 1
+            val next = state.copy(roots = action.roots, root = default, loading = true, error = null, branch = null, vcsGeneration = generation)
+            Reduced(next, Effect.run { send -> loadVcs(next, send) })
+        }
+        is Action.RootSelected -> {
+            val next = state.copy(
+                root = action.root,
+                loading = true,
+                error = null,
+                branch = null,
+                changes = emptyList(),
+                detail = null,
+                retries = 1,
+                commits = emptyList(),
+                query = "",
+                historyLoading = state.tab == Tab.History,
+                vcsGeneration = state.vcsGeneration + 1,
+            )
             Reduced(
-                state.copy(roots = action.roots, root = default, loading = true, error = null),
-                Effect.run { send -> loadVcs(state.copy(root = default), send) },
+                next,
+                Effect.run { send ->
+                    loadVcs(next, send)
+                    if (next.tab == Tab.History) loadHistory(next, append = false, send)
+                },
             )
         }
-        is Action.RootSelected -> Reduced(
-            state.copy(root = action.root, loading = true, error = null, changes = emptyList(), detail = null, retries = 1, commits = emptyList(), query = ""),
-            Effect.run { send -> loadVcs(state.copy(root = action.root), send) },
-        )
         is Action.QueryChanged -> {
             val generation = state.searchGeneration + 1
             Reduced(
@@ -199,7 +227,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
     private suspend fun load(state: State, send: Send<Action>) {
         val roots = runCatching { loadRoots(state, send) }.getOrNull()
-        if (roots != null) send(Action.RootsLoaded(roots)) else send(Action.Failed)
+        if (roots != null) send(Action.RootsLoaded(roots)) else send(Action.Failed(state.vcsGeneration))
     }
 
     /** The session's folder and its immediate child repositories, most recently touched first. */
@@ -218,9 +246,9 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         try {
             val branch = client.vcsBranch(state.server, state.root)
             val changes = client.vcsStatus(state.server, state.root)
-            send(Action.LoadedState(branch.current, changes))
+            send(Action.LoadedState(branch.current, changes, state.vcsGeneration))
         } catch (error: Throwable) {
-            send(Action.Failed)
+            send(Action.Failed(state.vcsGeneration))
         }
     }
 

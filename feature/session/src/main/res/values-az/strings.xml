@@ -327,6 +327,7 @@
     <string name="session_git_no_changes">Kommit edilməmiş dəyişiklik yoxdur</string>
     <string name="session_git_no_commits">Kommit yoxdur</string>
     <string name="session_git_no_matches">Uyğun kommit yoxdur</string>
+    <string name="session_git_retry">Yenidən cəhd et</string>
     <string name="session_git_search_placeholder">Mesaj və ya hash axtar</string>
     <string name="session_git_load_more">Daha çox yüklə</string>
     <string name="session_git_binary">Göstəriləcək mətn fərqi yoxdur</string>

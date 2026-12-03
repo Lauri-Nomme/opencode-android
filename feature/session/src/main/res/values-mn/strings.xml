@@ -327,6 +327,7 @@
     <string name="session_git_no_changes">Коммитлогдоогүй өөрчлөлт байхгүй</string>
     <string name="session_git_no_commits">Коммит байхгүй</string>
     <string name="session_git_no_matches">Тохирох коммит байхгүй</string>
+    <string name="session_git_retry">Дахин оролдох</string>
     <string name="session_git_search_placeholder">Мессеж эсвэл хэш хайх</string>
     <string name="session_git_load_more">Илүү ихийг ачаалах</string>
     <string name="session_git_binary">Харуулах текстэн ялгаа байхгүй</string>

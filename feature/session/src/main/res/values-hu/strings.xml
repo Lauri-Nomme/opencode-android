@@ -327,6 +327,7 @@
     <string name="session_git_no_changes">Nincs véglegesítetlen változás</string>
     <string name="session_git_no_commits">Nincsenek véglegesítések</string>
     <string name="session_git_no_matches">Nincs megfelelő véglegesítés</string>
+    <string name="session_git_retry">Próbálja újra</string>
     <string name="session_git_search_placeholder">Üzenetek vagy hash keresése</string>
     <string name="session_git_load_more">Több betöltése</string>
     <string name="session_git_binary">Nincs megjeleníthető szöveges diff</string>

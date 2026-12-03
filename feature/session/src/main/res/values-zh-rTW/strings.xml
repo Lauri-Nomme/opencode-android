@@ -317,6 +317,7 @@
     <string name="session_git_no_changes">沒有未提交的變更</string>
     <string name="session_git_no_commits">沒有提交</string>
     <string name="session_git_no_matches">沒有符合的提交</string>
+    <string name="session_git_retry">再試一次</string>
     <string name="session_git_search_placeholder">搜尋訊息或雜湊</string>
     <string name="session_git_load_more">載入更多</string>
     <string name="session_git_binary">沒有可顯示的文字差異</string>

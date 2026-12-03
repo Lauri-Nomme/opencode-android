@@ -337,6 +337,7 @@
     <string name="session_git_no_changes">Nicio modificare necommisă</string>
     <string name="session_git_no_commits">Niciun commit</string>
     <string name="session_git_no_matches">Niciun commit potrivit</string>
+    <string name="session_git_retry">Încearcă din nou</string>
     <string name="session_git_search_placeholder">Caută mesaje sau un hash</string>
     <string name="session_git_load_more">Încarcă mai mult</string>
     <string name="session_git_binary">Niciun diff textual de afișat</string>

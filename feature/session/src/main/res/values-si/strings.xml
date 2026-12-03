@@ -327,6 +327,7 @@
     <string name="session_git_no_changes">කමිට් නොකළ වෙනස්කම් නැත</string>
     <string name="session_git_no_commits">කමිට් නැත</string>
     <string name="session_git_no_matches">ගැළපෙන කමිට් නැත</string>
+    <string name="session_git_retry">නැවත උත්සාහ කරන්න</string>
     <string name="session_git_search_placeholder">පණිවිඩ හෝ හැෂ් එකක් සොයන්න</string>
     <string name="session_git_load_more">වැඩිපුර පටවන්න</string>
     <string name="session_git_binary">පෙන්වීමට පෙළ වෙනසක් නැත</string>

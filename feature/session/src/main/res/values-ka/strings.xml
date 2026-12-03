@@ -327,6 +327,7 @@
     <string name="session_git_no_changes">დაუკომიტებელი ცვლილებები არ არის</string>
     <string name="session_git_no_commits">კომიტები არ არის</string>
     <string name="session_git_no_matches">შესაბამისი კომიტები არ არის</string>
+    <string name="session_git_retry">ხელახლა ცდა</string>
     <string name="session_git_search_placeholder">მოძებნე შეტყობინებები ან hash</string>
     <string name="session_git_load_more">ჩატვირთეთ მეტი</string>
     <string name="session_git_binary">სატექსტო განსხვავება არ არის</string>

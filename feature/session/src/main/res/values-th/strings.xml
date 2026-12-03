@@ -317,6 +317,7 @@
     <string name="session_git_no_changes">ไม่มีการเปลี่ยนแปลงที่ยังไม่คอมมิต</string>
     <string name="session_git_no_commits">ยังไม่มีคอมมิต</string>
     <string name="session_git_no_matches">ไม่พบคอมมิตที่ตรงกัน</string>
+    <string name="session_git_retry">ลองอีกครั้ง</string>
     <string name="session_git_search_placeholder">ค้นหาข้อความหรือแฮช</string>
     <string name="session_git_load_more">โหลดเพิ่มเติม</string>
     <string name="session_git_binary">ไม่มี diff ข้อความให้แสดง</string>

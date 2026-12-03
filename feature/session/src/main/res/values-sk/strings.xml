@@ -347,6 +347,7 @@
     <string name="session_git_no_changes">Žiadne neuložené zmeny</string>
     <string name="session_git_no_commits">Žiadne commity</string>
     <string name="session_git_no_matches">Žiadne zodpovedajúce commity</string>
+    <string name="session_git_retry">Skúsiť znova</string>
     <string name="session_git_search_placeholder">Hľadať správy alebo hash</string>
     <string name="session_git_load_more">Načítať viac</string>
     <string name="session_git_binary">Žiadny textový rozdiel na zobrazenie</string>

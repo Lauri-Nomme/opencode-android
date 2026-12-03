@@ -327,6 +327,7 @@
     <string name="session_git_no_changes">Keine nicht committeten Änderungen</string>
     <string name="session_git_no_commits">Keine Commits</string>
     <string name="session_git_no_matches">Keine passenden Commits</string>
+    <string name="session_git_retry">Erneut versuchen</string>
     <string name="session_git_search_placeholder">Nachrichten oder einen Hash durchsuchen</string>
     <string name="session_git_load_more">Mehr laden</string>
     <string name="session_git_binary">Kein Text-Diff zum Anzeigen</string>

@@ -347,6 +347,7 @@
     <string name="session_git_no_changes">Nėra neįrašytų pakeitimų</string>
     <string name="session_git_no_commits">Nėra pakeitimų įrašų</string>
     <string name="session_git_no_matches">Nėra atitinkančių pakeitimų įrašų</string>
+    <string name="session_git_retry">Bandyti dar kartą</string>
     <string name="session_git_search_placeholder">Ieškoti žinučių arba maišos</string>
     <string name="session_git_load_more">Įkelti daugiau</string>
     <string name="session_git_binary">Nėra tekstinio skirtumo, kurį būtų galima parodyti.</string>

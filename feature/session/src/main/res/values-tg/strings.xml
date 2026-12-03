@@ -327,6 +327,7 @@
     <string name="session_git_no_changes">Тағйироти коммитнашуда нест</string>
     <string name="session_git_no_commits">Коммитҳо нест</string>
     <string name="session_git_no_matches">Коммитҳои мувофиқ нест</string>
+    <string name="session_git_retry">Аз нав кӯшиш кунед</string>
     <string name="session_git_search_placeholder">Ҷустуҷӯи паёмҳо ё ҳэш</string>
     <string name="session_git_load_more">Бештар бор кунед</string>
     <string name="session_git_binary">Барои нишон додан фарқияти матнӣ нест</string>
