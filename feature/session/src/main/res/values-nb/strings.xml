@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">Laster…</string>
     <string name="session_media_earlier_failed">Kunne ikke laste inn tidligere meldinger. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="session_media_earlier_nothing_new">Ingenting nytt her i meldingene som nettopp ble lastet inn. Tidligere meldinger kan ha mer.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Oppdater</string>
+    <string name="session_git_changes">Endringer</string>
+    <string name="session_git_history">Historikk</string>
+    <string name="session_git_no_changes">Ingen endringer som ikke er sjekket inn</string>
+    <string name="session_git_no_commits">Ingen innsjekkinger</string>
+    <string name="session_git_load_more">Last inn flere</string>
+    <string name="session_git_binary">Ingen tekstdiff å vise</string>
+    <string name="session_git_read_failed">Kunne ikke lese dette depotet.</string>
+    <string name="session_git_history_failed">Kunne ikke lese historikken.</string>
+    <string name="session_git_diff_failed">Kunne ikke lese diffen.</string>
+    <string name="session_git_commit_failed">Kunne ikke lese innsjekkingen.</string>
+    <string name="session_git_timeout">Git tar for lang tid</string>
 </resources>

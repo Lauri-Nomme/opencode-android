@@ -169,11 +169,12 @@ internal suspend inline fun <reified T> request(
     retry: RetryPolicy? = null,
     followsRedirects: Boolean = true,
     isConnectionProbe: Boolean = false,
+    headers: Map<String, String> = emptyMap(),
     server: OpenCodeServer,
 ): T {
     val response = perform(
         path, query, method, body, timeout, idempotency, retry, followsRedirects,
-        isConnectionProbe = isConnectionProbe, server = server,
+        isConnectionProbe = isConnectionProbe, headers = headers, server = server,
     )
     return decodedAs(response.data)
 }
@@ -204,6 +205,7 @@ internal suspend fun perform(
     followsRedirects: Boolean = true,
     longPoll: Boolean = false,
     isConnectionProbe: Boolean = false,
+    headers: Map<String, String> = emptyMap(),
     server: OpenCodeServer,
 ): MeasuredResponse {
     val url = server.endpoint(path, query) ?: throw OpenCodeClientError(localized(R.string.server_error_invalid_url))
@@ -231,7 +233,7 @@ internal suspend fun perform(
             try {
                 performOnce(
                     targetURL, path, method, body, timeout, followsRedirects, longPoll, isConnectionProbe,
-                    interruptibleSince = if (interruptible) epoch else null, server = target,
+                    interruptibleSince = if (interruptible) epoch else null, headers = headers, server = target,
                 )
             } catch (error: OpenCodeClientError) {
                 // The address in use didn't answer: the next attempt races again.
@@ -270,6 +272,7 @@ private suspend fun performOnce(
     longPoll: Boolean,
     isConnectionProbe: Boolean,
     interruptibleSince: ServerLinkEpoch?,
+    headers: Map<String, String>,
     server: OpenCodeServer,
 ): MeasuredResponse {
     val requestID = UUID.randomUUID().toString().uppercase()
@@ -282,6 +285,7 @@ private suspend fun performOnce(
         .method(method, requestBody(method, body))
         .header("Accept", "application/json")
     server.authorize(builder)
+    headers.forEach { (name, value) -> builder.header(name, value) }
     applyCapabilities(builder)
     correlation.identify(builder, requestID)
     // A read hung on a socket the phone has moved away from goes again on fresh pools or the

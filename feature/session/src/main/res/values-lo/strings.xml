@@ -310,4 +310,17 @@
     <string name="session_media_loading_earlier">ກຳລັງໂຫຼດ…</string>
     <string name="session_media_earlier_failed">ໂຫຼດຂໍ້ຄວາມກ່ອນໜ້າບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ຂອງເຈົ້າແລ້ວລອງໃໝ່.</string>
     <string name="session_media_earlier_nothing_new">ຂໍ້ຄວາມທີ່ຫາກໍໂຫຼດບໍ່ມີຫຍັງໃໝ່. ຂໍ້ຄວາມກ່ອນໜ້າອາດມີເພີ່ມ.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">ໂຫຼດໃໝ່</string>
+    <string name="session_git_changes">ການປ່ຽນແປງ</string>
+    <string name="session_git_history">ປະຫວັດ</string>
+    <string name="session_git_no_changes">ບໍ່ມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ຄອມມິດ</string>
+    <string name="session_git_no_commits">ບໍ່ມີຄອມມິດ</string>
+    <string name="session_git_load_more">ໂຫຼດເພີ່ມເຕີມ</string>
+    <string name="session_git_binary">ບໍ່ມີຄວາມແຕກຕ່າງຂໍ້ຄວາມໃຫ້ສະແດງ</string>
+    <string name="session_git_read_failed">ອ່ານບ່ອນເກັບຂໍ້ມູນນີ້ບໍ່ໄດ້.</string>
+    <string name="session_git_history_failed">ອ່ານປະຫວັດບໍ່ໄດ້.</string>
+    <string name="session_git_diff_failed">ອ່ານຄວາມແຕກຕ່າງບໍ່ໄດ້.</string>
+    <string name="session_git_commit_failed">ອ່ານຄອມມິດບໍ່ໄດ້.</string>
+    <string name="session_git_timeout">Git ໃຊ້ເວລາດົນເກີນໄປ</string>
 </resources>

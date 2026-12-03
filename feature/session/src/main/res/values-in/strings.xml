@@ -310,4 +310,17 @@
     <string name="session_media_loading_earlier">Memuat…</string>
     <string name="session_media_earlier_failed">Gagal memuat pesan sebelumnya. Periksa koneksi Anda lalu coba lagi.</string>
     <string name="session_media_earlier_nothing_new">Tidak ada yang baru di pesan yang baru dimuat. Pesan sebelumnya mungkin masih ada isinya.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Segarkan</string>
+    <string name="session_git_changes">Perubahan</string>
+    <string name="session_git_history">Riwayat</string>
+    <string name="session_git_no_changes">Tidak ada perubahan yang belum di-commit</string>
+    <string name="session_git_no_commits">Tidak ada commit</string>
+    <string name="session_git_load_more">Muat lebih banyak</string>
+    <string name="session_git_binary">Tidak ada diff teks untuk ditampilkan</string>
+    <string name="session_git_read_failed">Gagal membaca repositori ini.</string>
+    <string name="session_git_history_failed">Gagal membaca riwayat.</string>
+    <string name="session_git_diff_failed">Gagal membaca diff.</string>
+    <string name="session_git_commit_failed">Gagal membaca commit.</string>
+    <string name="session_git_timeout">Git terlalu lama merespons</string>
 </resources>

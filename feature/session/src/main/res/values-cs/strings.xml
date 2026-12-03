@@ -340,4 +340,17 @@
     <string name="session_media_loading_earlier">Načítání…</string>
     <string name="session_media_earlier_failed">Starší zprávy se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="session_media_earlier_nothing_new">Mezi právě načtenými zprávami není nic nového. Starší zprávy mohou obsahovat více.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Obnovit</string>
+    <string name="session_git_changes">Změny</string>
+    <string name="session_git_history">Historie</string>
+    <string name="session_git_no_changes">Žádné necommitnuté změny</string>
+    <string name="session_git_no_commits">Žádné commity</string>
+    <string name="session_git_load_more">Načíst více</string>
+    <string name="session_git_binary">Žádný textový rozdíl k zobrazení</string>
+    <string name="session_git_read_failed">Tento repozitář se nepodařilo načíst.</string>
+    <string name="session_git_history_failed">Historii se nepodařilo načíst.</string>
+    <string name="session_git_diff_failed">Rozdíl se nepodařilo načíst.</string>
+    <string name="session_git_commit_failed">Commit se nepodařilo načíst.</string>
+    <string name="session_git_timeout">Git trvá příliš dlouho</string>
 </resources>

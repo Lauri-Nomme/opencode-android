@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">Heintar…</string>
     <string name="session_media_earlier_failed">Kundi ikki heinta eldri boð. Kanna sambandið og royn aftur.</string>
     <string name="session_media_earlier_nothing_new">Einki nýtt her í boðunum, sum júst vórðu heintað. Eldri boð kunnu hava meira.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Dagfør</string>
+    <string name="session_git_changes">Broytingar</string>
+    <string name="session_git_history">Søga</string>
+    <string name="session_git_no_changes">Ongar óinnlagdar broytingar</string>
+    <string name="session_git_no_commits">Ongar innleggingar</string>
+    <string name="session_git_load_more">Last meira inn</string>
+    <string name="session_git_binary">Eingin tekstligur munur at vísa</string>
+    <string name="session_git_read_failed">Kundi ikki lesa hesa goymsluna.</string>
+    <string name="session_git_history_failed">Kundi ikki lesa søguna.</string>
+    <string name="session_git_diff_failed">Kundi ikki lesa munin.</string>
+    <string name="session_git_commit_failed">Kundi ikki lesa innleggingina.</string>
+    <string name="session_git_timeout">Git tekur ov langa tíð</string>
 </resources>

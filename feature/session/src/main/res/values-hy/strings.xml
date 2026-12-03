@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">Բեռնվում է…</string>
     <string name="session_media_earlier_failed">Չհաջողվեց բեռնել նախորդ հաղորդագրությունները։ Ստուգեք կապը և կրկին փորձեք։</string>
     <string name="session_media_earlier_nothing_new">Հենց բեռնված հաղորդագրություններում նոր ոչինչ չկա։ Նախորդներում կարող է ավելին լինել։</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Թարմացնել</string>
+    <string name="session_git_changes">Փոփոխություններ</string>
+    <string name="session_git_history">Պատմություն</string>
+    <string name="session_git_no_changes">Չկան չքոմիթված փոփոխություններ</string>
+    <string name="session_git_no_commits">Չկան քոմիթներ</string>
+    <string name="session_git_load_more">Բեռնել ավելին</string>
+    <string name="session_git_binary">Ցուցադրելու տեքստային տարբերություն չկա</string>
+    <string name="session_git_read_failed">Չհաջողվեց կարդալ այս պահոցը։</string>
+    <string name="session_git_history_failed">Չհաջողվեց կարդալ պատմությունը։</string>
+    <string name="session_git_diff_failed">Չհաջողվեց կարդալ տարբերությունը։</string>
+    <string name="session_git_commit_failed">Չհաջողվեց կարդալ քոմիթը։</string>
+    <string name="session_git_timeout">Git-ը չափազանց երկար է տևում</string>
 </resources>

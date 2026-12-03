@@ -330,4 +330,17 @@
     <string name="session_media_loading_earlier">Notiek ielāde…</string>
     <string name="session_media_earlier_failed">Neizdevās ielādēt iepriekšējās ziņas. Pārbaudi savienojumu un mēģini vēlreiz.</string>
     <string name="session_media_earlier_nothing_new">Tikko ielādētajās ziņās nekā jauna nav. Iepriekšējās var saturēt vairāk.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Atsvaidzināt</string>
+    <string name="session_git_changes">Izmaiņas</string>
+    <string name="session_git_history">Vēsture</string>
+    <string name="session_git_no_changes">Nav neiesniegtu izmaiņu</string>
+    <string name="session_git_no_commits">Nav iesniegumu</string>
+    <string name="session_git_load_more">Ielādēt vairāk</string>
+    <string name="session_git_binary">Nav teksta atšķirību, ko rādīt</string>
+    <string name="session_git_read_failed">Neizdevās nolasīt šo repozitoriju.</string>
+    <string name="session_git_history_failed">Neizdevās nolasīt vēsturi.</string>
+    <string name="session_git_diff_failed">Neizdevās nolasīt atšķirības.</string>
+    <string name="session_git_commit_failed">Neizdevās nolasīt iesniegumu.</string>
+    <string name="session_git_timeout">Git aizņem pārāk ilgu laiku</string>
 </resources>

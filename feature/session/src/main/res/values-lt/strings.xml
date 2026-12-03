@@ -340,4 +340,17 @@
     <string name="session_media_loading_earlier">Įkeliama…</string>
     <string name="session_media_earlier_failed">Nepavyko įkelti ankstesnių žinučių. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="session_media_earlier_nothing_new">Ką tik įkeltose žinutėse nieko naujo. Ankstesnėse gali būti daugiau.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Atnaujinti</string>
+    <string name="session_git_changes">Pakeitimai</string>
+    <string name="session_git_history">Istorija</string>
+    <string name="session_git_no_changes">Nėra neįrašytų pakeitimų</string>
+    <string name="session_git_no_commits">Nėra pakeitimų įrašų</string>
+    <string name="session_git_load_more">Įkelti daugiau</string>
+    <string name="session_git_binary">Nėra tekstinio skirtumo, kurį būtų galima parodyti.</string>
+    <string name="session_git_read_failed">Nepavyko perskaityti šios saugyklos.</string>
+    <string name="session_git_history_failed">Nepavyko perskaityti istorijos.</string>
+    <string name="session_git_diff_failed">Nepavyko perskaityti skirtumo.</string>
+    <string name="session_git_commit_failed">Nepavyko perskaityti pakeitimų įrašo.</string>
+    <string name="session_git_timeout">Git užtrunka per ilgai</string>
 </resources>

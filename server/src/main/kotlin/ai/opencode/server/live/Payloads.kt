@@ -389,7 +389,12 @@ internal data class TokensPayload(val input: Double, val output: Double, val rea
 }
 
 @Serializable
-internal data class ShellOutputPayload(val output: String)
+internal data class ShellOutputPayload(
+    val output: String,
+    val cursor: Int = 0,
+    val size: Int = 0,
+    val truncated: Boolean = false,
+)
 
 @Serializable
 internal data class FilePayload(

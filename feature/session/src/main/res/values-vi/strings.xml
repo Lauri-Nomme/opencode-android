@@ -310,4 +310,17 @@
     <string name="session_media_loading_earlier">Đang tải…</string>
     <string name="session_media_earlier_failed">Không thể tải các tin nhắn trước đó. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="session_media_earlier_nothing_new">Không có gì mới trong các tin nhắn vừa tải. Các tin nhắn trước đó có thể còn nhiều nội dung hơn.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Làm mới</string>
+    <string name="session_git_changes">Thay đổi</string>
+    <string name="session_git_history">Lịch sử</string>
+    <string name="session_git_no_changes">Không có thay đổi chưa ghi nhận</string>
+    <string name="session_git_no_commits">Chưa có bản ghi thay đổi nào</string>
+    <string name="session_git_load_more">Tải thêm</string>
+    <string name="session_git_binary">Không có diff văn bản để hiển thị</string>
+    <string name="session_git_read_failed">Không thể đọc kho lưu trữ này.</string>
+    <string name="session_git_history_failed">Không thể đọc lịch sử.</string>
+    <string name="session_git_diff_failed">Không thể đọc diff.</string>
+    <string name="session_git_commit_failed">Không thể đọc bản ghi thay đổi.</string>
+    <string name="session_git_timeout">Git đang chạy quá lâu</string>
 </resources>

@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">Laden…</string>
     <string name="session_media_earlier_failed">Eerdere uitvoer laden mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="session_media_earlier_nothing_new">Niets nieuws in de zojuist geladen uitvoer. Eerdere uitvoer bevat mogelijk meer.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Vernieuwen</string>
+    <string name="session_git_changes">Wijzigingen</string>
+    <string name="session_git_history">Geschiedenis</string>
+    <string name="session_git_no_changes">Geen niet-gecommitte wijzigingen</string>
+    <string name="session_git_no_commits">Geen commits</string>
+    <string name="session_git_load_more">Meer laden</string>
+    <string name="session_git_binary">Geen tekstuele diff om te tonen</string>
+    <string name="session_git_read_failed">Kan deze repository niet lezen.</string>
+    <string name="session_git_history_failed">Kan de geschiedenis niet lezen.</string>
+    <string name="session_git_diff_failed">Kan de diff niet lezen.</string>
+    <string name="session_git_commit_failed">Kan de commit niet lezen.</string>
+    <string name="session_git_timeout">Git duurt te lang</string>
 </resources>

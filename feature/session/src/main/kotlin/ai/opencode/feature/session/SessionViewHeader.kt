@@ -228,6 +228,11 @@ internal fun SessionHeaderControls(
             HeaderTitle(store, model, listContext, onCatchUpOpen, reducedMotion)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
+            if (model.sessionID != null && onCatchUpOpen == null) {
+                FloatingControl(SFSymbol.ArrowTriangleBranch, stringResource(R.string.session_git_title)) {
+                    store.send(Action.GitTapped)
+                }
+            }
             model.backToRootID?.let { rootID ->
                 FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description)) { store.send(Action.FamilyPicked(rootID)) }
             }

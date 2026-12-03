@@ -340,4 +340,17 @@
     <string name="session_media_loading_earlier">Nalaganje…</string>
     <string name="session_media_earlier_failed">Prejšnjih sporočil ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.</string>
     <string name="session_media_earlier_nothing_new">V pravkar naloženih sporočilih ni nič novega. Morda je več v prejšnjih.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Osveži</string>
+    <string name="session_git_changes">Spremembe</string>
+    <string name="session_git_history">Zgodovina</string>
+    <string name="session_git_no_changes">Ni nepotrjenih sprememb</string>
+    <string name="session_git_no_commits">Ni potrditev</string>
+    <string name="session_git_load_more">Naloži več</string>
+    <string name="session_git_binary">Ni besedilnih razlik za prikaz</string>
+    <string name="session_git_read_failed">Tega skladišča ni bilo mogoče prebrati.</string>
+    <string name="session_git_history_failed">Zgodovine ni bilo mogoče prebrati.</string>
+    <string name="session_git_diff_failed">Razlik ni bilo mogoče prebrati.</string>
+    <string name="session_git_commit_failed">Potrditve ni bilo mogoče prebrati.</string>
+    <string name="session_git_timeout">Git traja predolgo</string>
 </resources>

@@ -310,4 +310,17 @@
     <string name="session_media_loading_earlier">加载中…</string>
     <string name="session_media_earlier_failed">无法加载更早的消息。请检查网络连接后重试。</string>
     <string name="session_media_earlier_nothing_new">刚加载的消息中没有新内容，更早的消息里可能还有。</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">刷新</string>
+    <string name="session_git_changes">变更</string>
+    <string name="session_git_history">历史</string>
+    <string name="session_git_no_changes">无未提交的变更</string>
+    <string name="session_git_no_commits">无提交</string>
+    <string name="session_git_load_more">加载更多</string>
+    <string name="session_git_binary">没有可显示的文本差异</string>
+    <string name="session_git_read_failed">无法读取此仓库。</string>
+    <string name="session_git_history_failed">无法读取历史。</string>
+    <string name="session_git_diff_failed">无法读取差异。</string>
+    <string name="session_git_commit_failed">无法读取提交。</string>
+    <string name="session_git_timeout">Git 耗时过长</string>
 </resources>

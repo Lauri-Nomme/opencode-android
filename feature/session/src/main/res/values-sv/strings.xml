@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">Laddar…</string>
     <string name="session_media_earlier_failed">Kunde inte ladda tidigare meddelanden. Kontrollera anslutningen och försök igen.</string>
     <string name="session_media_earlier_nothing_new">Inget nytt bland de meddelanden som just laddades. Tidigare meddelanden kan innehålla mer.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Uppdatera</string>
+    <string name="session_git_changes">Ändringar</string>
+    <string name="session_git_history">Historik</string>
+    <string name="session_git_no_changes">Inga ocommittade ändringar</string>
+    <string name="session_git_no_commits">Inga commits</string>
+    <string name="session_git_load_more">Ladda mer</string>
+    <string name="session_git_binary">Ingen textdiff att visa</string>
+    <string name="session_git_read_failed">Det gick inte att läsa det här arkivet.</string>
+    <string name="session_git_history_failed">Det gick inte att läsa historiken.</string>
+    <string name="session_git_diff_failed">Det gick inte att läsa diffen.</string>
+    <string name="session_git_commit_failed">Det gick inte att läsa committen.</string>
+    <string name="session_git_timeout">Git tar för lång tid på sig</string>
 </resources>

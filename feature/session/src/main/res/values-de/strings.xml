@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">Wird geladen…</string>
     <string name="session_media_earlier_failed">Frühere Nachrichten konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="session_media_earlier_nothing_new">Unter den gerade geladenen Nachrichten ist nichts Neues. Frühere enthalten vielleicht mehr.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Aktualisieren</string>
+    <string name="session_git_changes">Änderungen</string>
+    <string name="session_git_history">Verlauf</string>
+    <string name="session_git_no_changes">Keine nicht committeten Änderungen</string>
+    <string name="session_git_no_commits">Keine Commits</string>
+    <string name="session_git_load_more">Mehr laden</string>
+    <string name="session_git_binary">Kein Text-Diff zum Anzeigen</string>
+    <string name="session_git_read_failed">Repository konnte nicht gelesen werden.</string>
+    <string name="session_git_history_failed">Verlauf konnte nicht gelesen werden.</string>
+    <string name="session_git_diff_failed">Diff konnte nicht gelesen werden.</string>
+    <string name="session_git_commit_failed">Commit konnte nicht gelesen werden.</string>
+    <string name="session_git_timeout">Git braucht zu lange</string>
 </resources>

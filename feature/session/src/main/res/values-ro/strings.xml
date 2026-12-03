@@ -330,4 +330,17 @@
     <string name="session_media_loading_earlier">Se încarcă…</string>
     <string name="session_media_earlier_failed">Mesajele anterioare nu s-au putut încărca. Verifică conexiunea și încearcă din nou.</string>
     <string name="session_media_earlier_nothing_new">Nimic nou în mesajele tocmai încărcate. Cele anterioare ar putea avea mai mult.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Reîmprospătează</string>
+    <string name="session_git_changes">Modificări</string>
+    <string name="session_git_history">Istoric</string>
+    <string name="session_git_no_changes">Nicio modificare necommisă</string>
+    <string name="session_git_no_commits">Niciun commit</string>
+    <string name="session_git_load_more">Încarcă mai mult</string>
+    <string name="session_git_binary">Niciun diff textual de afișat</string>
+    <string name="session_git_read_failed">Nu s-a putut citi acest depozit.</string>
+    <string name="session_git_history_failed">Nu s-a putut citi istoricul.</string>
+    <string name="session_git_diff_failed">Nu s-a putut citi diff-ul.</string>
+    <string name="session_git_commit_failed">Nu s-a putut citi commitul.</string>
+    <string name="session_git_timeout">Git durează prea mult</string>
 </resources>

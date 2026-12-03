@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">लोड हो रहा है…</string>
     <string name="session_media_earlier_failed">पहले के संदेश लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="session_media_earlier_nothing_new">अभी लोड हुए संदेशों में कुछ नया नहीं है। पहले के संदेशों में और कुछ हो सकता है।</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">रीफ़्रेश करें</string>
+    <string name="session_git_changes">परिवर्तन</string>
+    <string name="session_git_history">इतिहास</string>
+    <string name="session_git_no_changes">कोई बिना कमिट किया बदलाव नहीं</string>
+    <string name="session_git_no_commits">कोई कमिट नहीं</string>
+    <string name="session_git_load_more">और लोड करें</string>
+    <string name="session_git_binary">दिखाने के लिए कोई टेक्स्ट डिफ़ नहीं</string>
+    <string name="session_git_read_failed">यह रिपॉजिटरी पढ़ी नहीं जा सकी।</string>
+    <string name="session_git_history_failed">इतिहास पढ़ा नहीं जा सका।</string>
+    <string name="session_git_diff_failed">डिफ़ पढ़ा नहीं जा सका।</string>
+    <string name="session_git_commit_failed">कमिट पढ़ी नहीं जा सकी।</string>
+    <string name="session_git_timeout">Git में बहुत ज़्यादा समय लग रहा है</string>
 </resources>

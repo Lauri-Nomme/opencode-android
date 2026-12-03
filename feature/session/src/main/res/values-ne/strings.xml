@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">लोड गर्दै…</string>
     <string name="session_media_earlier_failed">अघिल्ला सन्देशहरू लोड गर्न सकिएन। आफ्नो जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="session_media_earlier_nothing_new">भर्खरै लोड भएका सन्देशहरूमा यहाँ केही नयाँ छैन। अघिल्ला सन्देशहरूमा थप हुन सक्छ।</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">रिफ्रेस गर्नुहोस्</string>
+    <string name="session_git_changes">परिवर्तनहरू</string>
+    <string name="session_git_history">इतिहास</string>
+    <string name="session_git_no_changes">कमिट नगरिएका परिवर्तनहरू छैनन्</string>
+    <string name="session_git_no_commits">कुनै कमिट छैन</string>
+    <string name="session_git_load_more">थप लोड गर्नुहोस्</string>
+    <string name="session_git_binary">देखाउन कुनै पाठगत भिन्नता छैन</string>
+    <string name="session_git_read_failed">यो भण्डार पढ्न सकिएन।</string>
+    <string name="session_git_history_failed">इतिहास पढ्न सकिएन।</string>
+    <string name="session_git_diff_failed">भिन्नता पढ्न सकिएन।</string>
+    <string name="session_git_commit_failed">कमिट पढ्न सकिएन।</string>
+    <string name="session_git_timeout">Git धेरै समय लिँदै छ</string>
 </resources>

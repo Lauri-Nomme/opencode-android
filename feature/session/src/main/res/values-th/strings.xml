@@ -310,4 +310,17 @@
     <string name="session_media_loading_earlier">กำลังโหลด…</string>
     <string name="session_media_earlier_failed">โหลดข้อความก่อนหน้าไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="session_media_earlier_nothing_new">ข้อความที่เพิ่งโหลดไม่มีอะไรใหม่ ข้อความก่อนหน้าอาจมีเพิ่มเติม</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">รีเฟรช</string>
+    <string name="session_git_changes">การเปลี่ยนแปลง</string>
+    <string name="session_git_history">ประวัติ</string>
+    <string name="session_git_no_changes">ไม่มีการเปลี่ยนแปลงที่ยังไม่คอมมิต</string>
+    <string name="session_git_no_commits">ยังไม่มีคอมมิต</string>
+    <string name="session_git_load_more">โหลดเพิ่มเติม</string>
+    <string name="session_git_binary">ไม่มี diff ข้อความให้แสดง</string>
+    <string name="session_git_read_failed">อ่านรีโพซิทอรีนี้ไม่ได้</string>
+    <string name="session_git_history_failed">อ่านประวัติไม่ได้</string>
+    <string name="session_git_diff_failed">อ่าน diff ไม่ได้</string>
+    <string name="session_git_commit_failed">อ่านคอมมิตไม่ได้</string>
+    <string name="session_git_timeout">Git ใช้เวลานานเกินไป</string>
 </resources>

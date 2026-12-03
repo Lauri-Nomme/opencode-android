@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">በመጫን ላይ…</string>
     <string name="session_media_earlier_failed">የቀደሙ መልእክቶችን መጫን አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።</string>
     <string name="session_media_earlier_nothing_new">አሁን በተጫኑት መልእክቶች ውስጥ አዲስ ነገር የለም። የቀደሙት ተጨማሪ ሊኖራቸው ይችላል።</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">አድስ</string>
+    <string name="session_git_changes">ለውጦች</string>
+    <string name="session_git_history">ታሪክ</string>
+    <string name="session_git_no_changes">ያልተኮሚቱ ለውጦች የሉም</string>
+    <string name="session_git_no_commits">ኮሚቶች የሉም</string>
+    <string name="session_git_load_more">ተጨማሪ ጫን</string>
+    <string name="session_git_binary">የሚታይ የጽሑፍ ልዩነት የለም</string>
+    <string name="session_git_read_failed">ይህን ማከማቻ ማንበብ አልተቻለም።</string>
+    <string name="session_git_history_failed">ታሪኩን ማንበብ አልተቻለም።</string>
+    <string name="session_git_diff_failed">ልዩነቱን ማንበብ አልተቻለም።</string>
+    <string name="session_git_commit_failed">ኮሚቱን ማንበብ አልተቻለም።</string>
+    <string name="session_git_timeout">Git በጣም ረጅም ጊዜ እየወሰደ ነው</string>
 </resources>

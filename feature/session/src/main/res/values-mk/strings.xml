@@ -320,4 +320,17 @@
     <string name="session_media_loading_earlier">Се вчитува…</string>
     <string name="session_media_earlier_failed">Претходните пораки не се вчитаа. Провери ја врската и обиди се повторно.</string>
     <string name="session_media_earlier_nothing_new">Нема ништо ново во штотуку вчитаните пораки. Претходните може да имаат повеќе.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Освежи</string>
+    <string name="session_git_changes">Промени</string>
+    <string name="session_git_history">Историја</string>
+    <string name="session_git_no_changes">Нема незакомитирани промени</string>
+    <string name="session_git_no_commits">Нема комити</string>
+    <string name="session_git_load_more">Вчитај повеќе</string>
+    <string name="session_git_binary">Нема текстуална разлика за прикажување</string>
+    <string name="session_git_read_failed">Ова складиште не можеше да се прочита.</string>
+    <string name="session_git_history_failed">Историјата не можеше да се прочита.</string>
+    <string name="session_git_diff_failed">Разликата не можеше да се прочита.</string>
+    <string name="session_git_commit_failed">Комитот не можеше да се прочита.</string>
+    <string name="session_git_timeout">Git трае предолго</string>
 </resources>
