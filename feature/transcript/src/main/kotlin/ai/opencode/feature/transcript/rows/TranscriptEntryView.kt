@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 
@@ -263,6 +264,10 @@ private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.A
     }
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
+    val reasoningTime = item.createdAtMillis?.let { millis ->
+        val localContext = androidx.compose.ui.platform.LocalContext.current
+        remember(millis) { android.text.format.DateFormat.getTimeFormat(localContext).format(java.util.Date(millis)) }
+    }
     Column {
         Row(
             Modifier.rowHitTarget(
@@ -291,6 +296,11 @@ private fun ReasoningView(entry: TranscriptEntry, item: OpenCodeTranscriptItem.A
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
+            if (reasoningTime != null) {
+                Text(reasoningTime, style = OpenCodeTextStyles.caption1, color = colors.tertiaryText)
             }
             OpenCodeIcon(if (isExpanded) "chevron.up" else "chevron.down", contentDescription = null, size = 12.dp, tint = colors.tertiaryText)
         }
