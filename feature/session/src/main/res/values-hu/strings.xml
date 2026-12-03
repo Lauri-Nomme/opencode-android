@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Betöltés…</string>
     <string name="session_media_earlier_failed">Nem sikerült betölteni a korábbi üzeneteket. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="session_media_earlier_nothing_new">Az imént betöltött üzenetek között nincs semmi új. A korábbiakban lehet még több.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Frissítés</string>
+    <string name="session_git_changes">Változások</string>
+    <string name="session_git_history">Előzmények</string>
+    <string name="session_git_no_changes">Nincs véglegesítetlen változás</string>
+    <string name="session_git_no_commits">Nincsenek véglegesítések</string>
+    <string name="session_git_load_more">Több betöltése</string>
+    <string name="session_git_binary">Nincs megjeleníthető szöveges diff</string>
+    <string name="session_git_read_failed">Nem sikerült beolvasni ezt az adattárat.</string>
+    <string name="session_git_history_failed">Nem sikerült beolvasni az előzményeket.</string>
+    <string name="session_git_diff_failed">Nem sikerült beolvasni a diffet.</string>
+    <string name="session_git_commit_failed">Nem sikerült beolvasni a véglegesítést.</string>
+    <string name="session_git_timeout">A Git túl sokáig tart</string>
 </resources>

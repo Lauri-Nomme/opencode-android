@@ -324,4 +324,17 @@
     <string name="session_media_loading_earlier">Učitavanje…</string>
     <string name="session_media_earlier_failed">Nije moguće učitati ranije poruke. Provjerite vezu i pokušajte ponovno.</string>
     <string name="session_media_earlier_nothing_new">U upravo učitanim porukama nema ničeg novog. Ranije poruke možda imaju više.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Osvježi</string>
+    <string name="session_git_changes">Promjene</string>
+    <string name="session_git_history">Povijest</string>
+    <string name="session_git_no_changes">Nema nepotvrđenih promjena</string>
+    <string name="session_git_no_commits">Nema potvrda izmjena</string>
+    <string name="session_git_load_more">Učitaj više</string>
+    <string name="session_git_binary">Nema tekstualnog diffa za prikaz</string>
+    <string name="session_git_read_failed">Nije moguće pročitati ovo spremište.</string>
+    <string name="session_git_history_failed">Nije moguće pročitati povijest.</string>
+    <string name="session_git_diff_failed">Nije moguće pročitati diff.</string>
+    <string name="session_git_commit_failed">Nije moguće pročitati potvrdu izmjena.</string>
+    <string name="session_git_timeout">Git predugo traje</string>
 </resources>

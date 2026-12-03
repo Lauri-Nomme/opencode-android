@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Ачааж байна…</string>
     <string name="session_media_earlier_failed">Өмнөх мессежүүдийг ачаалж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="session_media_earlier_nothing_new">Дөнгөж ачаалсан мессежүүдэд шинэ зүйл алга. Үүнээс өмнөх мессежүүдэд байж магадгүй.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Шинэчлэх</string>
+    <string name="session_git_changes">Өөрчлөлтүүд</string>
+    <string name="session_git_history">Түүх</string>
+    <string name="session_git_no_changes">Коммитлогдоогүй өөрчлөлт байхгүй</string>
+    <string name="session_git_no_commits">Коммит байхгүй</string>
+    <string name="session_git_load_more">Илүү ихийг ачаалах</string>
+    <string name="session_git_binary">Харуулах текстэн ялгаа байхгүй</string>
+    <string name="session_git_read_failed">Энэ репозиторыг уншиж чадсангүй.</string>
+    <string name="session_git_history_failed">Түүхийг уншиж чадсангүй.</string>
+    <string name="session_git_diff_failed">Ялгааг уншиж чадсангүй.</string>
+    <string name="session_git_commit_failed">Коммитыг уншиж чадсангүй.</string>
+    <string name="session_git_timeout">Git хэт удаан үргэлжилж байна</string>
 </resources>

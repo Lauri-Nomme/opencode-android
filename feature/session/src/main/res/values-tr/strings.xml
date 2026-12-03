@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Yükleniyor…</string>
     <string name="session_media_earlier_failed">Önceki mesajlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="session_media_earlier_nothing_new">Yeni yüklenen mesajlarda yeni bir şey yok. Daha eskilerde olabilir.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Yenile</string>
+    <string name="session_git_changes">Değişiklikler</string>
+    <string name="session_git_history">Geçmiş</string>
+    <string name="session_git_no_changes">Commit edilmemiş değişiklik yok</string>
+    <string name="session_git_no_commits">Commit yok</string>
+    <string name="session_git_load_more">Daha fazla yükle</string>
+    <string name="session_git_binary">Gösterilecek metin farkı yok</string>
+    <string name="session_git_read_failed">Bu depo okunamadı.</string>
+    <string name="session_git_history_failed">Geçmiş okunamadı.</string>
+    <string name="session_git_diff_failed">Fark okunamadı.</string>
+    <string name="session_git_commit_failed">Commit okunamadı.</string>
+    <string name="session_git_timeout">Git çok uzun sürüyor</string>
 </resources>

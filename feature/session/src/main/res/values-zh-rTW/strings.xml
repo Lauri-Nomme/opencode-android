@@ -304,4 +304,17 @@
     <string name="session_media_loading_earlier">載入中…</string>
     <string name="session_media_earlier_failed">無法載入較早的訊息。請檢查連線後再試一次。</string>
     <string name="session_media_earlier_nothing_new">剛載入的訊息中沒有新內容，更早的訊息可能還有。</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">重新整理</string>
+    <string name="session_git_changes">變更</string>
+    <string name="session_git_history">歷程</string>
+    <string name="session_git_no_changes">沒有未提交的變更</string>
+    <string name="session_git_no_commits">沒有提交</string>
+    <string name="session_git_load_more">載入更多</string>
+    <string name="session_git_binary">沒有可顯示的文字差異</string>
+    <string name="session_git_read_failed">無法讀取此儲存庫。</string>
+    <string name="session_git_history_failed">無法讀取歷程。</string>
+    <string name="session_git_diff_failed">無法讀取差異。</string>
+    <string name="session_git_commit_failed">無法讀取提交。</string>
+    <string name="session_git_timeout">Git 執行時間過長</string>
 </resources>

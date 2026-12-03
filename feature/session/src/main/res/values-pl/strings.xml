@@ -334,4 +334,17 @@
     <string name="session_media_loading_earlier">Ładowanie…</string>
     <string name="session_media_earlier_failed">Nie udało się wczytać wcześniejszych wiadomości. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="session_media_earlier_nothing_new">W właśnie wczytanych wiadomościach nie ma nic nowego. Wcześniejsze mogą zawierać więcej.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Odśwież</string>
+    <string name="session_git_changes">Zmiany</string>
+    <string name="session_git_history">Historia</string>
+    <string name="session_git_no_changes">Brak niezatwierdzonych zmian</string>
+    <string name="session_git_no_commits">Brak commitów</string>
+    <string name="session_git_load_more">Załaduj więcej</string>
+    <string name="session_git_binary">Brak zmian tekstowych do pokazania</string>
+    <string name="session_git_read_failed">Nie udało się odczytać tego repozytorium.</string>
+    <string name="session_git_history_failed">Nie udało się odczytać historii.</string>
+    <string name="session_git_diff_failed">Nie udało się odczytać zmian.</string>
+    <string name="session_git_commit_failed">Nie udało się odczytać commita.</string>
+    <string name="session_git_timeout">Git zajmuje zbyt dużo czasu</string>
 </resources>

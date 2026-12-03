@@ -334,4 +334,17 @@
     <string name="session_media_loading_earlier">Načítava sa…</string>
     <string name="session_media_earlier_failed">Starší výstup sa nepodarilo načítať. Skontrolujte pripojenie a skúste znova.</string>
     <string name="session_media_earlier_nothing_new">Medzi práve načítanými správami nie je nič nové. Staršie môžu obsahovať viac.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Obnoviť</string>
+    <string name="session_git_changes">Zmeny</string>
+    <string name="session_git_history">História</string>
+    <string name="session_git_no_changes">Žiadne neuložené zmeny</string>
+    <string name="session_git_no_commits">Žiadne commity</string>
+    <string name="session_git_load_more">Načítať viac</string>
+    <string name="session_git_binary">Žiadny textový rozdiel na zobrazenie</string>
+    <string name="session_git_read_failed">Tento repozitár sa nepodarilo prečítať.</string>
+    <string name="session_git_history_failed">Históriu sa nepodarilo prečítať.</string>
+    <string name="session_git_diff_failed">Rozdiel sa nepodarilo prečítať.</string>
+    <string name="session_git_commit_failed">Commit sa nepodarilo prečítať.</string>
+    <string name="session_git_timeout">Git trvá príliš dlho</string>
 </resources>

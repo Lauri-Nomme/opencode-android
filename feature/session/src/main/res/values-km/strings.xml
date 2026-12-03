@@ -304,4 +304,17 @@
     <string name="session_media_loading_earlier">កំពុងផ្ទុក…</string>
     <string name="session_media_earlier_failed">មិនអាចផ្ទុកសារមុនៗបានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក រួចព្យាយាមម្តងទៀត។</string>
     <string name="session_media_earlier_nothing_new">គ្មានអ្វីថ្មីក្នុងសារដែលទើបតែផ្ទុកនេះទេ។ សារមុនៗអាចមានច្រើនជាងនេះ។</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">ធ្វើឱ្យថ្មី</string>
+    <string name="session_git_changes">ការផ្លាស់ប្តូរ</string>
+    <string name="session_git_history">ប្រវត្តិ</string>
+    <string name="session_git_no_changes">គ្មានការផ្លាស់ប្តូរដែលមិនទាន់កត់ត្រាទេ</string>
+    <string name="session_git_no_commits">គ្មានការកត់ត្រាការផ្លាស់ប្តូរទេ</string>
+    <string name="session_git_load_more">ផ្ទុកច្រើនទៀត</string>
+    <string name="session_git_binary">គ្មានភាពខុសគ្នាជាអក្សរដែលត្រូវបង្ហាញទេ</string>
+    <string name="session_git_read_failed">មិនអាចអានឃ្លាំងនេះបានទេ។</string>
+    <string name="session_git_history_failed">មិនអាចអានប្រវត្តិបានទេ។</string>
+    <string name="session_git_diff_failed">មិនអាចអានភាពខុសគ្នាបានទេ។</string>
+    <string name="session_git_commit_failed">មិនអាចអានការកត់ត្រាការផ្លាស់ប្តូរបានទេ។</string>
+    <string name="session_git_timeout">Git ចំណាយពេលយូរពេក</string>
 </resources>

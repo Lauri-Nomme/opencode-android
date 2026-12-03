@@ -183,3 +183,4 @@ their synchronous parts run immediately), caller context, dropped sends from can
 action's synchronous `Effect.send`s before other effect output (TCA's order). It still reduces
 received actions when asked rather than as they arrive (TCA reduces them on arrival); a few tests
 call `skipReceivedActions()`/`settle()` before moving a clock or opening a gate for that reason.
+**Android-only (selfrelay fork):** the session header opens a Git page (`git/SessionGitView.kt`): working changes and diffs from `/api/vcs/status` and `/api/vcs/diff` (the instance picks the directory from `x-opencode-directory`), and history/commit diffs read with `git log`/`git show` through the `!command` shell endpoint in a scratch session (`SessionGitFeature`), so no server endpoint was added. iOS has no counterpart.

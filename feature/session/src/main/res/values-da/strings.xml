@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Indlæser…</string>
     <string name="session_media_earlier_failed">Kunne ikke indlæse tidligere beskeder. Tjek din forbindelse, og prøv igen.</string>
     <string name="session_media_earlier_nothing_new">Intet nyt her i de netop indlæste beskeder. Tidligere beskeder kan have mere.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Opdater</string>
+    <string name="session_git_changes">Ændringer</string>
+    <string name="session_git_history">Historik</string>
+    <string name="session_git_no_changes">Ingen ikke-committede ændringer</string>
+    <string name="session_git_no_commits">Ingen commits</string>
+    <string name="session_git_load_more">Indlæs flere</string>
+    <string name="session_git_binary">Ingen tekstlig diff at vise</string>
+    <string name="session_git_read_failed">Kunne ikke læse dette repository.</string>
+    <string name="session_git_history_failed">Kunne ikke læse historikken.</string>
+    <string name="session_git_diff_failed">Kunne ikke læse diffen.</string>
+    <string name="session_git_commit_failed">Kunne ikke læse commitet.</string>
+    <string name="session_git_timeout">Git tager for lang tid</string>
 </resources>

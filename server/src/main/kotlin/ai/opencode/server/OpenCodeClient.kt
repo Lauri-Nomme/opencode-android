@@ -52,6 +52,11 @@ import ai.opencode.server.live.requestReplyPermission
 import ai.opencode.server.live.requestRunMessages
 import ai.opencode.server.live.requestRunReply
 import ai.opencode.server.live.requestRunningShells
+import ai.opencode.server.live.requestSessionMessages
+import ai.opencode.server.live.requestRunShellCommand
+import ai.opencode.server.live.requestVcsBranch
+import ai.opencode.server.live.requestVcsDiff
+import ai.opencode.server.live.requestVcsStatus
 import ai.opencode.server.live.requestSearchSessions
 import ai.opencode.server.live.requestSessionPage
 import ai.opencode.server.live.requestSendCommand
@@ -105,6 +110,11 @@ import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeShell
+import ai.opencode.server.model.OpenCodeShellRecord
+import ai.opencode.server.model.OpenCodeVcsBranch
+import ai.opencode.server.model.OpenCodeVcsDiffMode
+import ai.opencode.server.model.OpenCodeVcsFileDiff
+import ai.opencode.server.model.OpenCodeVcsFileStatus
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -186,6 +196,14 @@ data class OpenCodeClient(
     val getSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
     /** Location-scoped: pass only the open session's directory. */
     val runningShells: suspend (server: OpenCodeServer, directory: String) -> List<OpenCodeShell>,
+    /** The repository behind [directory] (`GET /api/vcs`), routed by the directory header. */
+    val vcsBranch: suspend (server: OpenCodeServer, directory: String) -> OpenCodeVcsBranch,
+    val vcsStatus: suspend (server: OpenCodeServer, directory: String) -> List<OpenCodeVcsFileStatus>,
+    val vcsDiff: suspend (server: OpenCodeServer, directory: String, mode: OpenCodeVcsDiffMode) -> List<OpenCodeVcsFileDiff>,
+    /** Runs [command] in a session like `!command`; the record lands in the session's messages. */
+    val runShellCommand: suspend (server: OpenCodeServer, sessionID: String, directory: String, agent: String, command: String) -> Unit,
+    /** A session's newest shell records, newest first. */
+    val shellRecords: suspend (server: OpenCodeServer, sessionID: String, directory: String, limit: Int) -> List<OpenCodeShellRecord>,
     /** The session's running background jobs, its descendants' included (`GET /api/experimental/job`). */
     val runningJobs: suspend (server: OpenCodeServer, sessionID: String) -> List<OpenCodeJob>,
     /** Cancels a running job and the work it started; one already finished is a no-op. */
@@ -332,6 +350,11 @@ data class OpenCodeClient(
             cancelForm = ::requestCancelForm,
             getSession = ::requestGetSession,
             runningShells = ::requestRunningShells,
+            vcsBranch = ::requestVcsBranch,
+            vcsStatus = ::requestVcsStatus,
+            vcsDiff = ::requestVcsDiff,
+            runShellCommand = ::requestRunShellCommand,
+            shellRecords = ::requestSessionMessages,
             runningJobs = ::requestRunningJobs,
             cancelJob = ::requestCancelJob,
             shell = ::requestShell,
@@ -416,6 +439,11 @@ data class OpenCodeClient(
                     cancelForm = { _, _, _, _ -> unimplemented("cancelForm") },
                     getSession = { _, _ -> unimplemented("getSession") },
                     runningShells = { _, _ -> unimplemented("runningShells") },
+                    vcsBranch = { _, _ -> unimplemented("vcsBranch") },
+                    vcsStatus = { _, _ -> unimplemented("vcsStatus") },
+                    vcsDiff = { _, _, _ -> unimplemented("vcsDiff") },
+                    runShellCommand = { _, _, _, _, _ -> unimplemented("runShellCommand") },
+                    shellRecords = { _, _, _, _ -> unimplemented("shellRecords") },
                     runningJobs = { _, _ -> emptyList() },
                     cancelJob = { _, _ -> },
                     shell = { _, _, _ -> unimplemented("shell") },

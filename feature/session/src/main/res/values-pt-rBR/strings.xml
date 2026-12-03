@@ -324,4 +324,17 @@
     <string name="session_media_loading_earlier">Carregando…</string>
     <string name="session_media_earlier_failed">Não foi possível carregar as mensagens anteriores. Verifique sua conexão e tente novamente.</string>
     <string name="session_media_earlier_nothing_new">Nada novo nas mensagens que acabaram de ser carregadas. As anteriores podem ter mais.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Atualizar</string>
+    <string name="session_git_changes">Alterações</string>
+    <string name="session_git_history">Histórico</string>
+    <string name="session_git_no_changes">Nenhuma alteração não commitada</string>
+    <string name="session_git_no_commits">Nenhum commit</string>
+    <string name="session_git_load_more">Carregar mais</string>
+    <string name="session_git_binary">Nenhum diff textual para mostrar</string>
+    <string name="session_git_read_failed">Não foi possível ler este repositório.</string>
+    <string name="session_git_history_failed">Não foi possível ler o histórico.</string>
+    <string name="session_git_diff_failed">Não foi possível ler o diff.</string>
+    <string name="session_git_commit_failed">Não foi possível ler o commit.</string>
+    <string name="session_git_timeout">O Git está demorando muito</string>
 </resources>

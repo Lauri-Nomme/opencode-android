@@ -334,4 +334,17 @@
     <string name="session_media_loading_earlier">Завантаження…</string>
     <string name="session_media_earlier_failed">Не вдалося завантажити попередні повідомлення. Перевірте підключення й спробуйте ще раз.</string>
     <string name="session_media_earlier_nothing_new">У щойно завантажених повідомленнях нічого нового. Можливо, у попередніх є більше.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Оновити</string>
+    <string name="session_git_changes">Зміни</string>
+    <string name="session_git_history">Історія</string>
+    <string name="session_git_no_changes">Немає незакомічених змін</string>
+    <string name="session_git_no_commits">Немає комітів</string>
+    <string name="session_git_load_more">Завантажити більше</string>
+    <string name="session_git_binary">Немає текстового diff для показу</string>
+    <string name="session_git_read_failed">Не вдалося прочитати цей репозиторій.</string>
+    <string name="session_git_history_failed">Не вдалося прочитати історію.</string>
+    <string name="session_git_diff_failed">Не вдалося прочитати diff.</string>
+    <string name="session_git_commit_failed">Не вдалося прочитати коміт.</string>
+    <string name="session_git_timeout">Git працює надто довго</string>
 </resources>

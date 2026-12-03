@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Laadimine…</string>
     <string name="session_media_earlier_failed">Varasemate sõnumite laadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="session_media_earlier_nothing_new">Äsja laaditud sõnumites pole siin midagi uut. Varasemates võib veel olla.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Värskenda</string>
+    <string name="session_git_changes">Muudatused</string>
+    <string name="session_git_history">Ajalugu</string>
+    <string name="session_git_no_changes">Sisse kandmata muudatusi pole</string>
+    <string name="session_git_no_commits">Sissekandeid pole</string>
+    <string name="session_git_load_more">Laadi rohkem</string>
+    <string name="session_git_binary">Kuvada pole tekstilist diffi</string>
+    <string name="session_git_read_failed">Seda hoidlat ei õnnestunud lugeda.</string>
+    <string name="session_git_history_failed">Ajalugu ei õnnestunud lugeda.</string>
+    <string name="session_git_diff_failed">Diffi ei õnnestunud lugeda.</string>
+    <string name="session_git_commit_failed">Sissekannet ei õnnestunud lugeda.</string>
+    <string name="session_git_timeout">Git võtab liiga kaua aega</string>
 </resources>

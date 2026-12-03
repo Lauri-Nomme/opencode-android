@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">පූරණය වෙමින්…</string>
     <string name="session_media_earlier_failed">පෙර පණිවිඩ පූරණය කිරීමට නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
     <string name="session_media_earlier_nothing_new">දැන් පූරණය වූ පණිවිඩවල අලුත් දෙයක් නැත. පෙර පණිවිඩවල තවත් තිබිය හැක.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">නැවුම් කරන්න</string>
+    <string name="session_git_changes">වෙනස්කම්</string>
+    <string name="session_git_history">ඉතිහාසය</string>
+    <string name="session_git_no_changes">කමිට් නොකළ වෙනස්කම් නැත</string>
+    <string name="session_git_no_commits">කමිට් නැත</string>
+    <string name="session_git_load_more">වැඩිපුර පටවන්න</string>
+    <string name="session_git_binary">පෙන්වීමට පෙළ වෙනසක් නැත</string>
+    <string name="session_git_read_failed">මෙම ගබඩාව කියවීමට නොහැකි විය.</string>
+    <string name="session_git_history_failed">ඉතිහාසය කියවීමට නොහැකි විය.</string>
+    <string name="session_git_diff_failed">වෙනස කියවීමට නොහැකි විය.</string>
+    <string name="session_git_commit_failed">කමිට් එක කියවීමට නොහැකි විය.</string>
+    <string name="session_git_timeout">Git ට වැඩි වේලාවක් ගත වේ</string>
 </resources>

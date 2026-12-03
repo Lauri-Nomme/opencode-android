@@ -324,4 +324,17 @@
     <string name="session_media_loading_earlier">Carregant…</string>
     <string name="session_media_earlier_failed">No s\'han pogut carregar els missatges anteriors. Comprova la connexió i torna-ho a provar.</string>
     <string name="session_media_earlier_nothing_new">Als missatges que s\'acaben de carregar no hi ha res de nou. Els anteriors potser en tenen més.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Actualitza</string>
+    <string name="session_git_changes">Canvis</string>
+    <string name="session_git_history">Historial</string>
+    <string name="session_git_no_changes">No hi ha canvis sense confirmar</string>
+    <string name="session_git_no_commits">No hi ha confirmacions</string>
+    <string name="session_git_load_more">Carregueu més</string>
+    <string name="session_git_binary">No hi ha cap diferència de text per mostrar</string>
+    <string name="session_git_read_failed">No s\'ha pogut llegir aquest repositori.</string>
+    <string name="session_git_history_failed">No s\'ha pogut llegir l\'historial.</string>
+    <string name="session_git_diff_failed">No s\'ha pogut llegir la diferència.</string>
+    <string name="session_git_commit_failed">No s\'ha pogut llegir la confirmació.</string>
+    <string name="session_git_timeout">Git està trigant massa</string>
 </resources>

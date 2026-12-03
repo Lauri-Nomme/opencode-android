@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Po ngarkohet…</string>
     <string name="session_media_earlier_failed">Mesazhet e mëparshme nuk u ngarkuan dot. Kontrollo lidhjen dhe provo sërish.</string>
     <string name="session_media_earlier_nothing_new">Asgjë e re te mesazhet që sapo u ngarkuan. Të mëparshmet mund të kenë më shumë.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Rifresko</string>
+    <string name="session_git_changes">Ndryshimet</string>
+    <string name="session_git_history">Historiku</string>
+    <string name="session_git_no_changes">Nuk ka ndryshime të paregjistruara</string>
+    <string name="session_git_no_commits">Nuk ka regjistrime</string>
+    <string name="session_git_load_more">Ngarko më shumë</string>
+    <string name="session_git_binary">Nuk ka ndryshim tekstual për të shfaqur</string>
+    <string name="session_git_read_failed">Depoja nuk u lexua dot.</string>
+    <string name="session_git_history_failed">Historiku nuk u lexua dot.</string>
+    <string name="session_git_diff_failed">Ndryshimi nuk u lexua dot.</string>
+    <string name="session_git_commit_failed">Regjistrimi nuk u lexua dot.</string>
+    <string name="session_git_timeout">Git po zgjat shumë</string>
 </resources>

@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Зареждане…</string>
     <string name="session_media_earlier_failed">По-ранните съобщения не можаха да бъдат заредени. Проверете връзката си и опитайте отново.</string>
     <string name="session_media_earlier_nothing_new">В току-що заредените съобщения няма нищо ново. По-ранните може да съдържат още.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Обнови</string>
+    <string name="session_git_changes">Промени</string>
+    <string name="session_git_history">История</string>
+    <string name="session_git_no_changes">Няма незакомитени промени</string>
+    <string name="session_git_no_commits">Няма комити</string>
+    <string name="session_git_load_more">Заредете повече</string>
+    <string name="session_git_binary">Няма текстови разлики за показване</string>
+    <string name="session_git_read_failed">Неуспешно прочитане на хранилището.</string>
+    <string name="session_git_history_failed">Неуспешно прочитане на историята.</string>
+    <string name="session_git_diff_failed">Неуспешно прочитане на разликите.</string>
+    <string name="session_git_commit_failed">Неуспешно прочитане на комита.</string>
+    <string name="session_git_timeout">Git отнема твърде много време</string>
 </resources>

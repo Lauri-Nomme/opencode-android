@@ -44,6 +44,7 @@ import ai.opencode.feature.media.FullscreenViewerFeature
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
+import ai.opencode.feature.session.git.SessionGitView
 import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionHeaderBackdrop
 import ai.opencode.feature.session.header.SessionHeaderStyle
@@ -208,6 +209,12 @@ fun SessionView(
     val ownsCall by store.observe { it.voice != null }
     if (!isInertPreview) {
         SessionCallTasks(store, callStore, hasCall = ownsCall || hostedCall != null, isCatchUpCard = onCatchUpOpen != null)
+    }
+    val gitOpen by store.observe { it.gitOpen }
+    val gitDirectory = store.state.session?.directory
+    if (!isInertPreview && gitOpen && gitDirectory != null) {
+        SessionGitView(store.state.server, gitDirectory) { store.send(Action.GitClosed) }
+        return
     }
     val isCovered by store.observe { it.isCovered }
     val isTranscriptCovered by store.observe { it.isTranscriptCovered }

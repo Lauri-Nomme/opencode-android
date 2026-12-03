@@ -152,6 +152,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val viewedIdle: Map<String, Long> = emptyMap(),
         /** Null while drafting a new session; set once the first message creates it. */
         val session: OpenCodeSession? = null,
+        /** The repository page, over the conversation. */
+        val gitOpen: Boolean = false,
         val draftProject: OpenCodeProject? = null,
         val projects: List<OpenCodeProject> = emptyList(),
         /** A new computer's first session offers these until composing retires them. */
@@ -540,6 +542,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class PreviewStateReplaced(val state: State) : Action
         /** The Working line drew a run's Starting Up or finale for as long as it lasts. */
         data class WorkingRunElapsed(val id: Int) : Action
+        data object GitTapped : Action
+        data object GitClosed : Action
         data class VisibilityChanged(val isVisible: Boolean) : Action
         data class ResyncDelayElapsed(val refreshID: Int) : Action
         data object ResyncMinimumElapsed : Action
@@ -1062,7 +1066,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     /** Content batches and family run changes skip the full body's hooks (the stream fast path). */
     private val builtBody: Reducer<State, Action> by lazy { composedBody() }
 
-    override fun reduce(state: State, action: Action): Reduced<State, Action> = builtBody.reduce(state, action)
+    override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
+        Action.GitTapped -> Reduced(state.copy(gitOpen = true))
+        Action.GitClosed -> Reduced(state.copy(gitOpen = false))
+        else -> builtBody.reduce(state, action)
+    }
 
     // endregion
 }

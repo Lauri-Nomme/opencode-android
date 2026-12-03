@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Yuklanmoqda…</string>
     <string name="session_media_earlier_failed">Oldingi xabarlarni yuklab bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
     <string name="session_media_earlier_nothing_new">Hozir yuklangan xabarlarda yangilik yo‘q. Oldingilarida bo‘lishi mumkin.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Yangilash</string>
+    <string name="session_git_changes">O‘zgarishlar</string>
+    <string name="session_git_history">Tarix</string>
+    <string name="session_git_no_changes">Kommit qilinmagan o‘zgarishlar yo‘q</string>
+    <string name="session_git_no_commits">Kommitlar yo‘q</string>
+    <string name="session_git_load_more">Ko‘proq yuklash</string>
+    <string name="session_git_binary">Ko‘rsatish uchun matnli farq yo‘q</string>
+    <string name="session_git_read_failed">Bu omborni o‘qib bo‘lmadi.</string>
+    <string name="session_git_history_failed">Tarixni o‘qib bo‘lmadi.</string>
+    <string name="session_git_diff_failed">Farqni o‘qib bo‘lmadi.</string>
+    <string name="session_git_commit_failed">Kommitni o‘qib bo‘lmadi.</string>
+    <string name="session_git_timeout">Git juda uzoq davom etmoqda</string>
 </resources>

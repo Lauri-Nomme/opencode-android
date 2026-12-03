@@ -304,4 +304,17 @@
     <string name="session_media_loading_earlier">読み込み中…</string>
     <string name="session_media_earlier_failed">以前のメッセージを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="session_media_earlier_nothing_new">読み込んだメッセージに新しい内容はありません。さらに以前のメッセージに続きがあるかもしれません。</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">更新</string>
+    <string name="session_git_changes">変更</string>
+    <string name="session_git_history">履歴</string>
+    <string name="session_git_no_changes">未コミットの変更はありません</string>
+    <string name="session_git_no_commits">コミットはありません</string>
+    <string name="session_git_load_more">さらに読み込む</string>
+    <string name="session_git_binary">表示できるテキスト差分はありません</string>
+    <string name="session_git_read_failed">このリポジトリを読み込めませんでした。</string>
+    <string name="session_git_history_failed">履歴を読み込めませんでした。</string>
+    <string name="session_git_diff_failed">差分を読み込めませんでした。</string>
+    <string name="session_git_commit_failed">コミットを読み込めませんでした。</string>
+    <string name="session_git_timeout">Gitの処理に時間がかかりすぎています</string>
 </resources>

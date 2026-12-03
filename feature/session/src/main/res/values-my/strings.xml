@@ -304,4 +304,17 @@
     <string name="session_media_loading_earlier">တင်နေသည်…</string>
     <string name="session_media_earlier_failed">အစောပိုင်း မက်ဆေ့ဂျ်များကို မဖွင့်နိုင်ပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="session_media_earlier_nothing_new">ယခုလေးတင် ဖွင့်ထားသော မက်ဆေ့ဂျ်များတွင် အသစ်ဘာမှ မရှိပါ။ ပိုစောသော မက်ဆေ့ဂျ်များတွင် ရှိနိုင်ပါသည်။</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">ပြန်လည်ရယူရန်</string>
+    <string name="session_git_changes">အပြောင်းအလဲများ</string>
+    <string name="session_git_history">မှတ်တမ်း</string>
+    <string name="session_git_no_changes">ကွန်မစ် မလုပ်ရသေးသော အပြောင်းအလဲ မရှိပါ</string>
+    <string name="session_git_no_commits">ကွန်မစ် မရှိပါ</string>
+    <string name="session_git_load_more">နောက်ထပ် တင်ပါ</string>
+    <string name="session_git_binary">ပြရန် စာသားကွဲပြားမှု မရှိပါ</string>
+    <string name="session_git_read_failed">ဤသိုလှောင်မှုကို ဖတ်၍ မရပါ။</string>
+    <string name="session_git_history_failed">မှတ်တမ်းကို ဖတ်၍ မရပါ။</string>
+    <string name="session_git_diff_failed">ကွဲပြားမှုကို ဖတ်၍ မရပါ။</string>
+    <string name="session_git_commit_failed">ကွန်မစ်ကို ဖတ်၍ မရပါ။</string>
+    <string name="session_git_timeout">Git အချိန်ကြာလွန်းနေသည်</string>
 </resources>

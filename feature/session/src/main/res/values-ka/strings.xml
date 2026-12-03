@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">იტვირთება…</string>
     <string name="session_media_earlier_failed">წინა შეტყობინებების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
     <string name="session_media_earlier_nothing_new">ახლახან ჩატვირთულ შეტყობინებებში ახალი არაფერია. შესაძლოა, უფრო ძველებში მეტი იყოს.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">განახლება</string>
+    <string name="session_git_changes">ცვლილებები</string>
+    <string name="session_git_history">ისტორია</string>
+    <string name="session_git_no_changes">დაუკომიტებელი ცვლილებები არ არის</string>
+    <string name="session_git_no_commits">კომიტები არ არის</string>
+    <string name="session_git_load_more">ჩატვირთეთ მეტი</string>
+    <string name="session_git_binary">სატექსტო განსხვავება არ არის</string>
+    <string name="session_git_read_failed">ამ საცავის წაკითხვა ვერ მოხერხდა.</string>
+    <string name="session_git_history_failed">ისტორიის წაკითხვა ვერ მოხერხდა.</string>
+    <string name="session_git_diff_failed">განსხვავების წაკითხვა ვერ მოხერხდა.</string>
+    <string name="session_git_commit_failed">კომიტის წაკითხვა ვერ მოხერხდა.</string>
+    <string name="session_git_timeout">Git-ს ძალიან დიდი დრო სჭირდება</string>
 </resources>

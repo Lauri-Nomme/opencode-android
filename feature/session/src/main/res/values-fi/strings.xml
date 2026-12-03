@@ -314,4 +314,17 @@
     <string name="session_media_loading_earlier">Ladataan…</string>
     <string name="session_media_earlier_failed">Aiempien viestien lataus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="session_media_earlier_nothing_new">Juuri ladatuissa viesteissä ei ole mitään uutta. Aiemmissa voi olla lisää.</string>
+    <string name="session_git_title">Git</string>
+    <string name="session_git_refresh">Päivitä</string>
+    <string name="session_git_changes">Muutokset</string>
+    <string name="session_git_history">Historia</string>
+    <string name="session_git_no_changes">Ei committaamattomia muutoksia</string>
+    <string name="session_git_no_commits">Ei committeja</string>
+    <string name="session_git_load_more">Lataa lisää</string>
+    <string name="session_git_binary">Ei näytettävää tekstidiffiä</string>
+    <string name="session_git_read_failed">Tätä säilöä ei voitu lukea.</string>
+    <string name="session_git_history_failed">Historiaa ei voitu lukea.</string>
+    <string name="session_git_diff_failed">Diffiä ei voitu lukea.</string>
+    <string name="session_git_commit_failed">Commitia ei voitu lukea.</string>
+    <string name="session_git_timeout">Git kestää liian kauan</string>
 </resources>
