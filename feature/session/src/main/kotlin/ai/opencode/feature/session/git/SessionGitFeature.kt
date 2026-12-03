@@ -73,6 +73,11 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         val detail: Detail? = null,
         /** The history commands reached the scratch session, which was named once. */
         val scratchNamed: Boolean = false,
+        val retries: Int = 0,
+        /** Git repositories to choose from: the session's folder and its immediate child repos, newest first. */
+        val roots: List<String> = emptyList(),
+        /** The repository the page reads. */
+        val root: String = directory,
     )
 
     sealed interface Action {
@@ -93,19 +98,28 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         data class DetailFailed(val message: String) : Action
         data object DetailClosed : Action
         data object ScratchNamed : Action
+        data class RootsLoaded(val roots: List<String>) : Action
+        data class RootSelected(val root: String) : Action
     }
 
     private val client by Dependency(OpenCodeClient)
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
-        Action.Loaded -> Reduced(state, Effect.run { send -> load(state) { send(it) } })
+        Action.Loaded -> Reduced(state, Effect.run { send -> load(state, send) })
         Action.Refresh -> Reduced(state.copy(loading = true, error = null, detail = null), Effect.run { send -> send(Action.Loaded) })
         is Action.TabChanged -> Reduced(
             state.copy(tab = action.tab),
             if (action.tab == Tab.History && state.commits.isEmpty() && !state.historyLoading) Effect.run { send -> loadHistory(state, append = false, send = send) } else Effect.none(),
         )
         is Action.LoadedState -> Reduced(state.copy(loading = false, error = null, branch = action.branch, changes = action.changes))
-        Action.Failed -> Reduced(state.copy(loading = false, error = localized(R.string.session_git_read_failed)))
+        Action.Failed -> if (state.retries < 1) {
+            Reduced(state.copy(loading = true, error = null, retries = state.retries + 1), Effect.run { send ->
+                delay(1_200)
+                send(Action.Loaded)
+            })
+        } else {
+            Reduced(state.copy(loading = false, error = localized(R.string.session_git_read_failed)))
+        }
         Action.HistoryLoaded -> Reduced(state.copy(historyLoading = false, historyError = null))
         is Action.HistoryPage -> Reduced(
             state.copy(
@@ -148,12 +162,40 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         }
         Action.DetailClosed -> Reduced(state.copy(detail = null))
         Action.ScratchNamed -> Reduced(state.copy(scratchNamed = true))
+        is Action.RootsLoaded -> {
+            val default = action.roots.firstOrNull().takeIf { state.roots.isEmpty() } ?: state.root
+            Reduced(
+                state.copy(roots = action.roots, root = default, loading = true, error = null),
+                Effect.run { send -> loadVcs(state.copy(root = default), send) },
+            )
+        }
+        is Action.RootSelected -> Reduced(
+            state.copy(root = action.root, loading = true, error = null, changes = emptyList(), detail = null, retries = 1),
+            Effect.run { send -> loadVcs(state.copy(root = action.root), send) },
+        )
     }
 
     private suspend fun load(state: State, send: Send<Action>) {
+        val roots = runCatching { loadRoots(state, send) }.getOrNull()
+        if (roots != null) send(Action.RootsLoaded(roots)) else send(Action.Failed)
+    }
+
+    /** The session's folder and its immediate child repositories, most recently touched first. */
+    private suspend fun loadRoots(state: State, send: Send<Action>): List<String> {
+        val output = runGit(
+            state,
+            "find . -maxdepth 2 -name .git -printf '%T@ %h\\n' 2>/dev/null | sort -rn | cut -d' ' -f2-; true",
+            send,
+        )
+        val names = output.lineSequence().map { it.trim().removePrefix("./") }.filter { it.isNotEmpty() }.distinct().toList()
+        val roots = names.map { if (it == ".") state.directory else state.directory.trimEnd('/') + "/" + it }
+        return if (roots.isEmpty()) listOf(state.directory) else roots
+    }
+
+    private suspend fun loadVcs(state: State, send: Send<Action>) {
         try {
-            val branch = client.vcsBranch(state.server, state.directory)
-            val changes = client.vcsStatus(state.server, state.directory)
+            val branch = client.vcsBranch(state.server, state.root)
+            val changes = client.vcsStatus(state.server, state.root)
             send(Action.LoadedState(branch.current, changes))
         } catch (error: Throwable) {
             send(Action.Failed)
@@ -163,7 +205,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
     private suspend fun loadHistory(state: State, append: Boolean, send: Send<Action>) {
         try {
             val skip = if (append) state.commits.size else 0
-            val output = runGit(state, logCommand(state.directory, skip), send)
+            val output = runGit(state, logCommand(state.root, skip), send)
             val commits = parseLog(output)
             send(Action.HistoryPage(commits.take(HISTORY_PAGE), commits.size > HISTORY_PAGE))
         } catch (error: Throwable) {
@@ -173,7 +215,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
     private suspend fun loadWorkingDiff(state: State, file: String, send: Send<Action>) {
         try {
-            val diffs = client.vcsDiff(state.server, state.directory, OpenCodeVcsDiffMode.Working)
+            val diffs = client.vcsDiff(state.server, state.root, OpenCodeVcsDiffMode.Working)
             val patch = diffs.firstOrNull { it.file == file }?.patch
             send(Action.DetailLoaded(if (patch.isNullOrBlank()) emptyList() else parsePatch(patch)))
         } catch (error: Throwable) {
@@ -183,7 +225,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
     private suspend fun loadCommit(state: State, commit: Commit, send: Send<Action>) {
         try {
-            val output = runGit(state, showStatCommand(state.directory, commit.id), send)
+            val output = runGit(state, showStatCommand(state.root, commit.id), send)
             send(Action.CommitFilesLoaded(parseNumstat(output)))
         } catch (error: Throwable) {
             send(Action.DetailFailed(localized(R.string.session_git_commit_failed)))
@@ -192,7 +234,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
     private suspend fun loadCommitFile(state: State, commit: Commit, file: String, send: Send<Action>) {
         try {
-            val output = runGit(state, showPatchCommand(state.directory, commit.id, file), send)
+            val output = runGit(state, showPatchCommand(state.root, commit.id, file), send)
             send(Action.DetailLoaded(parsePatch(output)))
         } catch (error: Throwable) {
             send(Action.DetailFailed(localized(R.string.session_git_diff_failed)))
@@ -328,8 +370,9 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
                         }
                         lines += DiffLine(DiffLine.Kind.Hunk, raw)
                     }
-                    raw.startsWith("diff --git") || raw.startsWith("index ") || raw.startsWith("--- ") ||
-                        raw.startsWith("+++ ") || raw.startsWith("new file") || raw.startsWith("deleted file") ||
+                    raw.startsWith("diff --git") || raw.startsWith("index ") ||
+                        raw.startsWith("--- ") || raw.startsWith("+++ ") -> Unit
+                    raw.startsWith("new file") || raw.startsWith("deleted file") ||
                         raw.startsWith("similarity") || raw.startsWith("rename ") -> lines += DiffLine(DiffLine.Kind.Header, raw)
                     raw.startsWith("\\") -> lines += DiffLine(DiffLine.Kind.Meta, raw)
                     raw.startsWith("+") -> {

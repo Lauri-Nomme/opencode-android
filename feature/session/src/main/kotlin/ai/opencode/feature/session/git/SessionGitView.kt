@@ -23,10 +23,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -65,7 +69,7 @@ fun SessionGitView(server: OpenCodeServer, directory: String, onClose: () -> Uni
     BackHandler {
         if (state.detail != null) store.send(SessionGitFeature.Action.DetailClosed) else onClose()
     }
-    Column(Modifier.fillMaxSize().background(colors.canvas)) {
+    Column(Modifier.fillMaxSize().background(colors.canvas).windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -95,7 +99,7 @@ fun SessionGitView(server: OpenCodeServer, directory: String, onClose: () -> Uni
                 val subtitle = when (val detail = state.detail) {
                     is SessionGitFeature.Detail.File -> detail.title
                     is SessionGitFeature.Detail.CommitDetail -> detail.commit.shortID
-                    null -> stringResource(R.string.session_git_title)
+                    null -> state.root.trimEnd('/').substringAfterLast('/')
                 }
                 Text(
                     subtitle,
@@ -116,6 +120,7 @@ fun SessionGitView(server: OpenCodeServer, directory: String, onClose: () -> Uni
         when (val detail = state.detail) {
             null -> {
                 Tabs(state.tab) { store.send(SessionGitFeature.Action.TabChanged(it)) }
+                if (state.roots.size > 1) RootChips(state.root, state.roots) { store.send(SessionGitFeature.Action.RootSelected(it)) }
                 when (state.tab) {
                     SessionGitFeature.Tab.Changes -> ChangesView(state, onFile = { store.send(SessionGitFeature.Action.FileTapped(it)) })
                     SessionGitFeature.Tab.History -> HistoryView(
@@ -142,6 +147,30 @@ private fun Tabs(selected: SessionGitFeature.Tab, onSelect: (SessionGitFeature.T
         Spacer(Modifier.weight(1f))
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(colors.border))
+}
+
+@Composable
+private fun RootChips(selected: String, roots: List<String>, onSelect: (String) -> Unit) {
+    val colors = OpenCodeTheme.colors
+    LazyRow(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        items(roots, key = { it }) { root ->
+            val isSelected = root == selected
+            Text(
+                root.trimEnd('/').substringAfterLast('/'),
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(if (isSelected) colors.userBubble else Color.Transparent)
+                    .clickable { onSelect(root) }
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                style = OpenCodeTextStyles.footnote,
+                color = if (isSelected) colors.text else colors.secondaryText,
+                maxLines = 1,
+            )
+        }
+    }
 }
 
 @Composable
@@ -406,9 +435,6 @@ private fun DiffRow(line: SessionGitFeature.DiffLine) {
             Modifier.weight(1f),
             style = OpenCodeTextStyles.footnote.copy(fontFamily = FontFamily.Monospace, fontSize = 12.sp),
             color = tint,
-            maxLines = 1,
-            softWrap = false,
-            overflow = TextOverflow.Clip,
         )
         Spacer(Modifier.width(12.dp))
     }

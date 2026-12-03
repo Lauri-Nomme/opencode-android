@@ -7,9 +7,9 @@ import kotlinx.serialization.Serializable
 data class OpenCodeVcsBranch(
     val provider: String? = null,
     val current: String,
-    val default: String,
+    val default: String? = null,
 ) {
-    val isDefault: Boolean get() = current == default
+    val isDefault: Boolean get() = default == null || current == default
 }
 
 /** What a diff compares: the working tree, or the branch against its default. */
