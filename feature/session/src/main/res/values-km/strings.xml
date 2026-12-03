@@ -316,6 +316,8 @@
     <string name="session_git_history">ប្រវត្តិ</string>
     <string name="session_git_no_changes">គ្មានការផ្លាស់ប្តូរដែលមិនទាន់កត់ត្រាទេ</string>
     <string name="session_git_no_commits">គ្មានការកត់ត្រាការផ្លាស់ប្តូរទេ</string>
+    <string name="session_git_no_matches">គ្មានការកត់ត្រាការផ្លាស់ប្តូរដែលត្រូវគ្នាទេ</string>
+    <string name="session_git_search_placeholder">ស្វែងរកសារ ឬ hash</string>
     <string name="session_git_load_more">ផ្ទុកច្រើនទៀត</string>
     <string name="session_git_binary">គ្មានភាពខុសគ្នាជាអក្សរដែលត្រូវបង្ហាញទេ</string>
     <string name="session_git_read_failed">មិនអាចអានឃ្លាំងនេះបានទេ។</string>

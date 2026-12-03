@@ -316,6 +316,8 @@
     <string name="session_git_history">ལོ་རྒྱུས།</string>
     <string name="session_git_no_changes">ཐོ་བཀོད་མ་འབད་པའི་བསྒྱུར་བཅོས་མེད།</string>
     <string name="session_git_no_commits">ཐོ་བཀོད་མེད།</string>
+    <string name="session_git_no_matches">མཐུན་པའི་ཐོ་བཀོད་མེད།</string>
+    <string name="session_git_search_placeholder">འཕྲིན་དོན་ཡང་ན་ hash འཚོལ་ཞིབ་འབད།</string>
     <string name="session_git_load_more">མངམ་མངོན་གསལ་འབད།</string>
     <string name="session_git_binary">སྟོན་ནིའི་ཡིག་ཐོག་ཁྱད་པར་མེད།</string>
     <string name="session_git_read_failed">མཛོད་ཁང་འདི་ལྷག་མ་ཚུགས།</string>

@@ -326,6 +326,8 @@
     <string name="session_git_history">Tarix</string>
     <string name="session_git_no_changes">Kommit qilinmagan o‘zgarishlar yo‘q</string>
     <string name="session_git_no_commits">Kommitlar yo‘q</string>
+    <string name="session_git_no_matches">Mos kommitlar yo‘q</string>
+    <string name="session_git_search_placeholder">Xabarlar yoki hashni qidirish</string>
     <string name="session_git_load_more">Ko‘proq yuklash</string>
     <string name="session_git_binary">Ko‘rsatish uchun matnli farq yo‘q</string>
     <string name="session_git_read_failed">Bu omborni o‘qib bo‘lmadi.</string>

@@ -326,6 +326,8 @@
     <string name="session_git_history">Պատմություն</string>
     <string name="session_git_no_changes">Չկան չքոմիթված փոփոխություններ</string>
     <string name="session_git_no_commits">Չկան քոմիթներ</string>
+    <string name="session_git_no_matches">Համապատասխան քոմիթներ չկան</string>
+    <string name="session_git_search_placeholder">Որոնել հաղորդագրություններ կամ հեշ</string>
     <string name="session_git_load_more">Բեռնել ավելին</string>
     <string name="session_git_binary">Ցուցադրելու տեքստային տարբերություն չկա</string>
     <string name="session_git_read_failed">Չհաջողվեց կարդալ այս պահոցը։</string>

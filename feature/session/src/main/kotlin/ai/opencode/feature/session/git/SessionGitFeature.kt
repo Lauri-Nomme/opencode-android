@@ -51,6 +51,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
         data class CommitDetail(
             val commit: Commit,
+            val message: String = "",
             val files: List<CommitFile> = emptyList(),
             val loading: Boolean = true,
             val error: String? = null,
@@ -71,6 +72,9 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         val historyLoading: Boolean = false,
         val historyError: String? = null,
         val detail: Detail? = null,
+        /** History search: message text, or a commit hash. */
+        val query: String = "",
+        val searchGeneration: Int = 0,
         /** The history commands reached the scratch session, which was named once. */
         val scratchNamed: Boolean = false,
         val retries: Int = 0,
@@ -94,11 +98,14 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         data class CommitTapped(val commit: Commit) : Action
         data class CommitFileTapped(val commit: Commit, val file: String) : Action
         data class DetailLoaded(val lines: List<DiffLine>) : Action
-        data class CommitFilesLoaded(val files: List<CommitFile>) : Action
+
         data class DetailFailed(val message: String) : Action
         data object DetailClosed : Action
         data object ScratchNamed : Action
         data class RootsLoaded(val roots: List<String>) : Action
+        data class QueryChanged(val text: String) : Action
+        data class SearchDue(val text: String, val generation: Int) : Action
+        data class CommitFilesLoaded(val files: List<CommitFile>, val message: String) : Action
         data class RootSelected(val root: String) : Action
     }
 
@@ -150,7 +157,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
             state.copy(detail = (state.detail as? Detail.File)?.copy(lines = action.lines, loading = false, error = null)),
         )
         is Action.CommitFilesLoaded -> Reduced(
-            state.copy(detail = (state.detail as? Detail.CommitDetail)?.copy(files = action.files, loading = false, error = null)),
+            state.copy(detail = (state.detail as? Detail.CommitDetail)?.copy(files = action.files, message = action.message, loading = false, error = null)),
         )
         is Action.DetailFailed -> {
             val detail = when (val current = state.detail) {
@@ -170,9 +177,24 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
             )
         }
         is Action.RootSelected -> Reduced(
-            state.copy(root = action.root, loading = true, error = null, changes = emptyList(), detail = null, retries = 1),
+            state.copy(root = action.root, loading = true, error = null, changes = emptyList(), detail = null, retries = 1, commits = emptyList(), query = ""),
             Effect.run { send -> loadVcs(state.copy(root = action.root), send) },
         )
+        is Action.QueryChanged -> {
+            val generation = state.searchGeneration + 1
+            Reduced(
+                state.copy(query = action.text, searchGeneration = generation, historyLoading = true, historyError = null),
+                Effect.run { send ->
+                    delay(350)
+                    send(Action.SearchDue(action.text, generation))
+                },
+            )
+        }
+        is Action.SearchDue -> if (action.generation != state.searchGeneration) {
+            Reduced(state)
+        } else {
+            Reduced(state, Effect.run { send -> loadHistory(state, append = false, send) })
+        }
     }
 
     private suspend fun load(state: State, send: Send<Action>) {
@@ -205,7 +227,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
     private suspend fun loadHistory(state: State, append: Boolean, send: Send<Action>) {
         try {
             val skip = if (append) state.commits.size else 0
-            val output = runGit(state, logCommand(state.root, skip), send)
+            val output = runGit(state, historyCommand(state.root, skip, state.query), send)
             val commits = parseLog(output)
             send(Action.HistoryPage(commits.take(HISTORY_PAGE), commits.size > HISTORY_PAGE))
         } catch (error: Throwable) {
@@ -225,8 +247,11 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
     private suspend fun loadCommit(state: State, commit: Commit, send: Send<Action>) {
         try {
-            val output = runGit(state, showStatCommand(state.root, commit.id), send)
-            send(Action.CommitFilesLoaded(parseNumstat(output)))
+            val output = runGit(state, showCommitCommand(state.root, commit.id), send)
+            val separator = output.indexOf('\u001e')
+            val message = if (separator >= 0) output.substring(0, separator).trim() else ""
+            val stats = if (separator >= 0) output.substring(separator + 1) else output
+            send(Action.CommitFilesLoaded(parseNumstat(stats), message))
         } catch (error: Throwable) {
             send(Action.DetailFailed(localized(R.string.session_git_commit_failed)))
         }
@@ -282,14 +307,24 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
             "git -C ${quote(directory)} log --first-parent -n ${HISTORY_PAGE + 1} --skip=$skip " +
                 "--format=%H%x1f%h%x1f%an%x1f%aI%x1f%s --numstat"
 
-        private fun showStatCommand(directory: String, sha: String): String =
-            "git -C ${quote(directory)} show --format= --numstat --find-renames $sha"
+        private fun showCommitCommand(directory: String, sha: String): String =
+            "git -C ${quote(directory)} show -s --format=%B%x1e $sha; " +
+                "git -C ${quote(directory)} show --format= --numstat --find-renames $sha"
+
+        private fun historyCommand(directory: String, skip: Int, query: String): String {
+            val log = logCommand(directory, skip)
+            if (query.isBlank()) return log
+            val q = quote(query)
+            return log.replace("--numstat", "--numstat --grep=$q -i") + "; " +
+                "git -C ${quote(directory)} show -s --format=%H%x1f%h%x1f%an%x1f%aI%x1f%s --numstat $q 2>/dev/null; true"
+        }
 
         private fun showPatchCommand(directory: String, sha: String, file: String): String =
             "git -C ${quote(directory)} show --format= --patch --find-renames $sha -- ${quote(file)}"
 
         internal fun parseLog(text: String): List<Commit> {
             val commits = ArrayList<Commit>()
+            val seen = HashSet<String>()
             var id: String? = null
             var short: String? = null
             var author: String? = null
@@ -300,6 +335,12 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
             var files = 0
             fun finish() {
                 val currentID = id ?: return
+                if (!seen.add(currentID)) {
+                    additions = 0
+                    deletions = 0
+                    files = 0
+                    return
+                }
                 commits += Commit(
                     id = currentID,
                     shortID = short ?: currentID.take(7),

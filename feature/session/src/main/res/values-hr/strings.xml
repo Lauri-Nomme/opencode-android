@@ -336,6 +336,8 @@
     <string name="session_git_history">Povijest</string>
     <string name="session_git_no_changes">Nema nepotvrđenih promjena</string>
     <string name="session_git_no_commits">Nema potvrda izmjena</string>
+    <string name="session_git_no_matches">Nema odgovarajućih potvrda izmjena</string>
+    <string name="session_git_search_placeholder">Pretraži poruke ili hash</string>
     <string name="session_git_load_more">Učitaj više</string>
     <string name="session_git_binary">Nema tekstualnog diffa za prikaz</string>
     <string name="session_git_read_failed">Nije moguće pročitati ovo spremište.</string>

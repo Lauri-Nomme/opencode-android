@@ -326,6 +326,8 @@
     <string name="session_git_history">Historikk</string>
     <string name="session_git_no_changes">Ingen endringer som ikke er sjekket inn</string>
     <string name="session_git_no_commits">Ingen innsjekkinger</string>
+    <string name="session_git_no_matches">Ingen innsjekkinger funnet</string>
+    <string name="session_git_search_placeholder">Søk etter meldinger eller en hash</string>
     <string name="session_git_load_more">Last inn flere</string>
     <string name="session_git_binary">Ingen tekstdiff å vise</string>
     <string name="session_git_read_failed">Kunne ikke lese dette depotet.</string>

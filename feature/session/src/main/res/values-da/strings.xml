@@ -326,6 +326,8 @@
     <string name="session_git_history">Historik</string>
     <string name="session_git_no_changes">Ingen ikke-committede ændringer</string>
     <string name="session_git_no_commits">Ingen commits</string>
+    <string name="session_git_no_matches">Ingen matchende commits</string>
+    <string name="session_git_search_placeholder">Søg i beskeder eller en hash</string>
     <string name="session_git_load_more">Indlæs flere</string>
     <string name="session_git_binary">Ingen tekstlig diff at vise</string>
     <string name="session_git_read_failed">Kunne ikke læse dette repository.</string>

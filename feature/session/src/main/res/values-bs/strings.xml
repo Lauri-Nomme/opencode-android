@@ -336,6 +336,8 @@
     <string name="session_git_history">Historija</string>
     <string name="session_git_no_changes">Nema promjena van revizije</string>
     <string name="session_git_no_commits">Nema revizija</string>
+    <string name="session_git_no_matches">Nema odgovarajućih revizija</string>
+    <string name="session_git_search_placeholder">Pretraži poruke ili hash</string>
     <string name="session_git_load_more">Učitaj još</string>
     <string name="session_git_binary">Nema tekstualnog diff-a za prikaz</string>
     <string name="session_git_read_failed">Nije moguće čitati ovaj repozitorij.</string>

@@ -6,6 +6,7 @@ import ai.opencode.core.store.collectState
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
+import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.session.R
@@ -127,6 +128,7 @@ fun SessionGitView(server: OpenCodeServer, directory: String, onClose: () -> Uni
                         state,
                         onCommit = { store.send(SessionGitFeature.Action.CommitTapped(it)) },
                         onMore = { store.send(SessionGitFeature.Action.LoadMore) },
+                        onQuery = { store.send(SessionGitFeature.Action.QueryChanged(it)) },
                     )
                 }
             }
@@ -267,12 +269,17 @@ private fun HistoryView(
     state: SessionGitFeature.State,
     onCommit: (SessionGitFeature.Commit) -> Unit,
     onMore: () -> Unit,
+    onQuery: (String) -> Unit,
 ) {
     when {
         state.historyLoading && state.commits.isEmpty() -> Loading()
         state.historyError != null && state.commits.isEmpty() -> Centered(state.historyError, error = true)
-        state.commits.isEmpty() -> Centered(stringResource(R.string.session_git_no_commits))
+        state.commits.isEmpty() -> Column(Modifier.fillMaxSize()) {
+            SearchField(state.query, onQuery)
+            Centered(if (state.query.isBlank()) stringResource(R.string.session_git_no_commits) else stringResource(R.string.session_git_no_matches))
+        }
         else -> LazyColumn(Modifier.fillMaxSize()) {
+            item(key = "search") { SearchField(state.query, onQuery) }
             items(state.commits, key = { it.id }) { commit ->
                 CommitRow(commit) { onCommit(commit) }
             }
@@ -292,6 +299,19 @@ private fun HistoryView(
             }
         }
     }
+}
+
+@Composable
+private fun SearchField(query: String, onQuery: (String) -> Unit) {
+    val colors = OpenCodeTheme.colors
+    OpenCodeTextField(
+        value = query,
+        onValueChange = onQuery,
+        placeholder = stringResource(R.string.session_git_search_placeholder),
+        leadingIcon = { OpenCodeIcon(SFSymbol.Magnifyingglass, contentDescription = null, size = 18.dp, tint = colors.secondaryText) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    )
 }
 
 @Composable
@@ -347,6 +367,10 @@ private fun CommitView(detail: SessionGitFeature.Detail.CommitDetail, onFile: (S
         else -> LazyColumn(Modifier.fillMaxSize()) {
             item {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    val body = detail.message.lineSequence().drop(1).joinToString("\n").trim()
+                    if (body.isNotEmpty()) {
+                        Text(body, style = OpenCodeTextStyles.body, color = colors.text)
+                    }
                     Text(detail.commit.author + " · " + relative(detail.commit.date), style = OpenCodeTextStyles.footnote, color = colors.secondaryText)
                     Text(
                         "${detail.commit.files} files  +${detail.commit.additions} −${detail.commit.deletions}",

@@ -326,6 +326,8 @@
     <string name="session_git_history">Historia</string>
     <string name="session_git_no_changes">Ei committaamattomia muutoksia</string>
     <string name="session_git_no_commits">Ei committeja</string>
+    <string name="session_git_no_matches">Ei vastaavia committeja</string>
+    <string name="session_git_search_placeholder">Etsi viestejä tai hashia</string>
     <string name="session_git_load_more">Lataa lisää</string>
     <string name="session_git_binary">Ei näytettävää tekstidiffiä</string>
     <string name="session_git_read_failed">Tätä säilöä ei voitu lukea.</string>

@@ -336,6 +336,8 @@
     <string name="session_git_history">Histórico</string>
     <string name="session_git_no_changes">Nenhuma alteração não commitada</string>
     <string name="session_git_no_commits">Nenhum commit</string>
+    <string name="session_git_no_matches">Nenhum commit correspondente</string>
+    <string name="session_git_search_placeholder">Buscar mensagens ou um hash</string>
     <string name="session_git_load_more">Carregar mais</string>
     <string name="session_git_binary">Nenhum diff textual para mostrar</string>
     <string name="session_git_read_failed">Não foi possível ler este repositório.</string>

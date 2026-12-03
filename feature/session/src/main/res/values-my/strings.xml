@@ -316,6 +316,8 @@
     <string name="session_git_history">မှတ်တမ်း</string>
     <string name="session_git_no_changes">ကွန်မစ် မလုပ်ရသေးသော အပြောင်းအလဲ မရှိပါ</string>
     <string name="session_git_no_commits">ကွန်မစ် မရှိပါ</string>
+    <string name="session_git_no_matches">ကိုက်ညီသော ကွန်မစ် မရှိပါ</string>
+    <string name="session_git_search_placeholder">မက်ဆေ့ဂျ်များ သို့မဟုတ် hash ကို ရှာရန်</string>
     <string name="session_git_load_more">နောက်ထပ် တင်ပါ</string>
     <string name="session_git_binary">ပြရန် စာသားကွဲပြားမှု မရှိပါ</string>
     <string name="session_git_read_failed">ဤသိုလှောင်မှုကို ဖတ်၍ မရပါ။</string>
