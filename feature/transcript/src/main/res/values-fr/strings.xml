@@ -66,6 +66,13 @@
     <string name="transcript_subagent_open_click_label">Ouvrir la session du sous-agent</string>
     <string name="transcript_tool_group_failed_count">%1$d en échec</string>
     <string name="transcript_expanded">Développé</string>
+<<<<<<< HEAD
+=======
+    <string name="transcript_day_today">Aujourd\'hui</string>
+    <string name="transcript_day_yesterday">Hier</string>
+    <string name="transcript_thinking">Réflexion</string>
+    <string name="transcript_thinking_in_progress">Réflexion…</string>
+>>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Réduit</string>
     <string name="transcript_tool_image">Image de l’outil</string>
     <string name="transcript_tool_hide_click_label">Masquer l’entrée et la sortie de l’outil</string>

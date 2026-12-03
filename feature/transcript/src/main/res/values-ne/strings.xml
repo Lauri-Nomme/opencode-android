@@ -65,6 +65,13 @@
     <string name="transcript_subagent_open_click_label">उप-एजेन्टको सत्र खोल्नुहोस्</string>
     <string name="transcript_tool_group_failed_count">%1$d असफल</string>
     <string name="transcript_expanded">विस्तारित</string>
+<<<<<<< HEAD
+=======
+    <string name="transcript_day_today">आज</string>
+    <string name="transcript_day_yesterday">हिजो</string>
+    <string name="transcript_thinking">सोच्दै</string>
+    <string name="transcript_thinking_in_progress">सोच्दै…</string>
+>>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">संक्षिप्त</string>
     <string name="transcript_tool_image">उपकरणको छवि</string>
     <string name="transcript_tool_hide_click_label">उपकरणको इनपुट र आउटपुट लुकाउनुहोस्</string>

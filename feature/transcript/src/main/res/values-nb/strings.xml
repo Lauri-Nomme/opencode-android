@@ -65,6 +65,13 @@
     <string name="transcript_subagent_open_click_label">Åpne underagentens sesjon</string>
     <string name="transcript_tool_group_failed_count">%1$d mislyktes</string>
     <string name="transcript_expanded">Utvidet</string>
+<<<<<<< HEAD
+=======
+    <string name="transcript_day_today">I dag</string>
+    <string name="transcript_day_yesterday">I går</string>
+    <string name="transcript_thinking">Tenker</string>
+    <string name="transcript_thinking_in_progress">Tenker…</string>
+>>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Sammenfoldet</string>
     <string name="transcript_tool_image">Verktøybilde</string>
     <string name="transcript_tool_hide_click_label">Skjul verktøyets inndata og utdata</string>

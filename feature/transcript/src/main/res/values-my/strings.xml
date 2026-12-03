@@ -64,6 +64,13 @@
     <string name="transcript_subagent_open_click_label">အေးဂျင့်ခွဲ၏ စက်ရှင်ကို ဖွင့်ပါ</string>
     <string name="transcript_tool_group_failed_count">%1$d ခု မအောင်မြင်ပါ</string>
     <string name="transcript_expanded">ချဲ့ထားသည်</string>
+<<<<<<< HEAD
+=======
+    <string name="transcript_day_today">ယနေ့</string>
+    <string name="transcript_day_yesterday">မနေ့က</string>
+    <string name="transcript_thinking">စဉ်းစားနေသည်။</string>
+    <string name="transcript_thinking_in_progress">စဉ်းစားနေသည်။</string>
+>>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">ခေါက်သိမ်းထားသည်</string>
     <string name="transcript_tool_image">ကိရိယာမှ ပုံ</string>
     <string name="transcript_tool_hide_click_label">ကိရိယာ၏ ထည့်သွင်းမှုနှင့် ရလဒ်ကို ဖျောက်ပါ</string>

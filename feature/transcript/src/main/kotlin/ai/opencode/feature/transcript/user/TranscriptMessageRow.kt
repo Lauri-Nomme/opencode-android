@@ -14,8 +14,25 @@ import ai.opencode.server.model.OpenCodeQueuedInput
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.appFormattingLocale
+import ai.opencode.feature.transcript.R
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
@@ -61,7 +78,16 @@ fun TranscriptMessageRow(
     if (run.joinsAbove) top = half
     if (run.joinsBelow) bottom = if (drawsRunJoin) UserMessageRun.spacing - half else 0.dp
 
+    var showsTime by remember(entry?.id) { mutableStateOf(false) }
+    val timeMillis = entry?.atMillis
     TopAnchoredRow(modifier) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .pointerInput(timeMillis) {
+                    if (timeMillis != null) detectTapGestures(onLongPress = { showsTime = true })
+                },
+        ) {
         // A negative bottom half (a run's join) overlaps the next row.
         Box(Modifier.fillMaxWidth().padding(top = top).negativeBottom(bottom)) {
             when {
@@ -96,6 +122,17 @@ fun TranscriptMessageRow(
                 entry != null -> TranscriptEntryView(entry, rowID, props)
                 queued != null -> TranscriptQueuedInputView(queued)
             }
+        }
+        if (timeMillis != null) {
+            DropdownMenu(expanded = showsTime, onDismissRequest = { showsTime = false }) {
+                Text(
+                    timestampLabel(timeMillis),
+                    Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    style = OpenCodeTextStyles.body,
+                    color = OpenCodeTheme.colors.text,
+                )
+            }
+        }
         }
     }
 }
@@ -145,3 +182,19 @@ private fun Modifier.negativeBottom(bottom: androidx.compose.ui.unit.Dp): Modifi
             layout(placeable.width, height) { placeable.placeRelative(0, 0) }
         },
     )
+
+/** “Today · 15:37”, the date part relative when it can be. */
+@Composable
+private fun timestampLabel(millis: Long): String {
+    val context = LocalContext.current
+    val zone = ZoneId.systemDefault()
+    val date = Instant.ofEpochMilli(millis).atZone(zone).toLocalDate()
+    val today = LocalDate.now(zone)
+    val day = when (date) {
+        today -> stringResource(R.string.transcript_day_today)
+        today.minusDays(1) -> stringResource(R.string.transcript_day_yesterday)
+        else -> DateTimeFormatter.ofPattern("d MMM", appFormattingLocale()).format(date)
+    }
+    val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(millis))
+    return "$day · $time"
+}

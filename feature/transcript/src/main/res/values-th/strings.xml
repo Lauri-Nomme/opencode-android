@@ -64,6 +64,13 @@
     <string name="transcript_subagent_open_click_label">เปิดเซสชันของตัวแทนย่อย</string>
     <string name="transcript_tool_group_failed_count">ล้มเหลว %1$d รายการ</string>
     <string name="transcript_expanded">ขยายแล้ว</string>
+<<<<<<< HEAD
+=======
+    <string name="transcript_day_today">วันนี้</string>
+    <string name="transcript_day_yesterday">เมื่อวาน</string>
+    <string name="transcript_thinking">กำลังคิด</string>
+    <string name="transcript_thinking_in_progress">กำลังคิด…</string>
+>>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">ย่อแล้ว</string>
     <string name="transcript_tool_image">รูปภาพจากเครื่องมือ</string>
     <string name="transcript_tool_hide_click_label">ซ่อนข้อมูลนำเข้าและผลลัพธ์ของเครื่องมือ</string>

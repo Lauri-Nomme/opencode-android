@@ -65,6 +65,13 @@
     <string name="transcript_subagent_open_click_label">Ava alamagendi seanss</string>
     <string name="transcript_tool_group_failed_count">%1$d ebaõnnestus</string>
     <string name="transcript_expanded">Laiendatud</string>
+<<<<<<< HEAD
+=======
+    <string name="transcript_day_today">Täna</string>
+    <string name="transcript_day_yesterday">Eile</string>
+    <string name="transcript_thinking">Mõtlemine</string>
+    <string name="transcript_thinking_in_progress">Mõtlemine…</string>
+>>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Ahendatud</string>
     <string name="transcript_tool_image">Tööriista pilt</string>
     <string name="transcript_tool_hide_click_label">Peida tööriista sisend ja väljund</string>

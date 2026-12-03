@@ -166,6 +166,8 @@ sealed interface OpenCodeTranscriptItem {
         val source: OpenCodePromptSource? = null,
         /** Quotes from `metadata.comments`; [text] excludes their blocks and may be empty. */
         val quotes: List<OpenCodeQuote> = emptyList(),
+        /** The server's `time.created`, in epoch milliseconds. */
+        val createdAtMillis: Long? = null,
     ) : OpenCodeTranscriptItem
 
     @Serializable @SerialName("userImages")
@@ -177,11 +179,23 @@ sealed interface OpenCodeTranscriptItem {
 
     /** Trimmed, non-empty Markdown of one assistant text part. */
     @Serializable @SerialName("assistantMarkdown")
-    data class AssistantMarkdown(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+    data class AssistantMarkdown(
+        override val id: String,
+        val text: String,
+        val inProgress: Boolean = false,
+        /** The run's `time.completed` (else `created`), in epoch milliseconds. */
+        val createdAtMillis: Long? = null,
+    ) : OpenCodeTranscriptItem
 
     /** One thought's trimmed, non-empty text. Decoded only while Show Thinking is on. */
     @Serializable @SerialName("reasoning")
-    data class Reasoning(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+    data class Reasoning(
+        override val id: String,
+        val text: String,
+        val inProgress: Boolean = false,
+        /** The run's `time.completed` (else `created`), in epoch milliseconds. */
+        val createdAtMillis: Long? = null,
+    ) : OpenCodeTranscriptItem
 
     @Serializable @SerialName("tool")
     data class Tool(override val id: String, val call: OpenCodeToolCall) : OpenCodeTranscriptItem

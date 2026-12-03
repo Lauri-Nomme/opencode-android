@@ -50,7 +50,16 @@ sealed interface TranscriptEntry {
      * assistant texts (items keep raw Markdown) and Copy parses and serializes them on tap
      * (`OpenCodeMarkdownBlock.markdown`).
      */
-    data class ReplyEnd(val endID: String, val texts: List<String>) : TranscriptEntry
+    data class ReplyEnd(val endID: String, val texts: List<String>, override val atMillis: Long? = null) : TranscriptEntry
+
+    /** When the entry's message arrived, in epoch milliseconds, when the server said. */
+    val atMillis: Long?
+        get() = when (this) {
+            is Single -> atMillis(item)
+            is UserGroup -> items.firstNotNullOfOrNull { atMillis(it) }
+            is ToolGroup -> tools.firstNotNullOfOrNull { atMillis(it) }
+            is ReplyEnd -> atMillis
+        }
 
     val id: String
         get() = when (this) {
@@ -227,16 +236,18 @@ sealed interface TranscriptEntry {
 
             val reply = mutableListOf<String>()
             var replyID: String? = null
+            var replyAtMillis: Long? = null
             // The turn already shows how its run ended: the run's idle message repeats its last step's error.
             var turnHasRunError = false
             fun endReply() {
                 val id = replyID
                 if (id != null && reply.isNotEmpty()) {
                     flush()
-                    entries += ReplyEnd("reply-end-$id", reply.toList())
+                    entries += ReplyEnd("reply-end-$id", reply.toList(), replyAtMillis)
                 }
                 reply.clear()
                 replyID = null
+                replyAtMillis = null
             }
 
             for ((index, item) in items.withIndex()) {
@@ -267,6 +278,7 @@ sealed interface TranscriptEntry {
                         // Text that parses to none adds nothing.
                         if (item.text.isNotBlank()) reply += item.text
                         replyID = item.id
+                        replyAtMillis = item.createdAtMillis
                     }
                     is OpenCodeTranscriptItem.Compaction, is OpenCodeTranscriptItem.Info, is OpenCodeTranscriptItem.Undone -> {
                         flush()
@@ -286,6 +298,15 @@ sealed interface TranscriptEntry {
             flush()
             if (!isRunning) endReply()
             return entries
+        }
+
+        /** The message's time, from the text parts or a tool call. */
+        fun atMillis(item: OpenCodeTranscriptItem): Long? = when (item) {
+            is OpenCodeTranscriptItem.UserText -> item.createdAtMillis
+            is OpenCodeTranscriptItem.AssistantMarkdown -> item.createdAtMillis
+            is OpenCodeTranscriptItem.AssistantReasoning -> item.createdAtMillis
+            is OpenCodeTranscriptItem.Tool -> item.call.startedAt?.toEpochMilli()
+            else -> null
         }
 
         /**
