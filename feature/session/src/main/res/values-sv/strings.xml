@@ -320,6 +320,8 @@
     <string name="session_git_history">Historik</string>
     <string name="session_git_no_changes">Inga ocommittade ändringar</string>
     <string name="session_git_no_commits">Inga commits</string>
+    <string name="session_git_no_matches">Inga matchande commits</string>
+    <string name="session_git_search_placeholder">Sök meddelanden eller en hash</string>
     <string name="session_git_load_more">Ladda mer</string>
     <string name="session_git_binary">Ingen textdiff att visa</string>
     <string name="session_git_read_failed">Det gick inte att läsa det här arkivet.</string>

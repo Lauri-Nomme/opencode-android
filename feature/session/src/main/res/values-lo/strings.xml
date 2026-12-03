@@ -310,6 +310,8 @@
     <string name="session_git_history">ປະຫວັດ</string>
     <string name="session_git_no_changes">ບໍ່ມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ຄອມມິດ</string>
     <string name="session_git_no_commits">ບໍ່ມີຄອມມິດ</string>
+    <string name="session_git_no_matches">ບໍ່ມີຄອມມິດທີ່ກົງກັນ</string>
+    <string name="session_git_search_placeholder">ຄົ້ນຫາຂໍ້ຄວາມ ຫຼື hash</string>
     <string name="session_git_load_more">ໂຫຼດເພີ່ມເຕີມ</string>
     <string name="session_git_binary">ບໍ່ມີຄວາມແຕກຕ່າງຂໍ້ຄວາມໃຫ້ສະແດງ</string>
     <string name="session_git_read_failed">ອ່ານບ່ອນເກັບຂໍ້ມູນນີ້ບໍ່ໄດ້.</string>

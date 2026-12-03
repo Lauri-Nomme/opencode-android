@@ -330,6 +330,8 @@
     <string name="session_git_history">Vēsture</string>
     <string name="session_git_no_changes">Nav neiesniegtu izmaiņu</string>
     <string name="session_git_no_commits">Nav iesniegumu</string>
+    <string name="session_git_no_matches">Nav atbilstošu iesniegumu</string>
+    <string name="session_git_search_placeholder">Meklēt ziņas vai hash</string>
     <string name="session_git_load_more">Ielādēt vairāk</string>
     <string name="session_git_binary">Nav teksta atšķirību, ko rādīt</string>
     <string name="session_git_read_failed">Neizdevās nolasīt šo repozitoriju.</string>

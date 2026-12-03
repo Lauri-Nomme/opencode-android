@@ -320,6 +320,8 @@
     <string name="session_git_history">Historiku</string>
     <string name="session_git_no_changes">Nuk ka ndryshime të paregjistruara</string>
     <string name="session_git_no_commits">Nuk ka regjistrime</string>
+    <string name="session_git_no_matches">Nuk ka regjistrime që përputhen</string>
+    <string name="session_git_search_placeholder">Kërko mesazhe ose një hash</string>
     <string name="session_git_load_more">Ngarko më shumë</string>
     <string name="session_git_binary">Nuk ka ndryshim tekstual për të shfaqur</string>
     <string name="session_git_read_failed">Depoja nuk u lexua dot.</string>

@@ -310,6 +310,8 @@
     <string name="session_git_history">Lịch sử</string>
     <string name="session_git_no_changes">Không có thay đổi chưa ghi nhận</string>
     <string name="session_git_no_commits">Chưa có bản ghi thay đổi nào</string>
+    <string name="session_git_no_matches">Không có bản ghi thay đổi phù hợp</string>
+    <string name="session_git_search_placeholder">Tìm kiếm tin nhắn hoặc mã hash</string>
     <string name="session_git_load_more">Tải thêm</string>
     <string name="session_git_binary">Không có diff văn bản để hiển thị</string>
     <string name="session_git_read_failed">Không thể đọc kho lưu trữ này.</string>

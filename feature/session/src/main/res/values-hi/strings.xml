@@ -320,6 +320,8 @@
     <string name="session_git_history">इतिहास</string>
     <string name="session_git_no_changes">कोई बिना कमिट किया बदलाव नहीं</string>
     <string name="session_git_no_commits">कोई कमिट नहीं</string>
+    <string name="session_git_no_matches">कोई मेल खाती कमिट नहीं</string>
+    <string name="session_git_search_placeholder">संदेश या हैश खोजें</string>
     <string name="session_git_load_more">और लोड करें</string>
     <string name="session_git_binary">दिखाने के लिए कोई टेक्स्ट डिफ़ नहीं</string>
     <string name="session_git_read_failed">यह रिपॉजिटरी पढ़ी नहीं जा सकी।</string>

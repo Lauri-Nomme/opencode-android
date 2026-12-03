@@ -330,6 +330,8 @@
     <string name="session_git_history">Historial</string>
     <string name="session_git_no_changes">No hi ha canvis sense confirmar</string>
     <string name="session_git_no_commits">No hi ha confirmacions</string>
+    <string name="session_git_no_matches">No hi ha confirmacions coincidents</string>
+    <string name="session_git_search_placeholder">Cerca missatges o un hash</string>
     <string name="session_git_load_more">Carregueu més</string>
     <string name="session_git_binary">No hi ha cap diferència de text per mostrar</string>
     <string name="session_git_read_failed">No s\'ha pogut llegir aquest repositori.</string>

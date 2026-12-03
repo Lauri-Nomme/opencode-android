@@ -310,6 +310,8 @@
     <string name="session_git_history">履歴</string>
     <string name="session_git_no_changes">未コミットの変更はありません</string>
     <string name="session_git_no_commits">コミットはありません</string>
+    <string name="session_git_no_matches">一致するコミットはありません</string>
+    <string name="session_git_search_placeholder">メッセージまたはハッシュを検索</string>
     <string name="session_git_load_more">さらに読み込む</string>
     <string name="session_git_binary">表示できるテキスト差分はありません</string>
     <string name="session_git_read_failed">このリポジトリを読み込めませんでした。</string>

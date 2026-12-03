@@ -320,6 +320,8 @@
     <string name="session_git_history">Ajalugu</string>
     <string name="session_git_no_changes">Sisse kandmata muudatusi pole</string>
     <string name="session_git_no_commits">Sissekandeid pole</string>
+    <string name="session_git_no_matches">Sobivaid sissekandeid pole</string>
+    <string name="session_git_search_placeholder">Otsi sõnumeid või räsi</string>
     <string name="session_git_load_more">Laadi rohkem</string>
     <string name="session_git_binary">Kuvada pole tekstilist diffi</string>
     <string name="session_git_read_failed">Seda hoidlat ei õnnestunud lugeda.</string>

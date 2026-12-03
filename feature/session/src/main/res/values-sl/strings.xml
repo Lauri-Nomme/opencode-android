@@ -340,6 +340,8 @@
     <string name="session_git_history">Zgodovina</string>
     <string name="session_git_no_changes">Ni nepotrjenih sprememb</string>
     <string name="session_git_no_commits">Ni potrditev</string>
+    <string name="session_git_no_matches">Ni ustreznih potrditev</string>
+    <string name="session_git_search_placeholder">Išči sporočila ali hash</string>
     <string name="session_git_load_more">Naloži več</string>
     <string name="session_git_binary">Ni besedilnih razlik za prikaz</string>
     <string name="session_git_read_failed">Tega skladišča ni bilo mogoče prebrati.</string>

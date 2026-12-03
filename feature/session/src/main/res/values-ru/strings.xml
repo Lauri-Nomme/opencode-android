@@ -340,6 +340,8 @@
     <string name="session_git_history">История</string>
     <string name="session_git_no_changes">Нет незакоммиченных изменений</string>
     <string name="session_git_no_commits">Нет коммитов</string>
+    <string name="session_git_no_matches">Подходящих коммитов нет</string>
+    <string name="session_git_search_placeholder">Поиск по сообщениям или хешу</string>
     <string name="session_git_load_more">Загрузить ещё</string>
     <string name="session_git_binary">Нет текстовых изменений</string>
     <string name="session_git_read_failed">Не удалось прочитать этот репозиторий.</string>

@@ -320,6 +320,8 @@
     <string name="session_git_history">Søga</string>
     <string name="session_git_no_changes">Ongar óinnlagdar broytingar</string>
     <string name="session_git_no_commits">Ongar innleggingar</string>
+    <string name="session_git_no_matches">Ongar samsvarandi innleggingar</string>
+    <string name="session_git_search_placeholder">Leita í boðum ella eftir hash</string>
     <string name="session_git_load_more">Last meira inn</string>
     <string name="session_git_binary">Eingin tekstligur munur at vísa</string>
     <string name="session_git_read_failed">Kundi ikki lesa hesa goymsluna.</string>
