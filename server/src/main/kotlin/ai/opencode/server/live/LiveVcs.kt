@@ -17,16 +17,16 @@ internal fun directoryHeader(directory: String): Map<String, String> = mapOf("x-
 
 @Serializable private data class VcsBranchEnvelope(val data: VcsBranchBody)
 @Serializable private data class VcsBranchBody(val provider: String? = null, val branch: VcsBranchName)
-@Serializable private data class VcsBranchName(val current: String, val default: String)
+@Serializable private data class VcsBranchName(val current: String, val default: String? = null)
 @Serializable private data class VcsListEnvelope<T>(val data: List<T>)
 
 internal suspend fun requestVcsBranch(server: OpenCodeServer, directory: String): OpenCodeVcsBranch {
-    val body = request<VcsBranchEnvelope>("/api/vcs", headers = directoryHeader(directory), server = server).data
-    return OpenCodeVcsBranch(provider = body.provider, current = body.branch.current, default = body.branch.default)
+    val body = request<VcsBranchEnvelope>("/api/vcs", headers = directoryHeader(directory), timeout = 30.seconds, server = server).data
+    return OpenCodeVcsBranch(provider = body.provider, current = body.branch.current, default = body.branch.default ?: body.branch.current)
 }
 
 internal suspend fun requestVcsStatus(server: OpenCodeServer, directory: String): List<OpenCodeVcsFileStatus> =
-    request<VcsListEnvelope<OpenCodeVcsFileStatus>>("/api/vcs/status", headers = directoryHeader(directory), server = server).data
+    request<VcsListEnvelope<OpenCodeVcsFileStatus>>("/api/vcs/status", headers = directoryHeader(directory), timeout = 30.seconds, server = server).data
 
 internal suspend fun requestVcsDiff(
     server: OpenCodeServer,
@@ -36,7 +36,7 @@ internal suspend fun requestVcsDiff(
     "/api/vcs/diff",
     query = listOf("mode" to mode.rawValue),
     headers = directoryHeader(directory),
-    timeout = 30.seconds,
+    timeout = 60.seconds,
     server = server,
 ).data
 
