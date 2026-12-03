@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Avaa aliagentin istunto</string>
     <string name="transcript_tool_group_failed_count">%1$d epäonnistui</string>
     <string name="transcript_expanded">Laajennettu</string>
+    <string name="transcript_day_today">Tänään</string>
+    <string name="transcript_day_yesterday">Eilen</string>
     <string name="transcript_thinking">Ajatellaan</string>
     <string name="transcript_thinking_in_progress">Ajatellaan…</string>
     <string name="transcript_collapsed">Kutistettu</string>

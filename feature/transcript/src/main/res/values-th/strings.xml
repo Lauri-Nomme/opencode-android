@@ -64,6 +64,8 @@
     <string name="transcript_subagent_open_click_label">เปิดเซสชันของตัวแทนย่อย</string>
     <string name="transcript_tool_group_failed_count">ล้มเหลว %1$d รายการ</string>
     <string name="transcript_expanded">ขยายแล้ว</string>
+    <string name="transcript_day_today">วันนี้</string>
+    <string name="transcript_day_yesterday">เมื่อวาน</string>
     <string name="transcript_thinking">กำลังคิด</string>
     <string name="transcript_thinking_in_progress">กำลังคิด…</string>
     <string name="transcript_collapsed">ย่อแล้ว</string>

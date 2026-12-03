@@ -67,6 +67,8 @@
     <string name="transcript_subagent_open_click_label">Открыть сессию субагента</string>
     <string name="transcript_tool_group_failed_count">С ошибкой: %1$d</string>
     <string name="transcript_expanded">Развёрнуто</string>
+    <string name="transcript_day_today">Сегодня</string>
+    <string name="transcript_day_yesterday">Вчера</string>
     <string name="transcript_thinking">Размышление</string>
     <string name="transcript_thinking_in_progress">Размышление…</string>
     <string name="transcript_collapsed">Свёрнуто</string>

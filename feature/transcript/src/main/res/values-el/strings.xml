@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Άνοιγμα της συνεδρίας του υποπράκτορα</string>
     <string name="transcript_tool_group_failed_count">%1$d απέτυχαν</string>
     <string name="transcript_expanded">Αναπτυγμένο</string>
+    <string name="transcript_day_today">Σήμερα</string>
+    <string name="transcript_day_yesterday">Χθες</string>
     <string name="transcript_thinking">Σκέψη</string>
     <string name="transcript_thinking_in_progress">Σκέψη…</string>
     <string name="transcript_collapsed">Συμπτυγμένο</string>

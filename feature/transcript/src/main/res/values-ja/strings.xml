@@ -64,6 +64,8 @@
     <string name="transcript_subagent_open_click_label">サブエージェントのセッションを開く</string>
     <string name="transcript_tool_group_failed_count">%1$d件失敗</string>
     <string name="transcript_expanded">展開済み</string>
+    <string name="transcript_day_today">今日</string>
+    <string name="transcript_day_yesterday">昨日</string>
     <string name="transcript_thinking">思考中</string>
     <string name="transcript_thinking_in_progress">思考中…</string>
     <string name="transcript_collapsed">折りたたみ済み</string>

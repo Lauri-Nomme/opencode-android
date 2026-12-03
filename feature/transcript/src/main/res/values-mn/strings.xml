@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Дэд агентийн сессийг нээх</string>
     <string name="transcript_tool_group_failed_count">%1$d амжилтгүй</string>
     <string name="transcript_expanded">Дэлгэсэн</string>
+    <string name="transcript_day_today">Өнөөдөр</string>
+    <string name="transcript_day_yesterday">Өчигдөр</string>
     <string name="transcript_thinking">Бодож байна</string>
     <string name="transcript_thinking_in_progress">Бодож байна…</string>
     <string name="transcript_collapsed">Хураасан</string>

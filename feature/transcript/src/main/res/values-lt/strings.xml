@@ -67,6 +67,8 @@
     <string name="transcript_subagent_open_click_label">Atidaryti subagento seansą</string>
     <string name="transcript_tool_group_failed_count">Nepavyko: %1$d</string>
     <string name="transcript_expanded">Išskleista</string>
+    <string name="transcript_day_today">Šiandien</string>
+    <string name="transcript_day_yesterday">vakar</string>
     <string name="transcript_thinking">Mąstymas</string>
     <string name="transcript_thinking_in_progress">Mąstoma…</string>
     <string name="transcript_collapsed">Sutraukta</string>

@@ -42,7 +42,7 @@ class ModelSwitchRuleTests {
             listOf(
                 OpenCodeTranscriptItem.ModelSwitch(id = "msg_first", model = opus),
                 OpenCodeTranscriptItem.ModelSwitch(id = "msg_level", model = ref(opus, "high"), previous = opus),
-                OpenCodeTranscriptItem.UserText(id = "msg_user", text = "Think harder"),
+                OpenCodeTranscriptItem.UserText(id = "msg_user", text = "Think harder", createdAtMillis = 3),
             ),
             items,
         )

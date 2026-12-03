@@ -66,6 +66,8 @@
     <string name="transcript_subagent_open_click_label">Abrir a sessão do subagente</string>
     <string name="transcript_tool_group_failed_count">%1$d falharam</string>
     <string name="transcript_expanded">Expandido</string>
+    <string name="transcript_day_today">Hoje</string>
+    <string name="transcript_day_yesterday">Ontem</string>
     <string name="transcript_thinking">Pensando</string>
     <string name="transcript_thinking_in_progress">Pensando…</string>
     <string name="transcript_collapsed">Recolhido</string>

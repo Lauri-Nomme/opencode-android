@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Բացել ենթագործակալի նիստը</string>
     <string name="transcript_tool_group_failed_count">%1$d-ը ձախողվել է</string>
     <string name="transcript_expanded">Ընդարձակված</string>
+    <string name="transcript_day_today">Այսօր</string>
+    <string name="transcript_day_yesterday">Երեկ</string>
     <string name="transcript_thinking">Մտածում</string>
     <string name="transcript_thinking_in_progress">Մտածում…</string>
     <string name="transcript_collapsed">Ծալված</string>

@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Отвори ја сесијата на субагенсот</string>
     <string name="transcript_tool_group_failed_count">%1$d неуспешни</string>
     <string name="transcript_expanded">Проширено</string>
+    <string name="transcript_day_today">Денес</string>
+    <string name="transcript_day_yesterday">Вчера</string>
     <string name="transcript_thinking">Размислување</string>
     <string name="transcript_thinking_in_progress">Размислува…</string>
     <string name="transcript_collapsed">Склопено</string>

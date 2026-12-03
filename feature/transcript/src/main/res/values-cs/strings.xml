@@ -67,6 +67,8 @@
     <string name="transcript_subagent_open_click_label">Otevřít relaci subagenta</string>
     <string name="transcript_tool_group_failed_count">Neúspěšných: %1$d</string>
     <string name="transcript_expanded">Rozbaleno</string>
+    <string name="transcript_day_today">Dnes</string>
+    <string name="transcript_day_yesterday">Včera</string>
     <string name="transcript_thinking">Myšlení</string>
     <string name="transcript_thinking_in_progress">Myšlení…</string>
     <string name="transcript_collapsed">Sbaleno</string>

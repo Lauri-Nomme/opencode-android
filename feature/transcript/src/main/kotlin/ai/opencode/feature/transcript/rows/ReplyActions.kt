@@ -13,6 +13,10 @@ import ai.opencode.feature.transcript.user.TranscriptDragPayload
 import ai.opencode.feature.transcript.user.transcriptDragSource
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -122,19 +126,29 @@ fun ReplyActions(texts: List<String>, modifier: Modifier = Modifier, onCopy: (St
 fun TranscriptTimeStamp(text: String, modifier: Modifier = Modifier) {
     val parts = text.split("\t", limit = 2)
     val style = OpenCodeTextStyles.caption1.copy(fontFeatureSettings = "tnum")
-    val annotated = buildAnnotatedString {
-        if (parts.size == 2) {
-            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(parts[0]) }
-            append(" ${parts[1]}")
-        } else {
-            append(text)
+    val colors = OpenCodeTheme.colors
+    if (parts.size == 2) {
+        // The first message of a day: a labelled hairline, so days part without a centred row.
+        Row(
+            modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = TranscriptTimeStamps.accessibilityLabel(text) },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.weight(1f).height(1.dp).background(colors.border))
+            Text(
+                parts[0],
+                Modifier.padding(horizontal = 12.dp),
+                style = style.copy(fontWeight = FontWeight.SemiBold),
+                color = colors.secondaryText,
+            )
+            Box(Modifier.weight(1f).height(1.dp).background(colors.border))
         }
+        return
     }
     Text(
-        annotated,
+        buildAnnotatedString { append(text) },
         modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = TranscriptTimeStamps.accessibilityLabel(text) },
         style = style,
-        color = OpenCodeTheme.colors.secondaryText,
+        color = colors.secondaryText,
         textAlign = TextAlign.Center,
     )
 }

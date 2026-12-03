@@ -79,8 +79,20 @@ fun TranscriptEntryView(
                 val actions: @Composable () -> Unit = {
                     ReplyActions(entry.texts) { context.send(TranscriptAction.CopyTextTapped(it)) }
                 }
+                val replyTime = entry.atMillis?.let { millis ->
+                    val localContext = androidx.compose.ui.platform.LocalContext.current
+                    remember(millis) { android.text.format.DateFormat.getTimeFormat(localContext).format(java.util.Date(millis)) }
+                }
                 // The reply's links sit above its Copy row (iOS `LinkPreviewReplyEnd`).
-                LinkPreviewReplyEnd(entry.texts, key = rowID, entryID = entry.id, actions = actions)
+                LinkPreviewReplyEnd(
+                    entry.texts,
+                    key = rowID,
+                    entryID = entry.id,
+                    trailing = replyTime?.let { text ->
+                        { Text(text, style = OpenCodeTextStyles.caption1, color = OpenCodeTheme.colors.tertiaryText) }
+                    },
+                    actions = actions,
+                )
             }
         }
     }

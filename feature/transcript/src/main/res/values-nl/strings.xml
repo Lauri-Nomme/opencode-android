@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Sessie van de subagent openen</string>
     <string name="transcript_tool_group_failed_count">%1$d mislukt</string>
     <string name="transcript_expanded">Uitgevouwen</string>
+    <string name="transcript_day_today">Vandaag</string>
+    <string name="transcript_day_yesterday">Gisteren</string>
     <string name="transcript_thinking">Denken</string>
     <string name="transcript_thinking_in_progress">Denken…</string>
     <string name="transcript_collapsed">Samengevouwen</string>

@@ -314,6 +314,10 @@ internal data class MessagePayload(
     val retry: RetryPayload? = null,
     /** `idle`: how the run ended (`succeeded`, `failed`, `interrupted`). */
     val outcome: String? = null,
+    /** `time.created`, in epoch milliseconds. */
+    val createdAtMillis: Long? = null,
+    /** `time.completed`, in epoch milliseconds. */
+    val completedAtMillis: Long? = null,
 ) {
     companion object {
         private fun metadata(o: JsonObject) = o.opt("metadata") { it.stringMap(OpenCodeJSONValue::of) }
@@ -323,7 +327,10 @@ internal data class MessagePayload(
             val c = element.obj()
             val id = c.req("id") { it.str() }
             val type = c.req("type") { it.str() }
-            val base = MessagePayload(id, type)
+            val time = c.opt("time") { it.obj() }
+            val created = time?.opt("created") { it.dbl() }?.toLong()
+            val completed = time?.opt("completed") { it.dbl() }?.toLong()
+            val base = MessagePayload(id, type, createdAtMillis = created, completedAtMillis = completed)
             return when (type) {
                 "user" -> base.copy(
                     text = c.opt("text") { it.str() },

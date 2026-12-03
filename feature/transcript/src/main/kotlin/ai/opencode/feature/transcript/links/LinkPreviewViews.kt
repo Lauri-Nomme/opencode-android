@@ -123,11 +123,16 @@ fun LinkPreviewReplyEnd(
     key: String,
     entryID: String,
     modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
     actions: @Composable () -> Unit,
 ) {
     val store = LocalLinkPreviewStore.current
     if (store == null) {
-        Box(modifier) { actions() }
+        Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            actions()
+            Spacer(Modifier.weight(1f))
+            trailing?.invoke()
+        }
         return
     }
     val blocks = remember(texts) { texts.flatMap { OpenCodeMarkdownBlock.blocks(it) }.linkTextBlocks() }
@@ -135,7 +140,11 @@ fun LinkPreviewReplyEnd(
     @Suppress("UNUSED_VARIABLE") val revision = LocalLinkPreviewRevision.current
     val targets = store.targets(blocks, entryID)
     if (targets.isEmpty()) {
-        Box(modifier) { actions() }
+        Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            actions()
+            Spacer(Modifier.weight(1f))
+            trailing?.invoke()
+        }
         return
     }
     val previews = targets.map(store::preview)
@@ -160,6 +169,7 @@ fun LinkPreviewReplyEnd(
             if (previews.size > LinkPreviewEntries.shown) {
                 LinkPreviewMoreButton(count = previews.size, key = key, entryID = entryID)
             }
+            trailing?.invoke()
         }
     }
 }

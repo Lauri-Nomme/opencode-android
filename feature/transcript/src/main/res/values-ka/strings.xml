@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">ქვეაგენტის სესიის გახსნა</string>
     <string name="transcript_tool_group_failed_count">%1$d ვერ შედგა</string>
     <string name="transcript_expanded">გაშლილი</string>
+    <string name="transcript_day_today">დღეს</string>
+    <string name="transcript_day_yesterday">გუშინ</string>
     <string name="transcript_thinking">ფიქრი</string>
     <string name="transcript_thinking_in_progress">ფიქრი…</string>
     <string name="transcript_collapsed">ჩაკეცილი</string>

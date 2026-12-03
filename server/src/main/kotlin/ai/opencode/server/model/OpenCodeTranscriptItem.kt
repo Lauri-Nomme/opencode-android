@@ -171,6 +171,8 @@ sealed interface OpenCodeTranscriptItem {
         val source: OpenCodePromptSource? = null,
         /** Quotes from `metadata.comments`; [text] excludes their blocks and may be empty. */
         val quotes: List<OpenCodeQuote> = emptyList(),
+        /** The server's `time.created`, in epoch milliseconds. */
+        val createdAtMillis: Long? = null,
     ) : OpenCodeTranscriptItem
 
     @Serializable @SerialName("userImages")
@@ -182,11 +184,23 @@ sealed interface OpenCodeTranscriptItem {
 
     /** Trimmed, non-empty Markdown of one assistant text part. */
     @Serializable @SerialName("assistantMarkdown")
-    data class AssistantMarkdown(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+    data class AssistantMarkdown(
+        override val id: String,
+        val text: String,
+        val inProgress: Boolean = false,
+        /** The run's `time.completed` (else `created`), in epoch milliseconds. */
+        val createdAtMillis: Long? = null,
+    ) : OpenCodeTranscriptItem
 
     /** Trimmed, non-empty Markdown of one assistant reasoning part. */
     @Serializable @SerialName("assistantReasoning")
-    data class AssistantReasoning(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+    data class AssistantReasoning(
+        override val id: String,
+        val text: String,
+        val inProgress: Boolean = false,
+        /** The run's `time.completed` (else `created`), in epoch milliseconds. */
+        val createdAtMillis: Long? = null,
+    ) : OpenCodeTranscriptItem
 
     @Serializable @SerialName("tool")
     data class Tool(override val id: String, val call: OpenCodeToolCall) : OpenCodeTranscriptItem

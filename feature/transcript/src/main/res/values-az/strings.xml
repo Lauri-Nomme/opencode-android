@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Alt-agentin sessiyasını aç</string>
     <string name="transcript_tool_group_failed_count">%1$d uğursuz oldu</string>
     <string name="transcript_expanded">Genişləndirilib</string>
+    <string name="transcript_day_today">Bu gün</string>
+    <string name="transcript_day_yesterday">Dünən</string>
     <string name="transcript_thinking">Düşünür</string>
     <string name="transcript_thinking_in_progress">Düşünür…</string>
     <string name="transcript_collapsed">Yığılıb</string>

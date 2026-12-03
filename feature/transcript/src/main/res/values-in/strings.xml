@@ -64,6 +64,8 @@
     <string name="transcript_subagent_open_click_label">Buka sesi subagen</string>
     <string name="transcript_tool_group_failed_count">%1$d gagal</string>
     <string name="transcript_expanded">Dibentangkan</string>
+    <string name="transcript_day_today">Hari ini</string>
+    <string name="transcript_day_yesterday">Kemarin</string>
     <string name="transcript_thinking">Berpikir</string>
     <string name="transcript_thinking_in_progress">Berpikir…</string>
     <string name="transcript_collapsed">Diciutkan</string>

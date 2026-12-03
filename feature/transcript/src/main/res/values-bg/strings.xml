@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Отворете сесията на субагента</string>
     <string name="transcript_tool_group_failed_count">%1$d неуспешни</string>
     <string name="transcript_expanded">Разгънато</string>
+    <string name="transcript_day_today">Днес</string>
+    <string name="transcript_day_yesterday">Вчера</string>
     <string name="transcript_thinking">Мислене</string>
     <string name="transcript_thinking_in_progress">Мислене…</string>
     <string name="transcript_collapsed">Свито</string>

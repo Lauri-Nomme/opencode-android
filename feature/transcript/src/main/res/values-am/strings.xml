@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">የንዑስ ወኪሉን ክፍለ ጊዜ ክፈት</string>
     <string name="transcript_tool_group_failed_count">%1$d አልተሳኩም</string>
     <string name="transcript_expanded">ተዘርግቷል</string>
+    <string name="transcript_day_today">ዛሬ</string>
+    <string name="transcript_day_yesterday">ትላንት</string>
     <string name="transcript_thinking">ማሰብ</string>
     <string name="transcript_thinking_in_progress">በማሰብ ላይ…</string>
     <string name="transcript_collapsed">ተሰብስቧል</string>

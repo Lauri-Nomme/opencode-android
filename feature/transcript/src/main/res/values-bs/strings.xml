@@ -66,6 +66,8 @@
     <string name="transcript_subagent_open_click_label">Otvori sesiju podagenta</string>
     <string name="transcript_tool_group_failed_count">Neuspješno: %1$d</string>
     <string name="transcript_expanded">Prošireno</string>
+    <string name="transcript_day_today">Danas</string>
+    <string name="transcript_day_yesterday">Jučer</string>
     <string name="transcript_thinking">Razmišljanje</string>
     <string name="transcript_thinking_in_progress">Razmišljanje…</string>
     <string name="transcript_collapsed">Sažeto</string>

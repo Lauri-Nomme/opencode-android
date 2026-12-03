@@ -65,6 +65,8 @@
     <string name="transcript_subagent_open_click_label">Opna setuna hjá undirumboðnum</string>
     <string name="transcript_tool_group_failed_count">%1$d mistókust</string>
     <string name="transcript_expanded">Víðkað</string>
+    <string name="transcript_day_today">Í dag</string>
+    <string name="transcript_day_yesterday">Í gjár</string>
     <string name="transcript_thinking">At hugsa</string>
     <string name="transcript_thinking_in_progress">At hugsa…</string>
     <string name="transcript_collapsed">Samanlagt</string>
