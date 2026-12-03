@@ -51,6 +51,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
         data class CommitDetail(
             val commit: Commit,
+            val message: String = "",
             val files: List<CommitFile> = emptyList(),
             val loading: Boolean = true,
             val error: String? = null,
@@ -71,11 +72,16 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         val historyLoading: Boolean = false,
         val historyError: String? = null,
         val detail: Detail? = null,
+        /** History search: message text, or a commit hash. */
+        val query: String = "",
+        val searchGeneration: Int = 0,
         /** The history commands reached the scratch session, which was named once. */
         val scratchNamed: Boolean = false,
         val retries: Int = 0,
         /** Git repositories to choose from: the session's folder and its immediate child repos, newest first. */
         val roots: List<String> = emptyList(),
+        /** Bumped per repository load; a slower earlier answer is dropped. */
+        val vcsGeneration: Int = 0,
         /** The repository the page reads. */
         val root: String = directory,
     )
@@ -84,8 +90,8 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         data object Loaded : Action
         data object Refresh : Action
         data class TabChanged(val tab: Tab) : Action
-        data class LoadedState(val branch: String?, val changes: List<OpenCodeVcsFileStatus>) : Action
-        data object Failed : Action
+        data class LoadedState(val branch: String?, val changes: List<OpenCodeVcsFileStatus>, val generation: Int) : Action
+        data class Failed(val generation: Int) : Action
         data object HistoryLoaded : Action
         data class HistoryPage(val commits: List<Commit>, val hasMore: Boolean) : Action
         data class HistoryFailed(val message: String) : Action
@@ -94,11 +100,14 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         data class CommitTapped(val commit: Commit) : Action
         data class CommitFileTapped(val commit: Commit, val file: String) : Action
         data class DetailLoaded(val lines: List<DiffLine>) : Action
-        data class CommitFilesLoaded(val files: List<CommitFile>) : Action
+
         data class DetailFailed(val message: String) : Action
         data object DetailClosed : Action
         data object ScratchNamed : Action
         data class RootsLoaded(val roots: List<String>) : Action
+        data class QueryChanged(val text: String) : Action
+        data class SearchDue(val text: String, val generation: Int) : Action
+        data class CommitFilesLoaded(val files: List<CommitFile>, val message: String) : Action
         data class RootSelected(val root: String) : Action
     }
 
@@ -107,18 +116,27 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Loaded -> Reduced(state, Effect.run { send -> load(state, send) })
         Action.Refresh -> Reduced(state.copy(loading = true, error = null, detail = null), Effect.run { send -> send(Action.Loaded) })
-        is Action.TabChanged -> Reduced(
-            state.copy(tab = action.tab),
-            if (action.tab == Tab.History && state.commits.isEmpty() && !state.historyLoading) Effect.run { send -> loadHistory(state, append = false, send = send) } else Effect.none(),
-        )
-        is Action.LoadedState -> Reduced(state.copy(loading = false, error = null, branch = action.branch, changes = action.changes))
-        Action.Failed -> if (state.retries < 1) {
+        is Action.TabChanged -> {
+            val needsHistory = action.tab == Tab.History && state.commits.isEmpty() && !state.historyLoading
+            Reduced(
+                state.copy(tab = action.tab, historyLoading = state.historyLoading || needsHistory),
+                if (needsHistory) Effect.run { send -> loadHistory(state, append = false, send) } else Effect.none(),
+            )
+        }
+        is Action.LoadedState -> if (action.generation != state.vcsGeneration) {
+            Reduced(state)
+        } else {
+            Reduced(state.copy(loading = false, error = null, branch = action.branch, changes = action.changes))
+        }
+        is Action.Failed -> if (action.generation != state.vcsGeneration) {
+            Reduced(state)
+        } else if (state.retries < 1) {
             Reduced(state.copy(loading = true, error = null, retries = state.retries + 1), Effect.run { send ->
                 delay(1_200)
                 send(Action.Loaded)
             })
         } else {
-            Reduced(state.copy(loading = false, error = localized(R.string.session_git_read_failed)))
+            Reduced(state.copy(loading = false, error = localized(R.string.session_git_read_failed), historyLoading = false))
         }
         Action.HistoryLoaded -> Reduced(state.copy(historyLoading = false, historyError = null))
         is Action.HistoryPage -> Reduced(
@@ -150,7 +168,7 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
             state.copy(detail = (state.detail as? Detail.File)?.copy(lines = action.lines, loading = false, error = null)),
         )
         is Action.CommitFilesLoaded -> Reduced(
-            state.copy(detail = (state.detail as? Detail.CommitDetail)?.copy(files = action.files, loading = false, error = null)),
+            state.copy(detail = (state.detail as? Detail.CommitDetail)?.copy(files = action.files, message = action.message, loading = false, error = null)),
         )
         is Action.DetailFailed -> {
             val detail = when (val current = state.detail) {
@@ -164,20 +182,52 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         Action.ScratchNamed -> Reduced(state.copy(scratchNamed = true))
         is Action.RootsLoaded -> {
             val default = action.roots.firstOrNull().takeIf { state.roots.isEmpty() } ?: state.root
+            val generation = state.vcsGeneration + 1
+            val next = state.copy(roots = action.roots, root = default, loading = true, error = null, branch = null, vcsGeneration = generation)
+            Reduced(next, Effect.run { send -> loadVcs(next, send) })
+        }
+        is Action.RootSelected -> {
+            val next = state.copy(
+                root = action.root,
+                loading = true,
+                error = null,
+                branch = null,
+                changes = emptyList(),
+                detail = null,
+                retries = 1,
+                commits = emptyList(),
+                query = "",
+                historyLoading = state.tab == Tab.History,
+                vcsGeneration = state.vcsGeneration + 1,
+            )
             Reduced(
-                state.copy(roots = action.roots, root = default, loading = true, error = null),
-                Effect.run { send -> loadVcs(state.copy(root = default), send) },
+                next,
+                Effect.run { send ->
+                    loadVcs(next, send)
+                    if (next.tab == Tab.History) loadHistory(next, append = false, send)
+                },
             )
         }
-        is Action.RootSelected -> Reduced(
-            state.copy(root = action.root, loading = true, error = null, changes = emptyList(), detail = null, retries = 1),
-            Effect.run { send -> loadVcs(state.copy(root = action.root), send) },
-        )
+        is Action.QueryChanged -> {
+            val generation = state.searchGeneration + 1
+            Reduced(
+                state.copy(query = action.text, searchGeneration = generation, historyLoading = true, historyError = null),
+                Effect.run { send ->
+                    delay(350)
+                    send(Action.SearchDue(action.text, generation))
+                },
+            )
+        }
+        is Action.SearchDue -> if (action.generation != state.searchGeneration) {
+            Reduced(state)
+        } else {
+            Reduced(state, Effect.run { send -> loadHistory(state, append = false, send) })
+        }
     }
 
     private suspend fun load(state: State, send: Send<Action>) {
         val roots = runCatching { loadRoots(state, send) }.getOrNull()
-        if (roots != null) send(Action.RootsLoaded(roots)) else send(Action.Failed)
+        if (roots != null) send(Action.RootsLoaded(roots)) else send(Action.Failed(state.vcsGeneration))
     }
 
     /** The session's folder and its immediate child repositories, most recently touched first. */
@@ -196,16 +246,16 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
         try {
             val branch = client.vcsBranch(state.server, state.root)
             val changes = client.vcsStatus(state.server, state.root)
-            send(Action.LoadedState(branch.current, changes))
+            send(Action.LoadedState(branch.current, changes, state.vcsGeneration))
         } catch (error: Throwable) {
-            send(Action.Failed)
+            send(Action.Failed(state.vcsGeneration))
         }
     }
 
     private suspend fun loadHistory(state: State, append: Boolean, send: Send<Action>) {
         try {
             val skip = if (append) state.commits.size else 0
-            val output = runGit(state, logCommand(state.root, skip), send)
+            val output = runGit(state, historyCommand(state.root, skip, state.query), send)
             val commits = parseLog(output)
             send(Action.HistoryPage(commits.take(HISTORY_PAGE), commits.size > HISTORY_PAGE))
         } catch (error: Throwable) {
@@ -225,8 +275,11 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
 
     private suspend fun loadCommit(state: State, commit: Commit, send: Send<Action>) {
         try {
-            val output = runGit(state, showStatCommand(state.root, commit.id), send)
-            send(Action.CommitFilesLoaded(parseNumstat(output)))
+            val output = runGit(state, showCommitCommand(state.root, commit.id), send)
+            val separator = output.indexOf('\u001e')
+            val message = if (separator >= 0) output.substring(0, separator).trim() else ""
+            val stats = if (separator >= 0) output.substring(separator + 1) else output
+            send(Action.CommitFilesLoaded(parseNumstat(stats), message))
         } catch (error: Throwable) {
             send(Action.DetailFailed(localized(R.string.session_git_commit_failed)))
         }
@@ -282,14 +335,24 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
             "git -C ${quote(directory)} log --first-parent -n ${HISTORY_PAGE + 1} --skip=$skip " +
                 "--format=%H%x1f%h%x1f%an%x1f%aI%x1f%s --numstat"
 
-        private fun showStatCommand(directory: String, sha: String): String =
-            "git -C ${quote(directory)} show --format= --numstat --find-renames $sha"
+        private fun showCommitCommand(directory: String, sha: String): String =
+            "git -C ${quote(directory)} show -s --format=%B%x1e $sha; " +
+                "git -C ${quote(directory)} show --format= --numstat --find-renames $sha"
+
+        private fun historyCommand(directory: String, skip: Int, query: String): String {
+            val log = logCommand(directory, skip)
+            if (query.isBlank()) return log
+            val q = quote(query)
+            return log.replace("--numstat", "--numstat --grep=$q -i") + "; " +
+                "git -C ${quote(directory)} show -s --format=%H%x1f%h%x1f%an%x1f%aI%x1f%s --numstat $q 2>/dev/null; true"
+        }
 
         private fun showPatchCommand(directory: String, sha: String, file: String): String =
             "git -C ${quote(directory)} show --format= --patch --find-renames $sha -- ${quote(file)}"
 
         internal fun parseLog(text: String): List<Commit> {
             val commits = ArrayList<Commit>()
+            val seen = HashSet<String>()
             var id: String? = null
             var short: String? = null
             var author: String? = null
@@ -300,6 +363,12 @@ class SessionGitFeature : Reducer<SessionGitFeature.State, SessionGitFeature.Act
             var files = 0
             fun finish() {
                 val currentID = id ?: return
+                if (!seen.add(currentID)) {
+                    additions = 0
+                    deletions = 0
+                    files = 0
+                    return
+                }
                 commits += Commit(
                     id = currentID,
                     shortID = short ?: currentID.take(7),

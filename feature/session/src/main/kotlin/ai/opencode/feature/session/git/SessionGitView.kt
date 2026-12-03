@@ -6,6 +6,7 @@ import ai.opencode.core.store.collectState
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
+import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.session.R
@@ -122,11 +123,17 @@ fun SessionGitView(server: OpenCodeServer, directory: String, onClose: () -> Uni
                 Tabs(state.tab) { store.send(SessionGitFeature.Action.TabChanged(it)) }
                 if (state.roots.size > 1) RootChips(state.root, state.roots) { store.send(SessionGitFeature.Action.RootSelected(it)) }
                 when (state.tab) {
-                    SessionGitFeature.Tab.Changes -> ChangesView(state, onFile = { store.send(SessionGitFeature.Action.FileTapped(it)) })
+                    SessionGitFeature.Tab.Changes -> ChangesView(
+                        state,
+                        onFile = { store.send(SessionGitFeature.Action.FileTapped(it)) },
+                        onRetry = { store.send(SessionGitFeature.Action.Refresh) },
+                    )
                     SessionGitFeature.Tab.History -> HistoryView(
                         state,
                         onCommit = { store.send(SessionGitFeature.Action.CommitTapped(it)) },
                         onMore = { store.send(SessionGitFeature.Action.LoadMore) },
+                        onQuery = { store.send(SessionGitFeature.Action.QueryChanged(it)) },
+                        onRetry = { store.send(SessionGitFeature.Action.Refresh) },
                     )
                 }
             }
@@ -191,14 +198,24 @@ private fun TabLabel(text: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Centered(text: String, error: Boolean = false) {
+private fun Centered(text: String, error: Boolean = false, onRetry: (() -> Unit)? = null) {
     val colors = OpenCodeTheme.colors
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-        Text(
-            text,
-            style = OpenCodeTextStyles.body,
-            color = if (error) colors.danger else colors.secondaryText,
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                text,
+                style = OpenCodeTextStyles.body,
+                color = if (error) colors.danger else colors.secondaryText,
+            )
+            if (onRetry != null) {
+                Text(
+                    stringResource(R.string.session_git_retry),
+                    Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onRetry).padding(horizontal = 14.dp, vertical = 8.dp),
+                    style = OpenCodeTextStyles.subheadline,
+                    color = colors.accent,
+                )
+            }
+        }
     }
 }
 
@@ -210,10 +227,10 @@ private fun Loading() {
 }
 
 @Composable
-private fun ChangesView(state: SessionGitFeature.State, onFile: (String) -> Unit) {
+private fun ChangesView(state: SessionGitFeature.State, onFile: (String) -> Unit, onRetry: () -> Unit) {
     when {
         state.loading -> Loading()
-        state.error != null -> Centered(state.error, error = true)
+        state.error != null -> Centered(state.error, error = true, onRetry = onRetry)
         state.changes.isEmpty() -> Centered(stringResource(R.string.session_git_no_changes))
         else -> LazyColumn(Modifier.fillMaxSize()) {
             items(state.changes, key = { it.file }) { file ->
@@ -267,12 +284,18 @@ private fun HistoryView(
     state: SessionGitFeature.State,
     onCommit: (SessionGitFeature.Commit) -> Unit,
     onMore: () -> Unit,
+    onQuery: (String) -> Unit,
+    onRetry: () -> Unit,
 ) {
     when {
         state.historyLoading && state.commits.isEmpty() -> Loading()
-        state.historyError != null && state.commits.isEmpty() -> Centered(state.historyError, error = true)
-        state.commits.isEmpty() -> Centered(stringResource(R.string.session_git_no_commits))
+        state.historyError != null && state.commits.isEmpty() -> Centered(state.historyError, error = true, onRetry = onRetry)
+        state.commits.isEmpty() -> Column(Modifier.fillMaxSize()) {
+            SearchField(state.query, onQuery)
+            Centered(if (state.query.isBlank()) stringResource(R.string.session_git_no_commits) else stringResource(R.string.session_git_no_matches))
+        }
         else -> LazyColumn(Modifier.fillMaxSize()) {
+            item(key = "search") { SearchField(state.query, onQuery) }
             items(state.commits, key = { it.id }) { commit ->
                 CommitRow(commit) { onCommit(commit) }
             }
@@ -292,6 +315,19 @@ private fun HistoryView(
             }
         }
     }
+}
+
+@Composable
+private fun SearchField(query: String, onQuery: (String) -> Unit) {
+    val colors = OpenCodeTheme.colors
+    OpenCodeTextField(
+        value = query,
+        onValueChange = onQuery,
+        placeholder = stringResource(R.string.session_git_search_placeholder),
+        leadingIcon = { OpenCodeIcon(SFSymbol.Magnifyingglass, contentDescription = null, size = 18.dp, tint = colors.secondaryText) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    )
 }
 
 @Composable
@@ -347,6 +383,10 @@ private fun CommitView(detail: SessionGitFeature.Detail.CommitDetail, onFile: (S
         else -> LazyColumn(Modifier.fillMaxSize()) {
             item {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    val body = detail.message.lineSequence().drop(1).joinToString("\n").trim()
+                    if (body.isNotEmpty()) {
+                        Text(body, style = OpenCodeTextStyles.body, color = colors.text)
+                    }
                     Text(detail.commit.author + " · " + relative(detail.commit.date), style = OpenCodeTextStyles.footnote, color = colors.secondaryText)
                     Text(
                         "${detail.commit.files} files  +${detail.commit.additions} −${detail.commit.deletions}",

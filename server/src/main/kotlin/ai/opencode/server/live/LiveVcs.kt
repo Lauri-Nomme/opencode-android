@@ -26,7 +26,7 @@ internal suspend fun requestVcsBranch(server: OpenCodeServer, directory: String)
 }
 
 internal suspend fun requestVcsStatus(server: OpenCodeServer, directory: String): List<OpenCodeVcsFileStatus> =
-    request<VcsListEnvelope<OpenCodeVcsFileStatus>>("/api/vcs/status", headers = directoryHeader(directory), timeout = 30.seconds, server = server).data
+    request<VcsListEnvelope<OpenCodeVcsFileStatus>>("/api/vcs/status", headers = directoryHeader(directory), timeout = 60.seconds, server = server).data
 
 internal suspend fun requestVcsDiff(
     server: OpenCodeServer,

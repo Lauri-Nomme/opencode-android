@@ -320,6 +320,9 @@
     <string name="session_git_history">History</string>
     <string name="session_git_no_changes">No uncommitted changes</string>
     <string name="session_git_no_commits">No commits</string>
+    <string name="session_git_no_matches">No matching commits</string>
+    <string name="session_git_retry">Try Again</string>
+    <string name="session_git_search_placeholder">Search messages or a hash</string>
     <string name="session_git_load_more">Load more</string>
     <string name="session_git_binary">No textual diff to show</string>
     <string name="session_git_read_failed">Couldn’t read this repository.</string>
