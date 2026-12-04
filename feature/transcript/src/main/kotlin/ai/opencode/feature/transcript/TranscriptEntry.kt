@@ -304,7 +304,7 @@ sealed interface TranscriptEntry {
         fun atMillis(item: OpenCodeTranscriptItem): Long? = when (item) {
             is OpenCodeTranscriptItem.UserText -> item.createdAtMillis
             is OpenCodeTranscriptItem.AssistantMarkdown -> item.createdAtMillis
-            is OpenCodeTranscriptItem.AssistantReasoning -> item.createdAtMillis
+            is OpenCodeTranscriptItem.Reasoning -> item.createdAtMillis
             is OpenCodeTranscriptItem.Tool -> item.call.startedAt?.toEpochMilli()
             else -> null
         }

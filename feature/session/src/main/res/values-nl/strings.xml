@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">Geen niet-gecommitte wijzigingen</string>
     <string name="session_git_no_commits">Geen commits</string>
     <string name="session_git_no_matches">Geen overeenkomende commits</string>
+    <string name="session_git_retry">Opnieuw proberen</string>
     <string name="session_git_search_placeholder">Zoek berichten of een hash</string>
     <string name="session_git_load_more">Meer laden</string>
     <string name="session_git_binary">Geen tekstuele diff om te tonen</string>

@@ -242,6 +242,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     val header = InlineToolGroupHeader(tools)
     val rows = InlineToolRow.rows(tools)
     val thought = rows.singleOrNull()?.takeIf { it.kind is InlineToolRow.Kind.Thought }
+    val streamingThought = rows.lastOrNull { (it.kind as? InlineToolRow.Kind.Thought)?.inProgress == true }
     // A lone thought's header is its row, and its group opens with it so it is still open once tools join it.
     val isExpanded = if (thought != null) {
         disclosure.isOpen(Kind, thought.id, thought.startsOpen(disclosure.verbosity))
@@ -259,10 +260,11 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     val toolImageLabel = stringResource(R.string.transcript_tool_image)
+    val showsExpanded = isExpanded || streamingThought != null
     Column {
         InlineToolGroupHeaderLabel(
             header,
-            isExpanded,
+            showsExpanded,
             Modifier
                 .fillMaxWidth()
                 .rowHitTarget(
@@ -270,7 +272,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
                         .rowClickable(onClick = toggle)
                         .clearAndSetSemantics {
                             contentDescription = header.spoken
-                            stateDescription = if (isExpanded) expandedLabel else collapsedLabel
+                            stateDescription = if (showsExpanded) expandedLabel else collapsedLabel
                             role = Role.Button
                             onClick { toggle(); true }
                         },
@@ -285,16 +287,22 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
         val kind = thought?.kind as? InlineToolRow.Kind.Thought
         val hasBody = kind == null || InlineToolRow.thoughtBody(kind.text, kind.inProgress).isNotEmpty()
-        DisclosedBand(isExpanded && hasBody) {
+        DisclosedBand((isExpanded && hasBody) || streamingThought != null) {
             Column {
-                for (row in rows) InlineToolRowView(entry, row, subagents, isAlone = thought != null)
+                for (row in rows) InlineToolRowView(entry, row, subagents, isAlone = thought != null, streamingThoughtID = streamingThought?.id)
             }
         }
     }
 }
 
 @Composable
-private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subagents: Map<String, TranscriptSubagent>, isAlone: Boolean) {
+private fun InlineToolRowView(
+    entry: TranscriptEntry,
+    row: InlineToolRow,
+    subagents: Map<String, TranscriptSubagent>,
+    isAlone: Boolean,
+    streamingThoughtID: String? = null,
+) {
     when (val kind = row.kind) {
         // The subagent card stays a card, in the band.
         is InlineToolRow.Kind.Tool if kind.call.isSubagent() ->
@@ -302,7 +310,14 @@ private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subage
         is InlineToolRow.Kind.Notice -> InlineRowLabel(row, Modifier.semantics(mergeDescendants = true) {})
         is InlineToolRow.Kind.Tool -> InlineRowDisclosure(entry, row, listOf(row.id to kind.call))
         is InlineToolRow.Kind.Reads -> InlineRowDisclosure(entry, row, row.memberIDs.zip(kind.calls))
-        is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind, isAlone = isAlone)
+        is InlineToolRow.Kind.Thought -> InlineRowDisclosure(
+            entry,
+            row,
+            emptyList(),
+            thought = kind,
+            isAlone = isAlone,
+            forceOpen = row.id == streamingThoughtID,
+        )
     }
 }
 
@@ -311,8 +326,21 @@ private fun ThoughtBody(id: String, thought: InlineToolRow.Kind.Thought, modifie
     val body = InlineToolRow.thoughtBody(thought.text, thought.inProgress)
     if (body.isEmpty()) return
     val blocks = rememberMarkdownBlocks(id, body, isStreaming = thought.inProgress)
-    CompositionLocalProvider(LocalContentColor provides OpenCodeTheme.colors.secondaryText, LocalMarkdownSecondary provides true) {
-        MarkdownBlocksView(blocks, modifier.fillMaxWidth(), revealItem = null)
+    Column(modifier) {
+        CompositionLocalProvider(LocalContentColor provides OpenCodeTheme.colors.secondaryText, LocalMarkdownSecondary provides true) {
+            MarkdownBlocksView(blocks, Modifier.fillMaxWidth(), revealItem = null)
+        }
+        thought.atMillis?.let { millis ->
+            val localContext = androidx.compose.ui.platform.LocalContext.current
+            val time = remember(millis) { android.text.format.DateFormat.getTimeFormat(localContext).format(java.util.Date(millis)) }
+            Text(
+                time,
+                Modifier.fillMaxWidth().padding(top = TranscriptMetrics.compact),
+                style = OpenCodeTextStyles.caption1,
+                color = OpenCodeTheme.colors.tertiaryText,
+                textAlign = androidx.compose.ui.text.style.TextAlign.End,
+            )
+        }
     }
 }
 
@@ -323,10 +351,12 @@ private fun InlineRowDisclosure(
     bodies: List<Pair<String, OpenCodeToolCall>>,
     thought: InlineToolRow.Kind.Thought? = null,
     isAlone: Boolean = false,
+    /** A thought still being written stays open so it can be read as it arrives. */
+    forceOpen: Boolean = false,
 ) {
     val disclosure = LocalTranscriptRowContext.current.disclosure
     val startsOpen = row.startsOpen(disclosure.verbosity)
-    val expanded = disclosure.isOpen(Kind, row.id, startsOpen)
+    val expanded = forceOpen || disclosure.isOpen(Kind, row.id, startsOpen)
     val toggle = { disclosure.toggle(Kind, row.id, entry.id, crossFades = true, startsOpen = startsOpen) }
     val failedLabel = stringResource(R.string.transcript_tool_failed)
     val runningLabel = stringResource(R.string.transcript_tool_running)

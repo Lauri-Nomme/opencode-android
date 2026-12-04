@@ -341,6 +341,7 @@
     <string name="session_git_no_changes">Brak niezatwierdzonych zmian</string>
     <string name="session_git_no_commits">Brak commitów</string>
     <string name="session_git_no_matches">Brak pasujących commitów</string>
+    <string name="session_git_retry">Spróbuj ponownie</string>
     <string name="session_git_search_placeholder">Szukaj wiadomości lub hasha</string>
     <string name="session_git_load_more">Załaduj więcej</string>
     <string name="session_git_binary">Brak zmian tekstowych do pokazania</string>

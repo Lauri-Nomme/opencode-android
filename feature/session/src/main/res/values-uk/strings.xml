@@ -341,6 +341,7 @@
     <string name="session_git_no_changes">Немає незакомічених змін</string>
     <string name="session_git_no_commits">Немає комітів</string>
     <string name="session_git_no_matches">Немає відповідних комітів</string>
+    <string name="session_git_retry">Спробувати ще раз</string>
     <string name="session_git_search_placeholder">Пошук повідомлень або хешу</string>
     <string name="session_git_load_more">Завантажити більше</string>
     <string name="session_git_binary">Немає текстового diff для показу</string>

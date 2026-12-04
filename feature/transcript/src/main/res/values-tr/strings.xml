@@ -65,13 +65,8 @@
     <string name="transcript_subagent_open_click_label">Alt temsilcinin oturumunu aç</string>
     <string name="transcript_tool_group_failed_count">%1$d başarısız</string>
     <string name="transcript_expanded">Genişletildi</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Bugün</string>
     <string name="transcript_day_yesterday">Dün</string>
-    <string name="transcript_thinking">Düşünüyor</string>
-    <string name="transcript_thinking_in_progress">Düşünüyor…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Daraltıldı</string>
     <string name="transcript_tool_image">Araç görseli</string>
     <string name="transcript_tool_hide_click_label">Araç girdisini ve çıktısını gizle</string>

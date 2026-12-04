@@ -65,13 +65,8 @@
     <string name="transcript_subagent_open_click_label">Opna setu undirfulltrúans</string>
     <string name="transcript_tool_group_failed_count">%1$d mistókust</string>
     <string name="transcript_expanded">Útvíkkað</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Í dag</string>
     <string name="transcript_day_yesterday">Í gær</string>
-    <string name="transcript_thinking">Að hugsa</string>
-    <string name="transcript_thinking_in_progress">Hugsar…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Samandregið</string>
     <string name="transcript_tool_image">Mynd úr verkfæri</string>
     <string name="transcript_tool_hide_click_label">Fela inntak og úttak verkfæris</string>

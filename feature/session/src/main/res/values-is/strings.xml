@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">Engar óinnsendar breytingar</string>
     <string name="session_git_no_commits">Engar innsendingar</string>
     <string name="session_git_no_matches">Engar samsvarandi innsendingar</string>
+    <string name="session_git_retry">Reyndu aftur</string>
     <string name="session_git_search_placeholder">Leita að skilaboðum eða hash</string>
     <string name="session_git_load_more">Hlaða meira</string>
     <string name="session_git_binary">Enginn textamismunur til að sýna</string>

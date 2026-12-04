@@ -65,13 +65,8 @@
     <string name="transcript_subagent_open_click_label">Отворете сесията на субагента</string>
     <string name="transcript_tool_group_failed_count">%1$d неуспешни</string>
     <string name="transcript_expanded">Разгънато</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Днес</string>
     <string name="transcript_day_yesterday">Вчера</string>
-    <string name="transcript_thinking">Мислене</string>
-    <string name="transcript_thinking_in_progress">Мислене…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Свито</string>
     <string name="transcript_tool_image">Изображение от инструмента</string>
     <string name="transcript_tool_hide_click_label">Скриване на входа и изхода на инструмента</string>

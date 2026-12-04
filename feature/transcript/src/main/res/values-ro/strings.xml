@@ -66,13 +66,8 @@
     <string name="transcript_subagent_open_click_label">Deschide sesiunea subagentului</string>
     <string name="transcript_tool_group_failed_count">%1$d cu eroare</string>
     <string name="transcript_expanded">Extins</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Astăzi</string>
     <string name="transcript_day_yesterday">Ieri</string>
-    <string name="transcript_thinking">Se gândește</string>
-    <string name="transcript_thinking_in_progress">Se gândește…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Restrâns</string>
     <string name="transcript_tool_image">Imagine de la instrument</string>
     <string name="transcript_tool_hide_click_label">Ascunde intrarea și rezultatul instrumentului</string>

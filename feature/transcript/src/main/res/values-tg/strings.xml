@@ -65,13 +65,8 @@
     <string name="transcript_subagent_open_click_label">Сессияи зер-агентро кушоед</string>
     <string name="transcript_tool_group_failed_count">%1$d ноком шуд</string>
     <string name="transcript_expanded">Васеъшуда</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Имруз</string>
     <string name="transcript_day_yesterday">Дируз</string>
-    <string name="transcript_thinking">Андешаронӣ</string>
-    <string name="transcript_thinking_in_progress">Андешаронӣ…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Ҷамъшуда</string>
     <string name="transcript_tool_image">Тасвири абзор</string>
     <string name="transcript_tool_hide_click_label">Вуруд ва натиҷаи абзорро пинҳон кунед</string>

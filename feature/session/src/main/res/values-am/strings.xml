@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">ያልተኮሚቱ ለውጦች የሉም</string>
     <string name="session_git_no_commits">ኮሚቶች የሉም</string>
     <string name="session_git_no_matches">የሚዛመዱ ኮሚቶች የሉም</string>
+    <string name="session_git_retry">እንደገና ሞክር</string>
     <string name="session_git_search_placeholder">መልእክቶችን ወይም ሃሽ ፈልግ</string>
     <string name="session_git_load_more">ተጨማሪ ጫን</string>
     <string name="session_git_binary">የሚታይ የጽሑፍ ልዩነት የለም</string>

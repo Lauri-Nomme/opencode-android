@@ -64,13 +64,8 @@
     <string name="transcript_subagent_open_click_label">Mở phiên của tác nhân phụ</string>
     <string name="transcript_tool_group_failed_count">%1$d thất bại</string>
     <string name="transcript_expanded">Đã mở rộng</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Hôm nay</string>
     <string name="transcript_day_yesterday">Hôm qua</string>
-    <string name="transcript_thinking">Đang suy nghĩ</string>
-    <string name="transcript_thinking_in_progress">Đang suy nghĩ…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Đã thu gọn</string>
     <string name="transcript_tool_image">Hình ảnh từ công cụ</string>
     <string name="transcript_tool_hide_click_label">Ẩn đầu vào và đầu ra của công cụ</string>

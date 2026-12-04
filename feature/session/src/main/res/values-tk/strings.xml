@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">Ýazga geçirilmedik üýtgeşmeler ýok</string>
     <string name="session_git_no_commits">Ýazgy ýok</string>
     <string name="session_git_no_matches">Gabat gelýän üýtgeşme ýazgysy ýok</string>
+    <string name="session_git_retry">Täzeden synanyş</string>
     <string name="session_git_search_placeholder">Habarlary ýa-da heşi gözläň</string>
     <string name="session_git_load_more">Has köp ýükläň</string>
     <string name="session_git_binary">Görkezjek tekst tapawudy ýok</string>

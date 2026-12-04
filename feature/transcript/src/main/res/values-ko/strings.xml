@@ -64,13 +64,8 @@
     <string name="transcript_subagent_open_click_label">하위 에이전트의 세션 열기</string>
     <string name="transcript_tool_group_failed_count">%1$d개 실패</string>
     <string name="transcript_expanded">펼쳐짐</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">오늘</string>
     <string name="transcript_day_yesterday">어제</string>
-    <string name="transcript_thinking">생각 중</string>
-    <string name="transcript_thinking_in_progress">생각 중…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">접힘</string>
     <string name="transcript_tool_image">도구 이미지</string>
     <string name="transcript_tool_hide_click_label">도구 입력 및 출력 숨기기</string>

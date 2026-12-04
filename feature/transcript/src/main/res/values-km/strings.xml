@@ -64,13 +64,8 @@
     <string name="transcript_subagent_open_click_label">បើកសម័យរបស់ភ្នាក់ងាររង</string>
     <string name="transcript_tool_group_failed_count">%1$d បានបរាជ័យ</string>
     <string name="transcript_expanded">បានពង្រីក</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">ថ្ងៃនេះ</string>
     <string name="transcript_day_yesterday">ម្សិលមិញ</string>
-    <string name="transcript_thinking">ការគិត</string>
-    <string name="transcript_thinking_in_progress">កំពុងគិត…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">បានបង្រួម</string>
     <string name="transcript_tool_image">រូបភាពពីឧបករណ៍</string>
     <string name="transcript_tool_hide_click_label">លាក់ធាតុបញ្ចូល និងលទ្ធផលរបស់ឧបករណ៍</string>

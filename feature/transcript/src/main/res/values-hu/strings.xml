@@ -65,13 +65,8 @@
     <string name="transcript_subagent_open_click_label">Az alügynök munkamenetének megnyitása</string>
     <string name="transcript_tool_group_failed_count">%1$d sikertelen</string>
     <string name="transcript_expanded">Kibontva</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Ma</string>
     <string name="transcript_day_yesterday">Tegnap</string>
-    <string name="transcript_thinking">Gondolkodás</string>
-    <string name="transcript_thinking_in_progress">Gondolkodás…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Összecsukva</string>
     <string name="transcript_tool_image">Eszköz képe</string>
     <string name="transcript_tool_hide_click_label">Eszköz bemenetének és kimenetének elrejtése</string>

@@ -224,9 +224,12 @@ class OpenCodeEventDecodingTests {
             Triple("session.reasoning.delta", "delta", ReasoningDelta("m", 2)),
             Triple("session.reasoning.ended", "text", ReasoningEnded("m", 2)),
         )
-        for ((type, key, event) in cases) {
-            val frame = "{\"type\":\"$type\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
-            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+        withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+            shared(SharedKeys.showThinking).set(false)
+            for ((type, key, event) in cases) {
+                val frame = "{\"type\":\"$type\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
+                assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+            }
         }
     }
 

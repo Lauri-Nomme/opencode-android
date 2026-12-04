@@ -341,6 +341,7 @@
     <string name="session_git_no_changes">Žádné necommitnuté změny</string>
     <string name="session_git_no_commits">Žádné commity</string>
     <string name="session_git_no_matches">Žádné odpovídající commity</string>
+    <string name="session_git_retry">Zkusit znovu</string>
     <string name="session_git_search_placeholder">Hledat zprávy nebo hash</string>
     <string name="session_git_load_more">Načíst více</string>
     <string name="session_git_binary">Žádný textový rozdíl k zobrazení</string>

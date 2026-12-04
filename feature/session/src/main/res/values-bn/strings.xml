@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">কোনো আনকমিটেড পরিবর্তন নেই</string>
     <string name="session_git_no_commits">কোনো কমিট নেই</string>
     <string name="session_git_no_matches">মিলে যাওয়া কোনো কমিট নেই</string>
+    <string name="session_git_retry">আবার চেষ্টা করুন</string>
     <string name="session_git_search_placeholder">বার্তা বা হ্যাশ অনুসন্ধান করুন</string>
     <string name="session_git_load_more">আরো লোড</string>
     <string name="session_git_binary">দেখানোর মতো কোনো টেক্সট পার্থক্য নেই</string>

@@ -65,13 +65,8 @@
     <string name="transcript_subagent_open_click_label">সাবএজেন্টের সেশন খুলুন</string>
     <string name="transcript_tool_group_failed_count">%1$dটি ব্যর্থ হয়েছে</string>
     <string name="transcript_expanded">প্রসারিত</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">আজ</string>
     <string name="transcript_day_yesterday">গতকাল</string>
-    <string name="transcript_thinking">ভাবছেন</string>
-    <string name="transcript_thinking_in_progress">ভাবছেন…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">সঙ্কুচিত</string>
     <string name="transcript_tool_image">টুলের ছবি</string>
     <string name="transcript_tool_hide_click_label">টুলের ইনপুট ও আউটপুট লুকান</string>

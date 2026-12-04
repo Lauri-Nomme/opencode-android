@@ -67,13 +67,8 @@
     <string name="transcript_subagent_open_click_label">Otwórz sesję podagenta</string>
     <string name="transcript_tool_group_failed_count">Błędy: %1$d</string>
     <string name="transcript_expanded">Rozwinięte</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Dzisiaj</string>
     <string name="transcript_day_yesterday">Wczoraj</string>
-    <string name="transcript_thinking">Myślenie</string>
-    <string name="transcript_thinking_in_progress">Myślenie…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Zwinięte</string>
     <string name="transcript_tool_image">Obraz z narzędzia</string>
     <string name="transcript_tool_hide_click_label">Ukryj dane wejściowe i wynik narzędzia</string>

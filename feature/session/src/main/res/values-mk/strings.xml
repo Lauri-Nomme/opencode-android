@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">Нема незакомитирани промени</string>
     <string name="session_git_no_commits">Нема комити</string>
     <string name="session_git_no_matches">Нема соодветни комити</string>
+    <string name="session_git_retry">Обиди се повторно</string>
     <string name="session_git_search_placeholder">Пребарај пораки или хеш</string>
     <string name="session_git_load_more">Вчитај повеќе</string>
     <string name="session_git_binary">Нема текстуална разлика за прикажување</string>

@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">Δεν υπάρχουν αλλαγές χωρίς υποβολή</string>
     <string name="session_git_no_commits">Δεν υπάρχουν υποβολές</string>
     <string name="session_git_no_matches">Δεν βρέθηκαν αντίστοιχες υποβολές</string>
+    <string name="session_git_retry">Δοκιμάστε ξανά</string>
     <string name="session_git_search_placeholder">Αναζήτηση μηνυμάτων ή hash</string>
     <string name="session_git_load_more">Φόρτωση περισσότερων</string>
     <string name="session_git_binary">Δεν υπάρχει διαφορά κειμένου για εμφάνιση</string>

@@ -331,6 +331,7 @@
     <string name="session_git_no_changes">Aucune modification non commitée</string>
     <string name="session_git_no_commits">Aucun commit</string>
     <string name="session_git_no_matches">Aucun commit correspondant</string>
+    <string name="session_git_retry">Réessayer</string>
     <string name="session_git_search_placeholder">Rechercher des messages ou un hash</string>
     <string name="session_git_load_more">Charger plus</string>
     <string name="session_git_binary">Aucun diff textuel à afficher</string>

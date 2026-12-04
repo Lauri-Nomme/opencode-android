@@ -67,13 +67,8 @@
     <string name="transcript_subagent_open_click_label">Otvoriť reláciu subagenta</string>
     <string name="transcript_tool_group_failed_count">%1$d zlyhalo</string>
     <string name="transcript_expanded">Rozbalené</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Dnes</string>
     <string name="transcript_day_yesterday">Včera</string>
-    <string name="transcript_thinking">Premýšľanie</string>
-    <string name="transcript_thinking_in_progress">Premýšľam…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Zbalené</string>
     <string name="transcript_tool_image">Obrázok z nástroja</string>
     <string name="transcript_tool_hide_click_label">Skryť vstup a výstup nástroja</string>

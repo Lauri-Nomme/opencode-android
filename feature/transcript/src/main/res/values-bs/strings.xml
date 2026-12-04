@@ -66,13 +66,8 @@
     <string name="transcript_subagent_open_click_label">Otvori sesiju podagenta</string>
     <string name="transcript_tool_group_failed_count">Neuspješno: %1$d</string>
     <string name="transcript_expanded">Prošireno</string>
-<<<<<<< HEAD
-=======
     <string name="transcript_day_today">Danas</string>
     <string name="transcript_day_yesterday">Jučer</string>
-    <string name="transcript_thinking">Razmišljanje</string>
-    <string name="transcript_thinking_in_progress">Razmišljanje…</string>
->>>>>>> 99e2646c (feat(selfrelay): day dividers, reply times, and time on long-press)
     <string name="transcript_collapsed">Sažeto</string>
     <string name="transcript_tool_image">Slika alata</string>
     <string name="transcript_tool_hide_click_label">Sakrij unos i izlaz alata</string>

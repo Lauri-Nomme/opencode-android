@@ -321,6 +321,7 @@
     <string name="session_git_no_changes">Commit edilmemiş değişiklik yok</string>
     <string name="session_git_no_commits">Commit yok</string>
     <string name="session_git_no_matches">Eşleşen commit yok</string>
+    <string name="session_git_retry">Tekrar dene</string>
     <string name="session_git_search_placeholder">Mesaj veya hash ara</string>
     <string name="session_git_load_more">Daha fazla yükle</string>
     <string name="session_git_binary">Gösterilecek metin farkı yok</string>

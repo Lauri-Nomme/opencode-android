@@ -28,7 +28,7 @@ data class InlineToolRow(
         /** Consecutive settled reads: “Read .config, README.md, …”. */
         data class Reads(val calls: List<OpenCodeToolCall>) : Kind
         data class Notice(val text: String, val isError: Boolean) : Kind
-        data class Thought(val text: String, val inProgress: Boolean = false) : Kind
+        data class Thought(val text: String, val inProgress: Boolean = false, val atMillis: Long? = null) : Kind
     }
 
     val name: String
@@ -202,7 +202,7 @@ data class InlineToolRow(
                     is OpenCodeTranscriptItem.Notice ->
                         rows += InlineToolRow(item.id, listOf(item.id), Kind.Notice(item.text, item.isError))
                     is OpenCodeTranscriptItem.Reasoning ->
-                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text, item.inProgress))
+                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text, item.inProgress, item.createdAtMillis))
                     else -> continue
                 }
             }
