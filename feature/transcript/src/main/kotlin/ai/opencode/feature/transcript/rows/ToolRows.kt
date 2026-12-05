@@ -448,6 +448,7 @@ private fun toolGlyph(row: InlineToolRow): String {
     if (row.kind is InlineToolRow.Kind.Thought) return "text.bubble"
     val name = row.name.lowercase()
     return when {
+        name == "result" -> "text.bubble"
         // Before "write": todowrite.
         "todo" in name -> "checklist"
         "read" in name -> "doc.text"

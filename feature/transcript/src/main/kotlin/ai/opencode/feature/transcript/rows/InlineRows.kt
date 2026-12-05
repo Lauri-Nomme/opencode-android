@@ -87,6 +87,7 @@ data class InlineToolRow(
 
     companion object {
         private const val REPEAT_COUNT = "repeatCount"
+        const val SCRIPT_RESULT = "scriptResult"
 
         private const val FLATTEN_LIMIT = 10
 
@@ -123,6 +124,20 @@ data class InlineToolRow(
                 }
                 for ((index, file) in files.withIndex()) {
                     if (!placed[index]) result += OpenCodeTranscriptItem.Tool("${item.id}:file:$index", script.change(file))
+                }
+                // The script's own return value is the only place its result survives; the calls'
+                // metadata carries inputs, not outputs.
+                val returned = script.output.joinToString("\n").trim()
+                if (script.status == OpenCodeToolCall.Status.Completed && returned.isNotEmpty()) {
+                    result += OpenCodeTranscriptItem.Tool(
+                        "${item.id}:result",
+                        script.inner(
+                            "result",
+                            OpenCodeToolCall.Status.Completed,
+                            OpenCodeJSONValue.Object(emptyMap()),
+                            mapOf(SCRIPT_RESULT to OpenCodeJSONValue.Bool(true)),
+                        ).copy(output = script.output),
+                    )
                 }
                 if (error != null && !lastFailed) {
                     val thrown = script.inner("execute", OpenCodeToolCall.Status.Error, OpenCodeJSONValue.Object(emptyMap())).copy(error = error)
@@ -309,7 +324,7 @@ object ToolGroupLabel {
      * and any other notices are Updates.
      */
     fun of(tools: List<OpenCodeTranscriptItem>): Pair<String, String?> {
-        val toolCount = tools.count { it is OpenCodeTranscriptItem.Tool }
+        val toolCount = tools.count { it is OpenCodeTranscriptItem.Tool && it.call.metadata[InlineToolRow.SCRIPT_RESULT] != OpenCodeJSONValue.Bool(true) }
         val thoughtCount = tools.count { it is OpenCodeTranscriptItem.Reasoning }
         if (toolCount == 0 && thoughtCount > 0) {
             return localizedPlural(R.plurals.transcript_thought_count, thoughtCount, thoughtCount) to failedNotices(tools)

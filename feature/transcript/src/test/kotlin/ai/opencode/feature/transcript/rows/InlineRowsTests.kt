@@ -137,11 +137,13 @@ class InlineRowsTests {
             "files" to OpenCodeJSONValue.Array(listOf(obj("file" to str("src/a.kt"), "patch" to str("@@ -1 +1 @@\n-a\n+b")))),
         )
         val rows = InlineToolRow.rows(InlineToolRow.flattened(listOf(done)))
-        assertEquals(listOf("Shell", "Read", "Edit"), rows.map(InlineToolRow::name))
-        assertEquals(listOf("gh pr checks", "a.kt", "a.kt"), rows.map(InlineToolRow::detail))
-        assertEquals(listOf(2, null, null), rows.map(InlineToolRow::repeatCount))
-        assertEquals(listOf(OpenCodeToolCall.FileChange("src/a.kt", "@@ -1 +1 @@\n-a\n+b")), shown(done).last().fileChanges)
+        assertEquals(listOf("Shell", "Read", "Edit", "Result"), rows.map(InlineToolRow::name))
+        assertEquals(listOf("gh pr checks", "a.kt", "a.kt", null), rows.map(InlineToolRow::detail))
+        assertEquals(listOf(2, null, null, null), rows.map(InlineToolRow::repeatCount))
+        assertEquals(listOf(OpenCodeToolCall.FileChange("src/a.kt", "@@ -1 +1 @@\n-a\n+b")), shown(done).first { it.name == "edit" }.fileChanges)
         assertEquals(emptyList<String>(), shown(done).first().output)
+        // The script's return value is the only output the calls carry.
+        assertEquals(listOf("boom"), shown(done).last().output)
         assertEquals("Used 3 tools", InlineToolGroupHeader(InlineToolRow.flattened(listOf(done))).title)
 
         val change = obj("file" to str("src/a.kt"), "patch" to str("@@ -1 +1 @@\n-a\n+b"))
@@ -338,4 +340,16 @@ class InlineRowsTests {
     // aLostEdgeCountsFromTheRequest: dropped. It probes the CALayer edge band a reused or
     // scrolled-away cell can lose mid-motion (`attachEdge`, `motion(_:)`); Android's disclosure is the
     // row's own height spring and clip (no cell reuse, no edge layer), see docs/parity/transcript.md.
+    @Test fun aScriptWithNoReturnAddsNoResultRow() {
+        fun obj(vararg pairs: Pair<String, OpenCodeJSONValue>) = OpenCodeJSONValue.Object(mapOf(*pairs))
+        val metadata = mapOf(
+            "toolCalls" to OpenCodeJSONValue.Array(listOf(
+                obj("tool" to str("shell"), "status" to str("completed"), "input" to obj("command" to str("ls"))),
+            )),
+        )
+        val script = tool("x", call("execute", mapOf("code" to str("await tools.shell({ command: 'ls' })"))).copy(output = emptyList(), metadata = metadata))
+        assertEquals(listOf("shell"), InlineToolRow.flattened(listOf(script)).map { (it as OpenCodeTranscriptItem.Tool).call.name })
+        assertEquals("Used 1 tool", InlineToolGroupHeader(InlineToolRow.flattened(listOf(script))).title)
+    }
+
 }

@@ -161,3 +161,4 @@ Bugs the ported tests found, fixed: inline code drawn at body size instead of `.
 (`inlineCodeInHeadingsUses…`); bare URLs not linked like Foundation's Markdown (InlineLinkIcons);
 German stamps writing “08:24” for iOS's “8:24” (`followsTheLocale`).
 **Android-only (selfrelay fork):** Show Thinking defaults on, the thought being written stays expanded while it streams (the group and its row open until the thought ends), and a finished thought shows its time at the end of its body. Upstream (#415) keeps the switch off and thoughts closed unless opened.
+**Android-only (selfrelay fork):** a flattened Code Mode script appends a “Result” row with its return value; the calls recorded in `metadata.toolCalls` carry input only, so this is the only output a script shows.
